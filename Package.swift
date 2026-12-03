@@ -15,8 +15,8 @@ let package = Package(
         .library(name: "TurnkeySwift", targets: ["TurnkeySwift"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/anquii/Base58Check.git", from: "1.0.0"),
-        .package(url: "https://github.com/apple/swift-http-types", from: "1.0.2"),
+        .package(url: "https://github.com/anquii/Base58Check.git", exact: "1.0.1"),
+        .package(url: "https://github.com/apple/swift-http-types", exact: "1.4.0"),
     ],
     targets: [
         .target(name: "TurnkeyEncoding", dependencies: []),
