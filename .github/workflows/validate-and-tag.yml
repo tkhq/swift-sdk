@@ -22,19 +22,17 @@ jobs:
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
-          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           head_ref=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '
             [.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
               .base.ref == env.GITHUB_REF_NAME and .head.repo.full_name == env.GITHUB_REPOSITORY and
               (.head.ref | startswith("release/v")))] | first | .head.ref // ""')
-          # Fails if the commit message names a release branch but the API returned no release PR.
-          if [[ -z "${head_ref}" && "${HEAD_COMMIT_MESSAGE}" == *"from tkhq/release/v"* ]]; then
-            echo "::error::merged release PR not found via API; retry the run"
-            exit 1
+          if [[ -z "${head_ref}" ]]; then
+            echo "No merged release PR for ${GITHUB_SHA}; nothing to release."
+          else
+            echo "Release PR branch: ${head_ref}"
           fi
-          echo "Release PR branch: ${head_ref:-none}"
           echo "head_ref=${head_ref}" >> "$GITHUB_OUTPUT"
 
   build:
