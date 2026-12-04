@@ -1,0 +1,10 @@
+# Package.resolved changes should trigger dependency reviewers
+/Package.resolved @tkhq/dependency-reviewers
+
+# CI workflows.
+/.github/workflows/ @tkhq/dependency-reviewers
+
+# Build and release config that CI runs: Makefiles and the changeset script.
+/Makefile @tkhq/dependency-reviewers
+/Scripts/Makefile @tkhq/dependency-reviewers
+/changeset.sh @tkhq/dependency-reviewers
