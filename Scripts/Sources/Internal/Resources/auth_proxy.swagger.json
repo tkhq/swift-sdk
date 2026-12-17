@@ -15,7 +15,7 @@
     "/v1/account": {
       "post": {
         "summary": "Get Account",
-        "description": "Return organization id associated with a given phone number, email, public key, credential ID or OIDC token.",
+        "description": "Return organization id associated with a given phone number, email, public key, credential ID, OIDC token, or wallet authenticator.",
         "operationId": "AuthProxyService_GetAccount",
         "responses": {
           "200": {
@@ -44,10 +44,42 @@
         "tags": ["Accounts"]
       }
     },
+    "/v1/init_oauth2_authenticate_v2": {
+      "post": {
+        "summary": "Init OAuth 2.0 Authenticate V2",
+        "description": "Initialize an encryption target for OAuth 2.0 authentication.",
+        "operationId": "AuthProxyService_InitOAuth2AuthenticateV2",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1InitOAuth2AuthenticateV2Response"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1InitOAuth2AuthenticateV2Request"
+            }
+          }
+        ],
+        "tags": ["Auth"]
+      }
+    },
     "/v1/oauth2_authenticate": {
       "post": {
         "summary": "OAuth 2.0 Authenticate",
-        "description": "Authenticate with an OAuth 2.0 provider and receive an OIDC token issued by Turnkey in response.",
+        "description": "Deprecated: use InitOAuth2AuthenticateV2 and OAuth2AuthenticateV2.",
         "operationId": "AuthProxyService_OAuth2Authenticate",
         "responses": {
           "200": {
@@ -70,6 +102,39 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/v1OAuth2AuthenticateRequest"
+            }
+          }
+        ],
+        "tags": ["Auth"],
+        "deprecated": true
+      }
+    },
+    "/v1/oauth2_authenticate_v2": {
+      "post": {
+        "summary": "OAuth 2.0 Authenticate V2",
+        "description": "Authenticate with an OAuth 2.0 provider using encrypted client inputs and receive a Turnkey OIDC token.",
+        "operationId": "AuthProxyService_OAuth2AuthenticateV2",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1OAuth2AuthenticateV2Response"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1OAuth2AuthenticateV2Request"
             }
           }
         ],
@@ -300,6 +365,38 @@
         "tags": ["Auth"]
       }
     },
+    "/v1/otp_verify_v3": {
+      "post": {
+        "summary": "Verify OTP v3",
+        "description": "Verify the OTP code previously sent to the user's contact and return a generic verification token.",
+        "operationId": "AuthProxyService_VerifyOtpV3",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1VerifyOtpV3Response"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1VerifyOtpV3Request"
+            }
+          }
+        ],
+        "tags": ["Auth"]
+      }
+    },
     "/v1/signup": {
       "post": {
         "summary": "Signup",
@@ -358,6 +455,70 @@
             "required": true,
             "schema": {
               "$ref": "#/definitions/v1SignupV2Request"
+            }
+          }
+        ],
+        "tags": ["Auth"]
+      }
+    },
+    "/v1/signup_v3": {
+      "post": {
+        "summary": "Signup",
+        "description": "Onboard a new user.",
+        "operationId": "AuthProxyService_SignupV3",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1SignupV3Response"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1SignupV3Request"
+            }
+          }
+        ],
+        "tags": ["Auth"]
+      }
+    },
+    "/v1/verify_wallet_authenticator": {
+      "post": {
+        "summary": "Verify wallet authenticator",
+        "description": "Verify a SIWE or SIWS login and return an enclave-signed wallet verification token.",
+        "operationId": "AuthProxyService_VerifyWalletAuthenticator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1VerifyWalletAuthenticatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1VerifyWalletAuthenticatorRequest"
             }
           }
         ],
@@ -510,7 +671,8 @@
       "enum": [
         "API_KEY_CURVE_P256",
         "API_KEY_CURVE_SECP256K1",
-        "API_KEY_CURVE_ED25519"
+        "API_KEY_CURVE_ED25519",
+        "API_KEY_CURVE_ML_DSA_44"
       ]
     },
     "v1ApiKeyParamsV2": {
@@ -612,7 +774,8 @@
         "AUTHENTICATOR_TRANSPORT_INTERNAL",
         "AUTHENTICATOR_TRANSPORT_NFC",
         "AUTHENTICATOR_TRANSPORT_USB",
-        "AUTHENTICATOR_TRANSPORT_HYBRID"
+        "AUTHENTICATOR_TRANSPORT_HYBRID",
+        "AUTHENTICATOR_TRANSPORT_SMART_CARD"
       ]
     },
     "v1ClientSignature": {
@@ -650,7 +813,7 @@
       "properties": {
         "filterType": {
           "type": "string",
-          "description": "Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN' or 'PUBLIC_KEY'"
+          "description": "Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'"
         },
         "filterValue": {
           "type": "string",
@@ -745,6 +908,34 @@
         "sessionExpirationSeconds",
         "organizationId"
       ]
+    },
+    "v1InitOAuth2AuthenticateV2Request": {
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "description": "The client ID registered with the OAuth 2.0 provider."
+        },
+        "encryptionSuite": {
+          "$ref": "#/definitions/v1TransportEncryptionSuite",
+          "description": "The transport encryption suite to use for the authentication inputs."
+        }
+      },
+      "required": ["clientId", "encryptionSuite"]
+    },
+    "v1InitOAuth2AuthenticateV2Response": {
+      "type": "object",
+      "properties": {
+        "oauth2CredentialId": {
+          "type": "string",
+          "description": "The credential ID to include in the encrypted payload and subsequent authentication request."
+        },
+        "enclaveTargetMessage": {
+          "type": "string",
+          "description": "The enclave target message used to encrypt the OAuth authentication payload."
+        }
+      },
+      "required": ["oauth2CredentialId", "enclaveTargetMessage"]
     },
     "v1InitOtpRequest": {
       "type": "object",
@@ -849,6 +1040,34 @@
         "oidcToken": {
           "type": "string",
           "description": "A Turnkey issued OIDC token to be used with the LoginWithOAuth activity"
+        }
+      },
+      "required": ["oidcToken"]
+    },
+    "v1OAuth2AuthenticateV2Request": {
+      "type": "object",
+      "properties": {
+        "oauth2CredentialId": {
+          "type": "string",
+          "description": "The OAuth credential ID returned by InitOAuth2AuthenticateV2."
+        },
+        "encryptedMessage": {
+          "type": "string",
+          "description": "Encryption suite specific ciphertext of a JSON object containing organization_id, oauth2_credential_id, client_id, provider, auth_code, code_verifier, redirect_uri, nonce, and optional bearer_token_target_public_key. For enclave encrypt v1 this is a JSON-encoded ClientSendMsg encrypted to target_public_key. Use the expected organization, client ID, and provider from the client configuration."
+        },
+        "targetPublicKey": {
+          "type": "string",
+          "description": "Targeted transport encryption public key, from the enclave target message returned by InitOAuth2AuthenticateV2."
+        }
+      },
+      "required": ["oauth2CredentialId", "encryptedMessage", "targetPublicKey"]
+    },
+    "v1OAuth2AuthenticateV2Response": {
+      "type": "object",
+      "properties": {
+        "oidcToken": {
+          "type": "string",
+          "description": "A Turnkey OIDC token bound to the nonce in the encrypted authentication payload."
         }
       },
       "required": ["oidcToken"]
@@ -1190,6 +1409,109 @@
       },
       "required": ["organizationId", "userId"]
     },
+    "v1SignupV3Request": {
+      "type": "object",
+      "properties": {
+        "userEmail": {
+          "type": "string"
+        },
+        "userPhoneNumber": {
+          "type": "string"
+        },
+        "userTag": {
+          "type": "string"
+        },
+        "userName": {
+          "type": "string"
+        },
+        "organizationName": {
+          "type": "string"
+        },
+        "verificationToken": {
+          "type": "string"
+        },
+        "apiKeys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ApiKeyParamsV2"
+          },
+          "description": "A list of API Key parameters. This field, if not needed, should be an empty array in your request body."
+        },
+        "authenticators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1AuthenticatorParamsV2"
+          },
+          "description": "A list of Authenticator parameters. This field, if not needed, should be an empty array in your request body."
+        },
+        "oauthProviders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1OauthProviderParamsV2"
+          },
+          "description": "A list of Oauth providers. This field, if not needed, should be an empty array in your request body."
+        },
+        "wallet": {
+          "$ref": "#/definitions/v1WalletParams",
+          "description": "The wallet to create for the sub-organization"
+        },
+        "clientSignature": {
+          "$ref": "#/definitions/v1ClientSignature",
+          "description": "Optional signature proving authorization for this signup. The signature is over the verification token ID and the root user parameters for the root user associated with the verification token. Only required if a public key was provided during the verification step."
+        },
+        "walletAuthenticators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1WalletAuthenticatorParams"
+          },
+          "description": "A list of wallet authenticators. This field, if not needed, should be an empty array in your request body."
+        }
+      },
+      "required": [
+        "apiKeys",
+        "authenticators",
+        "oauthProviders",
+        "walletAuthenticators"
+      ]
+    },
+    "v1SignupV3Response": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string"
+        },
+        "wallet": {
+          "$ref": "#/definitions/v1WalletResult",
+          "description": "Wallet created for the sub-organization, if provided in the request",
+          "title": "Wallet"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Root user ID created for this sub-organization",
+          "title": "User ID"
+        },
+        "appProofs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1AppProof"
+          },
+          "description": "A list of App Proofs generated by enclaves during activity execution, providing verifiable attestations of performed operations."
+        }
+      },
+      "required": ["organizationId", "userId"]
+    },
+    "v1TransportEncryptionSuite": {
+      "type": "string",
+      "enum": [
+        "TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V1",
+        "TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V2"
+      ]
+    },
     "v1VerifyOtpRequest": {
       "type": "object",
       "properties": {
@@ -1242,6 +1564,58 @@
       },
       "required": ["verificationToken"]
     },
+    "v1VerifyOtpV3Request": {
+      "type": "object",
+      "properties": {
+        "otpId": {
+          "type": "string",
+          "description": "ID representing the result of an init OTP activity."
+        },
+        "encryptedOtpBundle": {
+          "type": "string",
+          "description": "Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a verification token. Encrypted using the target encryption key provided in the INIT_OTP activity result."
+        }
+      },
+      "required": ["otpId", "encryptedOtpBundle"]
+    },
+    "v1VerifyOtpV3Response": {
+      "type": "object",
+      "properties": {
+        "verificationToken": {
+          "type": "string",
+          "description": "Enclave-signed verification token for the verified email or phone number."
+        }
+      },
+      "required": ["verificationToken"]
+    },
+    "v1VerifyWalletAuthenticatorRequest": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "SIWE or SIWS message. Ump accepts only the Turnkey supported login template."
+        },
+        "signature": {
+          "type": "string",
+          "description": "Wallet signature over the message. Ethereum: 65-byte hex personal_sign (r || s || v). Solana: 64-byte hex ed25519 signature."
+        },
+        "publicKey": {
+          "type": "string",
+          "description": "Wallet public key that signed the message. Ethereum: sec1 secp256k1 hex, compressed or uncompressed. Solana: 32-byte ed25519 hex."
+        }
+      },
+      "required": ["message", "signature", "publicKey"]
+    },
+    "v1VerifyWalletAuthenticatorResponse": {
+      "type": "object",
+      "properties": {
+        "verificationToken": {
+          "type": "string",
+          "description": "Enclave-signed JWT binding the wallet, the wallet public key, and the ephemeral P-256 session key."
+        }
+      },
+      "required": ["verificationToken"]
+    },
     "v1WalletAccountParams": {
       "type": "object",
       "properties": {
@@ -1267,6 +1641,35 @@
         }
       },
       "required": ["curve", "pathFormat", "path", "addressFormat"]
+    },
+    "v1WalletAuthenticatorParams": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/v1WalletAuthenticatorType",
+          "description": "Network this authenticator belongs to."
+        },
+        "address": {
+          "type": "string",
+          "description": "Account address. Ethereum addresses are stored lowercase with a 0x prefix. Solana addresses are canonical base58."
+        },
+        "domain": {
+          "type": "string",
+          "description": "SIWE/SIWS domain this authenticator is bound to. Host only, lowercased."
+        },
+        "verificationToken": {
+          "type": "string",
+          "description": "Wallet verification JWT for this claim. Omit to attach the authenticator unverified."
+        }
+      },
+      "required": ["type", "address", "domain"]
+    },
+    "v1WalletAuthenticatorType": {
+      "type": "string",
+      "enum": [
+        "WALLET_AUTHENTICATOR_TYPE_ETHEREUM",
+        "WALLET_AUTHENTICATOR_TYPE_SOLANA"
+      ]
     },
     "v1WalletParams": {
       "type": "object",

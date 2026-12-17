@@ -345,6 +345,20 @@ public struct immutablecommonv1PolicyEvaluation: Codable, Sendable {
   }
 }
 
+public enum immutablemodelsv1SignatureScheme: String, Codable, Sendable {
+  case signature_scheme_tk_api_p256 = "SIGNATURE_SCHEME_TK_API_P256"
+  case signature_scheme_tk_webauthn = "SIGNATURE_SCHEME_TK_WEBAUTHN"
+  case signature_scheme_tk_quorum_p256 = "SIGNATURE_SCHEME_TK_QUORUM_P256"
+  case signature_scheme_tk_api_secp256k1 = "SIGNATURE_SCHEME_TK_API_SECP256K1"
+  case signature_scheme_tk_api_ed25519 = "SIGNATURE_SCHEME_TK_API_ED25519"
+  case signature_scheme_tk_api_secp256k1_eip191 = "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191"
+  case signature_scheme_tk_attested_p256 = "SIGNATURE_SCHEME_TK_ATTESTED_P256"
+  case signature_scheme_tk_quorum_p256_signing_key = "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY"
+  case signature_scheme_tk_signed_blob_p256 = "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256"
+  case signature_scheme_tk_api_ml_dsa_44 = "SIGNATURE_SCHEME_TK_API_ML_DSA_44"
+  case signature_scheme_external_signer_p256 = "SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256"
+}
+
 public struct protobufAny: Codable, Sendable {
   public let attype: String?
 
@@ -745,19 +759,57 @@ public enum v1ActivityType: String, Codable, Sendable {
   case activity_type_create_swap_quote = "ACTIVITY_TYPE_CREATE_SWAP_QUOTE"
   case activity_type_import_secrets = "ACTIVITY_TYPE_IMPORT_SECRETS"
   case activity_type_export_secrets = "ACTIVITY_TYPE_EXPORT_SECRETS"
-  case activity_type_create_velocity_control = "ACTIVITY_TYPE_CREATE_VELOCITY_CONTROL"
-  case activity_type_delete_velocity_controls = "ACTIVITY_TYPE_DELETE_VELOCITY_CONTROLS"
+  case activity_type_create_usage_control = "ACTIVITY_TYPE_CREATE_USAGE_CONTROL"
+  case activity_type_delete_usage_controls = "ACTIVITY_TYPE_DELETE_USAGE_CONTROLS"
   case activity_type_update_payment_method = "ACTIVITY_TYPE_UPDATE_PAYMENT_METHOD"
   case activity_type_create_swap_quote_v2 = "ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V2"
   case activity_type_execute_swap_v3 = "ACTIVITY_TYPE_EXECUTE_SWAP_V3"
   case activity_type_delete_secrets = "ACTIVITY_TYPE_DELETE_SECRETS"
   case activity_type_earn_claim_rewards = "ACTIVITY_TYPE_EARN_CLAIM_REWARDS"
   case activity_type_create_swap_quote_v3 = "ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3"
+  case activity_type_create_sub_organization_v9 = "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V9"
+  case activity_type_verify_wallet_authenticator = "ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR"
   case activity_type_upsert_swap_fee_sponsorship_limit_config =
     "ACTIVITY_TYPE_UPSERT_SWAP_FEE_SPONSORSHIP_LIMIT_CONFIG"
   case activity_type_upsert_swap_fixed_rate_limit_config =
     "ACTIVITY_TYPE_UPSERT_SWAP_FIXED_RATE_LIMIT_CONFIG"
   case activity_type_create_fiat_on_ramp_session = "ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION"
+  case activity_type_create_fiat_off_ramp_session = "ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION"
+  case activity_type_enable_sms_for_countries = "ACTIVITY_TYPE_ENABLE_SMS_FOR_COUNTRIES"
+  case activity_type_disable_sms_for_countries = "ACTIVITY_TYPE_DISABLE_SMS_FOR_COUNTRIES"
+  case activity_type_execute_swap_v4 = "ACTIVITY_TYPE_EXECUTE_SWAP_V4"
+  case activity_type_create_wallet_authenticators = "ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS"
+  case activity_type_delete_wallet_authenticators = "ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS"
+  case activity_type_create_fiat_ramp_credential = "ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL"
+  case activity_type_update_fiat_ramp_credential = "ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL"
+  case activity_type_create_external_signer_v1 = "ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1"
+  case activity_type_delete_external_signer_v1 = "ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1"
+  case activity_type_mint_jwt = "ACTIVITY_TYPE_MINT_JWT"
+  case activity_type_add_notification_domains = "ACTIVITY_TYPE_ADD_NOTIFICATION_DOMAINS"
+  case activity_type_delete_notification_domains = "ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS"
+  case activity_type_init_oauth2_authenticate = "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE"
+  case activity_type_oauth2_authenticate_v2 = "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2"
+  case activity_type_create_ip_allowlists = "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS"
+  case activity_type_update_ip_allowlist_rules = "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"
+  case activity_type_set_ip_allowlist_enforcement = "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"
+  case activity_type_delete_ip_allowlists = "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS"
+  case activity_type_verify_otp_v3 = "ACTIVITY_TYPE_VERIFY_OTP_V3"
+  case activity_type_tron_send_transaction = "ACTIVITY_TYPE_TRON_SEND_TRANSACTION"
+}
+
+public struct v1AddNotificationDomainsIntent: Codable, Sendable {
+  /// Bare domains to allow in notification links, such as example.com. Between 1 and 50.
+  public let domains: [String]
+
+  public init(
+    domains: [String]
+  ) {
+    self.domains = domains
+  }
+}
+
+public struct v1AddNotificationDomainsResult: Codable, Sendable {
+  public init() {}
 }
 
 public enum v1AddressFormat: String, Codable, Sendable {
@@ -834,6 +886,7 @@ public enum v1ApiKeyCurve: String, Codable, Sendable {
   case api_key_curve_p256 = "API_KEY_CURVE_P256"
   case api_key_curve_secp256k1 = "API_KEY_CURVE_SECP256K1"
   case api_key_curve_ed25519 = "API_KEY_CURVE_ED25519"
+  case api_key_curve_ml_dsa_44 = "API_KEY_CURVE_ML_DSA_44"
 }
 
 public struct v1ApiKeyParamsV2: Codable, Sendable {
@@ -1104,6 +1157,8 @@ public enum v1AuthenticationType: String, Codable, Sendable {
   case authentication_type_api_key = "AUTHENTICATION_TYPE_API_KEY"
   case authentication_type_oauth = "AUTHENTICATION_TYPE_OAUTH"
   case authentication_type_session = "AUTHENTICATION_TYPE_SESSION"
+  case authentication_type_wallet = "AUTHENTICATION_TYPE_WALLET"
+  case authentication_type_external_signer = "AUTHENTICATION_TYPE_EXTERNAL_SIGNER"
 }
 
 public struct v1Authenticator: Codable, Sendable {
@@ -1216,6 +1271,7 @@ public enum v1AuthenticatorTransport: String, Codable, Sendable {
   case authenticator_transport_nfc = "AUTHENTICATOR_TRANSPORT_NFC"
   case authenticator_transport_usb = "AUTHENTICATOR_TRANSPORT_USB"
   case authenticator_transport_hybrid = "AUTHENTICATOR_TRANSPORT_HYBRID"
+  case authenticator_transport_smart_card = "AUTHENTICATOR_TRANSPORT_SMART_CARD"
 }
 
 public struct v1BootProof: Codable, Sendable {
@@ -1236,6 +1292,8 @@ public struct v1BootProof: Codable, Sendable {
   public let qosManifestEnvelopeB64: String
   /// QOS manifest schema version.
   public let qosManifestVersion: String?
+  /// Hex-encoded Signer quorum-key signature over the domain-separated AWS attestation document.
+  public let quorumKeyAttestationSignatureHex: String?
 
   public init(
     awsAttestationDocB64: String,
@@ -1246,7 +1304,8 @@ public struct v1BootProof: Codable, Sendable {
     owner: String,
     qosManifestB64: String,
     qosManifestEnvelopeB64: String,
-    qosManifestVersion: String? = nil
+    qosManifestVersion: String? = nil,
+    quorumKeyAttestationSignatureHex: String? = nil
   ) {
     self.awsAttestationDocB64 = awsAttestationDocB64
     self.createdAt = createdAt
@@ -1257,6 +1316,7 @@ public struct v1BootProof: Codable, Sendable {
     self.qosManifestB64 = qosManifestB64
     self.qosManifestEnvelopeB64 = qosManifestEnvelopeB64
     self.qosManifestVersion = qosManifestVersion
+    self.quorumKeyAttestationSignatureHex = quorumKeyAttestationSignatureHex
   }
 }
 
@@ -1392,6 +1452,17 @@ public struct v1Config: Codable, Sendable {
   ) {
     self.features = features
     self.quorum = quorum
+  }
+}
+
+public struct v1Confirmation: Codable, Sendable {
+  /// Ephemeral P-256 public key.
+  public let jwk: v1JsonWebKey
+
+  public init(
+    jwk: v1JsonWebKey
+  ) {
+    self.jwk = jwk
   }
 }
 
@@ -1547,42 +1618,77 @@ public struct v1CreateAuthenticatorsResult: Codable, Sendable {
   }
 }
 
-public struct v1CreateFiatOnRampCredentialIntent: Codable, Sendable {
-  /// Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.
-  public let encryptedPrivateApiKey: String?
-  /// Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key
-  public let encryptedSecretApiKey: String
-  /// The fiat on-ramp provider
-  public let onrampProvider: v1FiatOnRampProvider
-  /// Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier
-  public let projectId: String?
-  /// Publishable API key for the on-ramp provider
-  public let publishableApiKey: String
-  /// If the on-ramp credential is a sandbox credential
-  public let sandboxMode: Bool?
+public struct v1CreateExternalSignerIntentV1: Codable, Sendable {
+  /// Human-readable name for the external signer. Must be between 1 and 256 characters.
+  public let name: String
+  /// Hex-encoded public key of the external signer.
+  public let publicKey: String
 
   public init(
-    encryptedPrivateApiKey: String? = nil,
-    encryptedSecretApiKey: String,
-    onrampProvider: v1FiatOnRampProvider,
-    projectId: String? = nil,
-    publishableApiKey: String,
-    sandboxMode: Bool? = nil
+    name: String,
+    publicKey: String
   ) {
-    self.encryptedPrivateApiKey = encryptedPrivateApiKey
-    self.encryptedSecretApiKey = encryptedSecretApiKey
-    self.onrampProvider = onrampProvider
-    self.projectId = projectId
-    self.publishableApiKey = publishableApiKey
-    self.sandboxMode = sandboxMode
+    self.name = name
+    self.publicKey = publicKey
   }
 }
 
-public struct v1CreateFiatOnRampCredentialRequest: Codable, Sendable {
+public struct v1CreateExternalSignerRequest: Codable, Sendable {
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1CreateExternalSignerIntentV1
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    organizationId: String,
+    parameters: v1CreateExternalSignerIntentV1,
+    timestampMs: String,
+    type: String
+  ) {
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1CreateExternalSignerResultV1: Codable, Sendable {
+  /// Hex-encoded public key of the created external signer.
+  public let publicKey: String
+
+  public init(
+    publicKey: String
+  ) {
+    self.publicKey = publicKey
+  }
+}
+
+public struct v1CreateFiatOffRampSessionIntent: Codable, Sendable {
+  /// Identifier of a saved fiat off-ramp quote. Returned by GetFiatOffRampQuotes.
+  public let quoteId: String
+  /// URL the provider redirects to after the user submits the sell. Required when the saved quote is from Coinbase. When set for MoonPay, it is included in the signed sell URL so MoonPay can append the deposit address.
+  public let redirectUrl: String?
+  /// Wallet address for this sale. Coinbase uses it as the source address. MoonPay uses it as the refund address; the user deposits the crypto to MoonPay separately.
+  public let walletAddress: String
+
+  public init(
+    quoteId: String,
+    redirectUrl: String? = nil,
+    walletAddress: String
+  ) {
+    self.quoteId = quoteId
+    self.redirectUrl = redirectUrl
+    self.walletAddress = walletAddress
+  }
+}
+
+public struct v1CreateFiatOffRampSessionRequest: Codable, Sendable {
   public let generateAppProofs: Bool?
   /// Unique identifier for a given Organization.
   public let organizationId: String
-  public let parameters: v1CreateFiatOnRampCredentialIntent
+  public let parameters: v1CreateFiatOffRampSessionIntent
   /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
   public let timestampMs: String
   public let type: String
@@ -1590,7 +1696,7 @@ public struct v1CreateFiatOnRampCredentialRequest: Codable, Sendable {
   public init(
     generateAppProofs: Bool? = nil,
     organizationId: String,
-    parameters: v1CreateFiatOnRampCredentialIntent,
+    parameters: v1CreateFiatOffRampSessionIntent,
     timestampMs: String,
     type: String
   ) {
@@ -1602,19 +1708,23 @@ public struct v1CreateFiatOnRampCredentialRequest: Codable, Sendable {
   }
 }
 
-public struct v1CreateFiatOnRampCredentialResult: Codable, Sendable {
-  /// Unique identifier of the Fiat On-Ramp credential that was created
-  public let fiatOnRampCredentialId: String
+public struct v1CreateFiatOffRampSessionResult: Codable, Sendable {
+  /// Unique identifier used to retrieve transaction statuses for a given fiat off-ramp flow.
+  public let offRampTransactionId: String
+  /// URL of the fiat off-ramp session for the saved quote.
+  public let offRampUrl: String
 
   public init(
-    fiatOnRampCredentialId: String
+    offRampTransactionId: String,
+    offRampUrl: String
   ) {
-    self.fiatOnRampCredentialId = fiatOnRampCredentialId
+    self.offRampTransactionId = offRampTransactionId
+    self.offRampUrl = offRampUrl
   }
 }
 
 public struct v1CreateFiatOnRampSessionIntent: Codable, Sendable {
-  /// Identifier of a saved fiat on-ramp quote. Returned by GetFiatOnRampQuote.
+  /// Identifier of a saved fiat on-ramp quote. Returned by GetFiatOnRampQuotes.
   public let quoteId: String
   /// Destination wallet address for the buy transaction.
   public let walletAddress: String
@@ -1625,6 +1735,30 @@ public struct v1CreateFiatOnRampSessionIntent: Codable, Sendable {
   ) {
     self.quoteId = quoteId
     self.walletAddress = walletAddress
+  }
+}
+
+public struct v1CreateFiatOnRampSessionRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1CreateFiatOnRampSessionIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1CreateFiatOnRampSessionIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
   }
 }
 
@@ -1640,6 +1774,64 @@ public struct v1CreateFiatOnRampSessionResult: Codable, Sendable {
   ) {
     self.onRampTransactionId = onRampTransactionId
     self.onRampUrl = onRampUrl
+  }
+}
+
+public struct v1CreateFiatRampCredentialIntent: Codable, Sendable {
+  /// Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID
+  public let apiKey: String
+  /// Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key
+  public let encryptedSecret: String
+  /// The fiat ramp provider
+  public let provider: v1FiatRampProvider
+  /// If the credential is a sandbox credential
+  public let sandboxMode: Bool?
+
+  public init(
+    apiKey: String,
+    encryptedSecret: String,
+    provider: v1FiatRampProvider,
+    sandboxMode: Bool? = nil
+  ) {
+    self.apiKey = apiKey
+    self.encryptedSecret = encryptedSecret
+    self.provider = provider
+    self.sandboxMode = sandboxMode
+  }
+}
+
+public struct v1CreateFiatRampCredentialRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1CreateFiatRampCredentialIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1CreateFiatRampCredentialIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1CreateFiatRampCredentialResult: Codable, Sendable {
+  /// Unique identifier of the fiat ramp credential that was created
+  public let credentialId: String
+
+  public init(
+    credentialId: String
+  ) {
+    self.credentialId = credentialId
   }
 }
 
@@ -1686,6 +1878,52 @@ public struct v1CreateInvitationsResult: Codable, Sendable {
     invitationIds: [String]
   ) {
     self.invitationIds = invitationIds
+  }
+}
+
+public struct v1CreateIpAllowlistsIntent: Codable, Sendable {
+  /// Policies to create.
+  public let allowlists: [v1IpAllowlistParams]
+
+  public init(
+    allowlists: [v1IpAllowlistParams]
+  ) {
+    self.allowlists = allowlists
+  }
+}
+
+public struct v1CreateIpAllowlistsRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1CreateIpAllowlistsIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1CreateIpAllowlistsIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1CreateIpAllowlistsResult: Codable, Sendable {
+  /// Identifiers of the created policies.
+  public let allowlistIds: [String]
+
+  public init(
+    allowlistIds: [String]
+  ) {
+    self.allowlistIds = allowlistIds
   }
 }
 
@@ -2161,16 +2399,20 @@ public struct v1CreatePrivateKeysIntent: Codable, Sendable {
 }
 
 public struct v1CreatePrivateKeysIntentV2: Codable, Sendable {
-  /// The public key of the external signer to use for creating the private keys.
+  /// The public key of the external signer to use for creating the private keys. Only needed for external signer requests.
   public let externalSignerPubkey: String?
+  /// The object ID of the wrapping key the external signer will use when creating the private keys. Only needed for external signer requests.
+  public let externalSignerWrappingKeyId: String?
   /// A list of Private Keys.
   public let privateKeys: [v1PrivateKeyParams]
 
   public init(
     externalSignerPubkey: String? = nil,
+    externalSignerWrappingKeyId: String? = nil,
     privateKeys: [v1PrivateKeyParams]
   ) {
     self.externalSignerPubkey = externalSignerPubkey
+    self.externalSignerWrappingKeyId = externalSignerWrappingKeyId
     self.privateKeys = privateKeys
   }
 }
@@ -2211,12 +2453,16 @@ public struct v1CreatePrivateKeysResult: Codable, Sendable {
 }
 
 public struct v1CreatePrivateKeysResultV2: Codable, Sendable {
+  /// For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.
+  public let externalSignerEncryptedPrivateKeys: [v1ExternalSignerEncryptedPrivateKey]?
   /// A list of Private Key IDs and addresses.
   public let privateKeys: [v1PrivateKeyResult]
 
   public init(
+    externalSignerEncryptedPrivateKeys: [v1ExternalSignerEncryptedPrivateKey]? = nil,
     privateKeys: [v1PrivateKeyResult]
   ) {
+    self.externalSignerEncryptedPrivateKeys = externalSignerEncryptedPrivateKeys
     self.privateKeys = privateKeys
   }
 }
@@ -2776,6 +3022,53 @@ public struct v1CreateSubOrganizationIntentV8: Codable, Sendable {
   }
 }
 
+public struct v1CreateSubOrganizationIntentV9: Codable, Sendable {
+  /// Optional signature proving authorization for this sub-organization creation. The signature is over the verification token ID and the root user parameters for the root user associated with the verification token. Only required if a public key was provided during the verification step.
+  public let clientSignature: v1ClientSignature?
+  /// Disable email auth for the sub-organization
+  public let disableEmailAuth: Bool?
+  /// Disable email recovery for the sub-organization
+  public let disableEmailRecovery: Bool?
+  /// Disable OTP email auth for the sub-organization
+  public let disableOtpEmailAuth: Bool?
+  /// Disable OTP SMS auth for the sub-organization
+  public let disableSmsAuth: Bool?
+  /// The threshold of unique approvals to reach root quorum. This value must be less than or equal to the number of root users
+  public let rootQuorumThreshold: Int
+  /// Root users to create within this sub-organization
+  public let rootUsers: [v1RootUserParamsV6]
+  /// Name for this sub-organization
+  public let subOrganizationName: String
+  /// Signed JWT containing a unique id, expiry, verification type, contact
+  public let verificationToken: String?
+  /// The wallet to create for the sub-organization
+  public let wallet: v1WalletParams?
+
+  public init(
+    clientSignature: v1ClientSignature? = nil,
+    disableEmailAuth: Bool? = nil,
+    disableEmailRecovery: Bool? = nil,
+    disableOtpEmailAuth: Bool? = nil,
+    disableSmsAuth: Bool? = nil,
+    rootQuorumThreshold: Int,
+    rootUsers: [v1RootUserParamsV6],
+    subOrganizationName: String,
+    verificationToken: String? = nil,
+    wallet: v1WalletParams? = nil
+  ) {
+    self.clientSignature = clientSignature
+    self.disableEmailAuth = disableEmailAuth
+    self.disableEmailRecovery = disableEmailRecovery
+    self.disableOtpEmailAuth = disableOtpEmailAuth
+    self.disableSmsAuth = disableSmsAuth
+    self.rootQuorumThreshold = rootQuorumThreshold
+    self.rootUsers = rootUsers
+    self.subOrganizationName = subOrganizationName
+    self.verificationToken = verificationToken
+    self.wallet = wallet
+  }
+}
+
 public struct v1CreateSubOrganizationRequest: Codable, Sendable {
   public let generateAppProofs: Bool?
   /// Unique identifier for a given Organization.
@@ -2910,6 +3203,22 @@ public struct v1CreateSubOrganizationResultV8: Codable, Sendable {
   }
 }
 
+public struct v1CreateSubOrganizationResultV9: Codable, Sendable {
+  public let rootUserIds: [String]?
+  public let subOrganizationId: String
+  public let wallet: v1WalletResult?
+
+  public init(
+    rootUserIds: [String]? = nil,
+    subOrganizationId: String,
+    wallet: v1WalletResult? = nil
+  ) {
+    self.rootUserIds = rootUserIds
+    self.subOrganizationId = subOrganizationId
+    self.wallet = wallet
+  }
+}
+
 public struct v1CreateSwapQuoteIntent: Codable, Sendable {
   /// Base-unit amount of the input asset.
   public let inputAmount: String
@@ -2971,7 +3280,9 @@ public struct v1CreateSwapQuoteIntentV2: Codable, Sendable {
 public struct v1CreateSwapQuoteIntentV3: Codable, Sendable {
   /// Raw public address that receives the output asset. Required for cross-protocol swaps. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
   public let destinationAddress: String?
-  /// When true, Turnkey pays the provider fees for this swap and invoices them to the billing parent organization. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.
+  public let evmDataSuffix: String?
+  /// When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
   public let feeSponsorship: Bool?
   /// When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
   public let fixedRate: Bool?
@@ -2988,6 +3299,7 @@ public struct v1CreateSwapQuoteIntentV3: Codable, Sendable {
 
   public init(
     destinationAddress: String? = nil,
+    evmDataSuffix: String? = nil,
     feeSponsorship: Bool? = nil,
     fixedRate: Bool? = nil,
     inputAmount: String,
@@ -2997,6 +3309,7 @@ public struct v1CreateSwapQuoteIntentV3: Codable, Sendable {
     slippageBps: String? = nil
   ) {
     self.destinationAddress = destinationAddress
+    self.evmDataSuffix = evmDataSuffix
     self.feeSponsorship = feeSponsorship
     self.fixedRate = fixedRate
     self.inputAmount = inputAmount
@@ -3058,6 +3371,8 @@ public struct v1CreateTvcAppIntent: Codable, Sendable {
   public let enableDebugModeDeployments: Bool?
   /// Enables network egress for this TVC app. Default if not provided: false.
   public let enableEgress: Bool?
+  /// Enables static egress IPs for this TVC app. Requires enableEgress to be true. Set at app creation. Default if not provided: false.
+  public let enableStaticEgressIps: Bool?
   /// Unique identifier for an existing TVC operator set to use as the Manifest Set for this TVC application. If left empty, a new Manifest Set configuration is required
   public let manifestSetId: String?
   /// Configuration to create a new TVC operator set, used as the Manifest Set for this TVC application. If left empty, a Manifest Set ID is required
@@ -3066,6 +3381,8 @@ public struct v1CreateTvcAppIntent: Codable, Sendable {
   public let name: String
   /// Quorum public key to use for this application
   public let quorumPublicKey: String
+  /// AWS region in which to place this TVC application. Allowed values: us-east-1, ap-southeast-1. Default if not provided: us-east-1.
+  public let region: String?
   /// Unique identifier for an existing TVC operator set to use as the Share Set for this TVC application. If left empty, a new Share Set configuration is required
   public let shareSetId: String?
   /// Configuration to create a new TVC operator set, used as the Share Set for this TVC application. If left empty, a Share Set ID is required
@@ -3074,19 +3391,23 @@ public struct v1CreateTvcAppIntent: Codable, Sendable {
   public init(
     enableDebugModeDeployments: Bool? = nil,
     enableEgress: Bool? = nil,
+    enableStaticEgressIps: Bool? = nil,
     manifestSetId: String? = nil,
     manifestSetParams: v1TvcOperatorSetParams? = nil,
     name: String,
     quorumPublicKey: String,
+    region: String? = nil,
     shareSetId: String? = nil,
     shareSetParams: v1TvcOperatorSetParams? = nil
   ) {
     self.enableDebugModeDeployments = enableDebugModeDeployments
     self.enableEgress = enableEgress
+    self.enableStaticEgressIps = enableStaticEgressIps
     self.manifestSetId = manifestSetId
     self.manifestSetParams = manifestSetParams
     self.name = name
     self.quorumPublicKey = quorumPublicKey
+    self.region = region
     self.shareSetId = shareSetId
     self.shareSetParams = shareSetParams
   }
@@ -3175,6 +3496,8 @@ public struct v1CreateTvcDeploymentIntent: Codable, Sendable {
   public let pivotPath: String
   /// Port to use for public ingress.
   public let publicIngressPort: Int
+  /// Optional client-generated QOS manifest.
+  public let qosManifest: String?
   /// The QuorumOS version to use to deploy this application
   public let qosVersion: String
   /// Optional desired replica count for this deployment.
@@ -3194,6 +3517,7 @@ public struct v1CreateTvcDeploymentIntent: Codable, Sendable {
     pivotContainerImageUrl: String,
     pivotPath: String,
     publicIngressPort: Int,
+    qosManifest: String? = nil,
     qosVersion: String,
     replicas: Int? = nil
   ) {
@@ -3210,6 +3534,7 @@ public struct v1CreateTvcDeploymentIntent: Codable, Sendable {
     self.pivotContainerImageUrl = pivotContainerImageUrl
     self.pivotPath = pivotPath
     self.publicIngressPort = publicIngressPort
+    self.qosManifest = qosManifest
     self.qosVersion = qosVersion
     self.replicas = replicas
   }
@@ -3426,6 +3751,43 @@ public struct v1CreateTvcQuorumKeyResult: Codable, Sendable {
   }
 }
 
+public struct v1CreateUsageControlIntent: Codable, Sendable {
+  /// Scope of the Usage Control. Defines the boundaries within which the Usage Control operates.
+  public let appliesTo: v1UsageControlScope?
+  /// Aggregation expression that the Usage Control evaluates.
+  public let budget: v1UsageControlBudget
+  /// Data source for the Usage Control.
+  public let dataSource: v1UsageControlDataSource
+  /// Identifier for the Usage Control. Policies reference it as `controls.<identifier>`. It must be unique within the Organization.
+  public let identifier: String
+  /// Human-readable name for the Usage Control.
+  public let name: String
+
+  public init(
+    appliesTo: v1UsageControlScope? = nil,
+    budget: v1UsageControlBudget,
+    dataSource: v1UsageControlDataSource,
+    identifier: String,
+    name: String
+  ) {
+    self.appliesTo = appliesTo
+    self.budget = budget
+    self.dataSource = dataSource
+    self.identifier = identifier
+    self.name = name
+  }
+}
+
+public struct v1CreateUsageControlResult: Codable, Sendable {
+  public let usageControlId: String
+
+  public init(
+    usageControlId: String
+  ) {
+    self.usageControlId = usageControlId
+  }
+}
+
 public struct v1CreateUserTagIntent: Codable, Sendable {
   /// A list of User IDs.
   public let userIds: [String]
@@ -3559,39 +3921,6 @@ public struct v1CreateUsersResult: Codable, Sendable {
   }
 }
 
-public struct v1CreateVelocityControlIntent: Codable, Sendable {
-  /// Aggregation expression that the Velocity Control evaluates.
-  public let aggregation: v1VelocityControlAggregation
-  /// Data source for the Velocity Control.
-  public let dataSource: v1VelocityControlDataSource
-  /// Identifier for the Velocity Control. Policies reference it as `controls.<identifier>`. It must be unique within the Organization.
-  public let identifier: String
-  /// Human-readable name for the Velocity Control.
-  public let name: String
-
-  public init(
-    aggregation: v1VelocityControlAggregation,
-    dataSource: v1VelocityControlDataSource,
-    identifier: String,
-    name: String
-  ) {
-    self.aggregation = aggregation
-    self.dataSource = dataSource
-    self.identifier = identifier
-    self.name = name
-  }
-}
-
-public struct v1CreateVelocityControlResult: Codable, Sendable {
-  public let velocityControlId: String
-
-  public init(
-    velocityControlId: String
-  ) {
-    self.velocityControlId = velocityControlId
-  }
-}
-
 public struct v1CreateWalletAccountsIntent: Codable, Sendable {
   /// A list of wallet Accounts.
   public let accounts: [v1WalletAccountParams]
@@ -3643,6 +3972,56 @@ public struct v1CreateWalletAccountsResult: Codable, Sendable {
     addresses: [String]
   ) {
     self.addresses = addresses
+  }
+}
+
+public struct v1CreateWalletAuthenticatorsIntent: Codable, Sendable {
+  /// The ID of the User to add wallet authenticators to.
+  public let userId: String
+  /// Wallet authenticators to add. Each entry is a type, address, and domain. verification_token is optional.
+  public let walletAuthenticators: [v1WalletAuthenticatorParams]
+
+  public init(
+    userId: String,
+    walletAuthenticators: [v1WalletAuthenticatorParams]
+  ) {
+    self.userId = userId
+    self.walletAuthenticators = walletAuthenticators
+  }
+}
+
+public struct v1CreateWalletAuthenticatorsRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1CreateWalletAuthenticatorsIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1CreateWalletAuthenticatorsIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1CreateWalletAuthenticatorsResult: Codable, Sendable {
+  /// IDs of the wallet authenticators created.
+  public let walletAuthenticatorIds: [String]
+
+  public init(
+    walletAuthenticatorIds: [String]
+  ) {
+    self.walletAuthenticatorIds = walletAuthenticatorIds
   }
 }
 
@@ -3783,6 +4162,7 @@ public enum v1CredentialType: String, Codable, Sendable {
   case credential_type_read_write_session_key_p256 = "CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256"
   case credential_type_oauth_key_p256 = "CREDENTIAL_TYPE_OAUTH_KEY_P256"
   case credential_type_login = "CREDENTIAL_TYPE_LOGIN"
+  case credential_type_api_key_ml_dsa_44 = "CREDENTIAL_TYPE_API_KEY_ML_DSA_44"
 }
 
 public enum v1Curve: String, Codable, Sendable {
@@ -3906,6 +4286,53 @@ public struct v1DeleteAuthenticatorsResult: Codable, Sendable {
   }
 }
 
+public struct v1DeleteExternalSignerIntentV1: Codable, Sendable {
+  /// Optional parameter for deleting the external signer along with the wrapped keys it generated, including keys owned by other organizations in its family. Turnkey stores a copy of these wrapped keys; the operator must keep its own backup, or the keys are permanently lost.
+  public let deleteWithoutExport: Bool?
+  /// Hex-encoded public key of the external signer to delete. The external signer must belong to the organization.
+  public let publicKey: String
+
+  public init(
+    deleteWithoutExport: Bool? = nil,
+    publicKey: String
+  ) {
+    self.deleteWithoutExport = deleteWithoutExport
+    self.publicKey = publicKey
+  }
+}
+
+public struct v1DeleteExternalSignerRequest: Codable, Sendable {
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1DeleteExternalSignerIntentV1
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    organizationId: String,
+    parameters: v1DeleteExternalSignerIntentV1,
+    timestampMs: String,
+    type: String
+  ) {
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1DeleteExternalSignerResultV1: Codable, Sendable {
+  /// Hex-encoded public key of the deleted external signer.
+  public let publicKey: String
+
+  public init(
+    publicKey: String
+  ) {
+    self.publicKey = publicKey
+  }
+}
+
 public struct v1DeleteFiatOnRampCredentialIntent: Codable, Sendable {
   /// The ID of the fiat on-ramp credential to delete
   public let fiatOnrampCredentialId: String
@@ -3998,6 +4425,45 @@ public struct v1DeleteInvitationResult: Codable, Sendable {
   }
 }
 
+public struct v1DeleteIpAllowlistsIntent: Codable, Sendable {
+  /// Policies to delete, with their CIDRs.
+  public let allowlistIds: [String]
+
+  public init(
+    allowlistIds: [String]
+  ) {
+    self.allowlistIds = allowlistIds
+  }
+}
+
+public struct v1DeleteIpAllowlistsRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1DeleteIpAllowlistsIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1DeleteIpAllowlistsIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1DeleteIpAllowlistsResult: Codable, Sendable {
+  public init() {}
+}
+
 public struct v1DeleteMfaPolicyIntent: Codable, Sendable {
   /// Unique identifier for a given MFA Policy.
   public let mfaPolicyId: String
@@ -4043,6 +4509,21 @@ public struct v1DeleteMfaPolicyResult: Codable, Sendable {
   ) {
     self.mfaPolicyId = mfaPolicyId
   }
+}
+
+public struct v1DeleteNotificationDomainsIntent: Codable, Sendable {
+  /// Bare domains to remove from notification links, such as example.com. Between 1 and 50.
+  public let domains: [String]
+
+  public init(
+    domains: [String]
+  ) {
+    self.domains = domains
+  }
+}
+
+public struct v1DeleteNotificationDomainsResult: Codable, Sendable {
+  public init() {}
 }
 
 public struct v1DeleteOauth2CredentialIntent: Codable, Sendable {
@@ -4582,6 +5063,28 @@ public struct v1DeleteTvcDeploymentResult: Codable, Sendable {
   }
 }
 
+public struct v1DeleteUsageControlsIntent: Codable, Sendable {
+  /// List of 1 to 32 unique identifiers for Usage Controls within an Organization.
+  public let usageControlIds: [String]
+
+  public init(
+    usageControlIds: [String]
+  ) {
+    self.usageControlIds = usageControlIds
+  }
+}
+
+public struct v1DeleteUsageControlsResult: Codable, Sendable {
+  /// A list of unique identifiers for the deleted Usage Controls.
+  public let usageControlIds: [String]
+
+  public init(
+    usageControlIds: [String]
+  ) {
+    self.usageControlIds = usageControlIds
+  }
+}
+
 public struct v1DeleteUserTagsIntent: Codable, Sendable {
   /// A list of User Tag IDs.
   public let userTagIds: [String]
@@ -4678,28 +5181,6 @@ public struct v1DeleteUsersResult: Codable, Sendable {
   }
 }
 
-public struct v1DeleteVelocityControlsIntent: Codable, Sendable {
-  /// List of 1 to 32 unique identifiers for Velocity Controls within an Organization.
-  public let velocityControlIds: [String]
-
-  public init(
-    velocityControlIds: [String]
-  ) {
-    self.velocityControlIds = velocityControlIds
-  }
-}
-
-public struct v1DeleteVelocityControlsResult: Codable, Sendable {
-  /// A list of unique identifiers for the deleted Velocity Controls.
-  public let velocityControlIds: [String]
-
-  public init(
-    velocityControlIds: [String]
-  ) {
-    self.velocityControlIds = velocityControlIds
-  }
-}
-
 public struct v1DeleteWalletAccountsIntent: Codable, Sendable {
   /// Optional parameter for deleting the wallet accounts, even if any have not been previously exported. If they have been exported, this field is ignored.
   public let deleteWithoutExport: Bool?
@@ -4747,6 +5228,56 @@ public struct v1DeleteWalletAccountsResult: Codable, Sendable {
     walletAccountIds: [String]
   ) {
     self.walletAccountIds = walletAccountIds
+  }
+}
+
+public struct v1DeleteWalletAuthenticatorsIntent: Codable, Sendable {
+  /// The ID of the User to remove wallet authenticators from.
+  public let userId: String
+  /// IDs of the wallet authenticators to delete.
+  public let walletAuthenticatorIds: [String]
+
+  public init(
+    userId: String,
+    walletAuthenticatorIds: [String]
+  ) {
+    self.userId = userId
+    self.walletAuthenticatorIds = walletAuthenticatorIds
+  }
+}
+
+public struct v1DeleteWalletAuthenticatorsRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1DeleteWalletAuthenticatorsIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1DeleteWalletAuthenticatorsIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1DeleteWalletAuthenticatorsResult: Codable, Sendable {
+  /// IDs of the wallet authenticators deleted.
+  public let walletAuthenticatorIds: [String]
+
+  public init(
+    walletAuthenticatorIds: [String]
+  ) {
+    self.walletAuthenticatorIds = walletAuthenticatorIds
   }
 }
 
@@ -4903,9 +5434,26 @@ public struct v1DisablePrivateKeyResult: Codable, Sendable {
   }
 }
 
+public struct v1DisableSmsForCountriesIntent: Codable, Sendable {
+  /// ISO 3166-1 alpha-2 country codes to remove from the SMS allowlist, such as US or CA. Must contain between 1 and 300 codes. This activity only removes countries.
+  public let isoCodes: [String]
+
+  public init(
+    isoCodes: [String]
+  ) {
+    self.isoCodes = isoCodes
+  }
+}
+
+public struct v1DisableSmsForCountriesResult: Codable, Sendable {
+  public init() {}
+}
+
 public struct v1EarnClaimRewardsIntent: Codable, Sendable {
   /// CAIP-2 chain to claim rewards on (e.g. 'eip155:8453'). Rewards accrue per chain; see ListEarnRewards.
   public let caip2: String
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+  public let evmDataSuffix: String?
   /// A Turnkey-managed wallet address the rewards are attributed to. The claim transaction is signed by this wallet and the Merkl Distributor transfers every reward token to it.
   public let signWith: String
   /// Whether to sponsor this transaction via Gas Station.
@@ -4913,10 +5461,12 @@ public struct v1EarnClaimRewardsIntent: Codable, Sendable {
 
   public init(
     caip2: String,
+    evmDataSuffix: String? = nil,
     signWith: String,
     sponsor: Bool? = nil
   ) {
     self.caip2 = caip2
+    self.evmDataSuffix = evmDataSuffix
     self.signWith = signWith
     self.sponsor = sponsor
   }
@@ -5028,6 +5578,14 @@ public struct v1EarnDepositIntent: Codable, Sendable {
   public let assets: String
   /// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
   public let caip2: String
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+  public let evmDataSuffix: String?
+  /// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM deposit. Omit to auto-fetch.
+  public let evmNonce: String?
+  /// Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid only for an EVM deposit. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+  public let gasStationNonce: String?
+  /// Exact Solana recent blockhash. Valid only for a Solana deposit, including sponsored ones. Omit to auto-fetch.
+  public let recentBlockhash: String?
   /// A Wallet account address or Private Key address to deposit from and sign with. Must be an on-chain address; Private Key identifiers are not supported.
   public let signWith: String
   /// Whether to sponsor this transaction via Gas Station.
@@ -5038,12 +5596,20 @@ public struct v1EarnDepositIntent: Codable, Sendable {
   public init(
     assets: String,
     caip2: String,
+    evmDataSuffix: String? = nil,
+    evmNonce: String? = nil,
+    gasStationNonce: String? = nil,
+    recentBlockhash: String? = nil,
     signWith: String,
     sponsor: Bool? = nil,
     wrapperAddress: String
   ) {
     self.assets = assets
     self.caip2 = caip2
+    self.evmDataSuffix = evmDataSuffix
+    self.evmNonce = evmNonce
+    self.gasStationNonce = gasStationNonce
+    self.recentBlockhash = recentBlockhash
     self.signWith = signWith
     self.sponsor = sponsor
     self.wrapperAddress = wrapperAddress
@@ -5086,7 +5652,7 @@ public struct v1EarnDepositResult: Codable, Sendable {
 }
 
 public struct v1EarnEnabledVault: Codable, Sendable {
-  /// Gross annual percentage yield, expressed as a decimal fraction (before fees).
+  /// Gross annual percentage yield including protocol rewards, expressed as a decimal fraction (before fees).
   public let apyPct: String?
   /// CAIP-19 asset ID of the vault's underlying asset (e.g. 'eip155:8453/erc20:0x833589...'); the chain is encoded in the identifier.
   public let caip19: String?
@@ -5122,10 +5688,12 @@ public struct v1EarnEnabledVault: Codable, Sendable {
   public let liquidityDisplay: v1EarnValueDisplay?
   /// Human-readable vault name from the provider (e.g. 'Steakhouse Prime USDC' for Morpho; the reserve symbol for Aave).
   public let name: String?
-  /// Annual percentage yield net of fees, expressed as a decimal fraction.
+  /// Annual percentage yield net of fees, expressed as a decimal fraction. Fees apply to the non-reward portion only; rewards_apy_pct passes through untouched.
   public let netApyPct: String?
   /// Yield provider for the vault.
   public let provider: v1EarnProvider?
+  /// The protocol-reward portion of apy_pct (e.g. Merkl campaigns), expressed as a decimal fraction.
+  public let rewardsApyPct: String?
   /// Total deposited through this wrapper (wrapper TVL), in raw on-chain units of the underlying asset.
   public let totalDeposited: String?
   /// Address of the underlying yield vault.
@@ -5154,6 +5722,7 @@ public struct v1EarnEnabledVault: Codable, Sendable {
     name: String? = nil,
     netApyPct: String? = nil,
     provider: v1EarnProvider? = nil,
+    rewardsApyPct: String? = nil,
     totalDeposited: String? = nil,
     vaultAddress: String? = nil,
     wrapperAddress: String? = nil
@@ -5178,6 +5747,7 @@ public struct v1EarnEnabledVault: Codable, Sendable {
     self.name = name
     self.netApyPct = netApyPct
     self.provider = provider
+    self.rewardsApyPct = rewardsApyPct
     self.totalDeposited = totalDeposited
     self.vaultAddress = vaultAddress
     self.wrapperAddress = wrapperAddress
@@ -5404,7 +5974,7 @@ public struct v1EarnValueDisplay: Codable, Sendable {
 }
 
 public struct v1EarnVault: Codable, Sendable {
-  /// Current annual percentage yield, expressed as a decimal fraction (e.g., '0.0812' for 8.12%).
+  /// Gross annual percentage yield including protocol rewards, expressed as a decimal fraction (e.g., '0.0812' for 8.12%).
   public let apyPct: String?
   /// CAIP-19 asset ID of the vault's underlying asset (e.g. 'eip155:8453/erc20:0x833589...'); the chain is encoded in the identifier.
   public let caip19: String?
@@ -5426,6 +5996,8 @@ public struct v1EarnVault: Codable, Sendable {
   public let name: String?
   /// Yield provider for the vault.
   public let provider: v1EarnProvider?
+  /// The protocol-reward portion of apy_pct (e.g. Merkl campaigns), expressed as a decimal fraction.
+  public let rewardsApyPct: String?
   /// Total value locked in the vault, in raw on-chain units of the underlying asset. The catalog is sorted by the USD value of this.
   public let tvl: String?
   /// Address of the underlying yield vault.
@@ -5443,6 +6015,7 @@ public struct v1EarnVault: Codable, Sendable {
     liquidityDisplay: v1EarnValueDisplay? = nil,
     name: String? = nil,
     provider: v1EarnProvider? = nil,
+    rewardsApyPct: String? = nil,
     tvl: String? = nil,
     vaultAddress: String? = nil
   ) {
@@ -5457,6 +6030,7 @@ public struct v1EarnVault: Codable, Sendable {
     self.liquidityDisplay = liquidityDisplay
     self.name = name
     self.provider = provider
+    self.rewardsApyPct = rewardsApyPct
     self.tvl = tvl
     self.vaultAddress = vaultAddress
   }
@@ -5502,6 +6076,14 @@ public struct v1EarnWithdrawIntent: Codable, Sendable {
   public let amountValue: String
   /// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
   public let caip2: String
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+  public let evmDataSuffix: String?
+  /// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM withdrawal. Omit to auto-fetch.
+  public let evmNonce: String?
+  /// Exact gas station delegate contract nonce used in the Execution EIP-712 message. Valid only for a sponsored EVM withdrawal. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+  public let gasStationNonce: String?
+  /// Exact Solana recent blockhash. Valid only for a Solana withdrawal, including sponsored ones. Omit to auto-fetch.
+  public let recentBlockhash: String?
   /// A Wallet account address or Private Key address to withdraw to and sign with. Must be an on-chain address; Private Key identifiers are not supported.
   public let signWith: String
   /// Whether to sponsor this transaction via Gas Station.
@@ -5512,12 +6094,20 @@ public struct v1EarnWithdrawIntent: Codable, Sendable {
   public init(
     amountValue: String,
     caip2: String,
+    evmDataSuffix: String? = nil,
+    evmNonce: String? = nil,
+    gasStationNonce: String? = nil,
+    recentBlockhash: String? = nil,
     signWith: String,
     sponsor: Bool? = nil,
     wrapperAddress: String
   ) {
     self.amountValue = amountValue
     self.caip2 = caip2
+    self.evmDataSuffix = evmDataSuffix
+    self.evmNonce = evmNonce
+    self.gasStationNonce = gasStationNonce
+    self.recentBlockhash = recentBlockhash
     self.signWith = signWith
     self.sponsor = sponsor
     self.wrapperAddress = wrapperAddress
@@ -5906,6 +6496,21 @@ public struct v1EnableAuthProxyResult: Codable, Sendable {
   }
 }
 
+public struct v1EnableSmsForCountriesIntent: Codable, Sendable {
+  /// ISO 3166-1 alpha-2 country codes to allow for SMS, such as US or CA. Must contain between 1 and 300 codes. This activity only adds countries.
+  public let isoCodes: [String]
+
+  public init(
+    isoCodes: [String]
+  ) {
+    self.isoCodes = isoCodes
+  }
+}
+
+public struct v1EnableSmsForCountriesResult: Codable, Sendable {
+  public init() {}
+}
+
 public struct v1EthCallParams: Codable, Sendable {
   /// Hex-encoded call data for contract interactions.
   public let data: String?
@@ -6024,6 +6629,8 @@ public struct v1EthSendTransactionIntentV2: Codable, Sendable {
   public let calls: [v1EthCallParams]
   /// Unix timestamp in seconds for EIP-712 execution deadline. Only used when sponsor=true.
   public let deadline: String?
+  /// The public key of the external signer to use for signing this transaction. Only needed for external signer requests.
+  public let externalSignerPubkey: String?
   /// A wallet or private key address to sign with. This does not support private key IDs.
   public let from: String
   /// Maximum amount of gas for the outer transaction. Omit to auto-estimate.
@@ -6043,6 +6650,7 @@ public struct v1EthSendTransactionIntentV2: Codable, Sendable {
     caip2: String,
     calls: [v1EthCallParams],
     deadline: String? = nil,
+    externalSignerPubkey: String? = nil,
     from: String,
     gasLimit: String? = nil,
     gasStationNonce: String? = nil,
@@ -6054,6 +6662,7 @@ public struct v1EthSendTransactionIntentV2: Codable, Sendable {
     self.caip2 = caip2
     self.calls = calls
     self.deadline = deadline
+    self.externalSignerPubkey = externalSignerPubkey
     self.from = from
     self.gasLimit = gasLimit
     self.gasStationNonce = gasStationNonce
@@ -6111,13 +6720,36 @@ public struct v1EthSendTransactionResultV2: Codable, Sendable {
 }
 
 public struct v1EthSendTransactionStatus: Codable, Sendable {
+  /// Fee the landed transaction paid, including when it reverted, when available.
+  public let fee: v1EthTransactionFee?
   /// The Ethereum transaction hash, if available.
   public let txHash: String?
 
   public init(
+    fee: v1EthTransactionFee? = nil,
     txHash: String? = nil
   ) {
+    self.fee = fee
     self.txHash = txHash
+  }
+}
+
+public struct v1EthTransactionFee: Codable, Sendable {
+  /// Effective gas price paid per gas unit, in wei (decimal string). On OP Stack chains, gasUsed multiplied by this price excludes the L1 data and operator fees.
+  public let effectiveGasPrice: String?
+  /// Gas units consumed by the landed transaction (receipt.gasUsed).
+  public let gasUsed: String?
+  /// Sponsored cost recorded for this transaction, in USD, at the token price used for billing. Unset for non-sponsored and testnet transactions, and until the cost is recorded.
+  public let totalCostUsd: String?
+
+  public init(
+    effectiveGasPrice: String? = nil,
+    gasUsed: String? = nil,
+    totalCostUsd: String? = nil
+  ) {
+    self.effectiveGasPrice = effectiveGasPrice
+    self.gasUsed = gasUsed
+    self.totalCostUsd = totalCostUsd
   }
 }
 
@@ -6231,6 +6863,25 @@ public struct v1EthUndelegate7702Result: Codable, Sendable {
     sendTransactionStatusId: String
   ) {
     self.sendTransactionStatusId = sendTransactionStatusId
+  }
+}
+
+public struct v1ExecuteSwapBoundQuote: Codable, Sendable {
+  /// Exact minimum base-unit output committed by the quote.
+  public let minOutputAmount: String
+  /// Quote identifier returned by create_swap_quote. Execution is bound to this quote; the signer is derived from the quote and must not be resupplied.
+  public let quoteId: String
+  /// Exact quoted base-unit output amount committed by the quote.
+  public let quotedOutputAmount: String
+
+  public init(
+    minOutputAmount: String,
+    quoteId: String,
+    quotedOutputAmount: String
+  ) {
+    self.minOutputAmount = minOutputAmount
+    self.quoteId = quoteId
+    self.quotedOutputAmount = quotedOutputAmount
   }
 }
 
@@ -6371,11 +7022,89 @@ public struct v1ExecuteSwapIntentV3: Codable, Sendable {
   }
 }
 
+public struct v1ExecuteSwapIntentV4: Codable, Sendable {
+  /// Execute a quote returned by create_swap_quote at its exact terms.
+  public let boundQuote: v1ExecuteSwapBoundQuote?
+  /// Raw public address that receives the output asset. Required for cross-protocol swaps and rejected otherwise. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
+  public let destinationAddress: String?
+  /// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM swap. Honored for already-delegated (Type-2) batch swaps and single-call swaps; ignored for not-yet-delegated EIP-7702 (Type-4) batches where the outer nonce is derived from the authorization. Prefer gas_station_nonce for batch replay protection and use the nonces endpoint to fetch it. Omit to auto-fetch.
+  public let evmNonce: String?
+  /// Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid for sponsored EVM swaps and non-sponsored EVM swaps that execute as a multi-call batch (for example ERC-20 approve + swap). This is the replay-protection nonce for gas-station batches; use the nonces endpoint to fetch it. Omit to auto-fetch.
+  public let gasStationNonce: String?
+  /// Exact base-unit amount of the input asset.
+  public let inputAmount: String
+  /// CAIP-19 asset ID for the input asset.
+  public let inputToken: String
+  /// Execute at the provider's price when the activity is approved, within the signed slippage and optional price floor.
+  public let market: v1ExecuteSwapMarketTerms?
+  /// CAIP-19 asset ID for the output asset.
+  public let outputToken: String
+  /// Exact Solana recent blockhash. Valid only for a Solana swap, including sponsored swaps. Omit to auto-fetch.
+  public let recentBlockhash: String?
+  /// Whether the swap transaction is gas sponsored.
+  public let sponsor: Bool
+
+  public init(
+    boundQuote: v1ExecuteSwapBoundQuote? = nil,
+    destinationAddress: String? = nil,
+    evmNonce: String? = nil,
+    gasStationNonce: String? = nil,
+    inputAmount: String,
+    inputToken: String,
+    market: v1ExecuteSwapMarketTerms? = nil,
+    outputToken: String,
+    recentBlockhash: String? = nil,
+    sponsor: Bool
+  ) {
+    self.boundQuote = boundQuote
+    self.destinationAddress = destinationAddress
+    self.evmNonce = evmNonce
+    self.gasStationNonce = gasStationNonce
+    self.inputAmount = inputAmount
+    self.inputToken = inputToken
+    self.market = market
+    self.outputToken = outputToken
+    self.recentBlockhash = recentBlockhash
+    self.sponsor = sponsor
+  }
+}
+
+public struct v1ExecuteSwapMarketTerms: Codable, Sendable {
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.
+  public let evmDataSuffix: String?
+  /// When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
+  public let feeSponsorship: Bool?
+  /// When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
+  public let fixedRate: Bool?
+  /// Optional price floor in base units of the output asset. When set, the swap fails unless the provider's minimum output after slippage is at least this amount.
+  public let minOutputAmount: String?
+  /// Wallet account address that sends the input asset. Private Key identifiers are not supported.
+  public let signWith: String
+  /// Maximum allowed slippage in basis points, at most 5000. When omitted, the provider chooses the slippage. The swap executes at the provider's price when the activity is approved, so the slippage and min_output_amount are its only price protection.
+  public let slippageBps: String?
+
+  public init(
+    evmDataSuffix: String? = nil,
+    feeSponsorship: Bool? = nil,
+    fixedRate: Bool? = nil,
+    minOutputAmount: String? = nil,
+    signWith: String,
+    slippageBps: String? = nil
+  ) {
+    self.evmDataSuffix = evmDataSuffix
+    self.feeSponsorship = feeSponsorship
+    self.fixedRate = fixedRate
+    self.minOutputAmount = minOutputAmount
+    self.signWith = signWith
+    self.slippageBps = slippageBps
+  }
+}
+
 public struct v1ExecuteSwapRequest: Codable, Sendable {
   public let generateAppProofs: Bool?
   /// Unique identifier for a given Organization.
   public let organizationId: String
-  public let parameters: v1ExecuteSwapIntentV3
+  public let parameters: v1ExecuteSwapIntentV4
   /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
   public let timestampMs: String
   public let type: String
@@ -6383,7 +7112,7 @@ public struct v1ExecuteSwapRequest: Codable, Sendable {
   public init(
     generateAppProofs: Bool? = nil,
     organizationId: String,
-    parameters: v1ExecuteSwapIntentV3,
+    parameters: v1ExecuteSwapIntentV4,
     timestampMs: String,
     type: String
   ) {
@@ -6396,6 +7125,16 @@ public struct v1ExecuteSwapRequest: Codable, Sendable {
 }
 
 public struct v1ExecuteSwapResult: Codable, Sendable {
+  /// Estimated charges this swap adds to your invoice, one field per swap line item, from the executed quote. Present when fee_sponsorship or fixed_rate is true. Informational; the final amounts are settled after execution and reported by get_swap_status. Set by execute_swap V4.
+  public let estimatedCharges: v1SwapCharges?
+  /// Whether Turnkey paid the execution costs for this swap. Set by execute_swap V4.
+  public let feeSponsorship: Bool?
+  /// Whether this swap used a 1:1 fixed rate. Set by execute_swap V4.
+  public let fixedRate: Bool?
+  /// Minimum base-unit amount of the output asset after slippage. Set by execute_swap V4.
+  public let minOutputAmount: String?
+  /// Quoted base-unit amount of the output asset. Set by execute_swap V4.
+  public let outputAmount: String?
   /// Swap provider used to build the transaction.
   public let provider: String?
   /// Quote identifier used for execution, if any.
@@ -6404,10 +7143,20 @@ public struct v1ExecuteSwapResult: Codable, Sendable {
   public let swapRequestId: String
 
   public init(
+    estimatedCharges: v1SwapCharges? = nil,
+    feeSponsorship: Bool? = nil,
+    fixedRate: Bool? = nil,
+    minOutputAmount: String? = nil,
+    outputAmount: String? = nil,
     provider: String? = nil,
     quoteId: String? = nil,
     swapRequestId: String
   ) {
+    self.estimatedCharges = estimatedCharges
+    self.feeSponsorship = feeSponsorship
+    self.fixedRate = fixedRate
+    self.minOutputAmount = minOutputAmount
+    self.outputAmount = outputAmount
     self.provider = provider
     self.quoteId = quoteId
     self.swapRequestId = swapRequestId
@@ -6475,7 +7224,7 @@ public struct v1ExportSecretParams: Codable, Sendable {
   public let requestContext: [v1KeyValue]?
   /// Unique identifier for the secret to export.
   public let secretId: String
-  /// Client-side public key generated by the user, to which the exported secret will be encrypted.
+  /// Client-side public key generated by the user, to which the exported secret will be encrypted. This must be a fresh ephemeral key used for exactly one exported secret: do not reuse it across secrets in the same batch or across requests. Turnkey does not enforce this, so clients are responsible for generating a unique target key per secret.
   public let targetPublicKey: String
 
   public init(
@@ -6646,6 +7395,29 @@ public struct v1ExportWalletResult: Codable, Sendable {
   }
 }
 
+public struct v1ExternalSignerEncryptedPrivateKey: Codable, Sendable {
+  /// Unique identifier for the Private Key.
+  public let privateKeyId: String
+  /// The key record signed by the external signer, which holds the wrapping key ID and the wrapped private key. Verify it with the signer's public key before trusting the plain fields.
+  public let signedKeyRecord: v1Signature
+  /// The private key, encrypted under the wrapping key, as the external signer encoded it.
+  public let wrappedPrivateKey: String
+  /// Identifier of the external signer's key that wraps the private key.
+  public let wrappingKeyId: String
+
+  public init(
+    privateKeyId: String,
+    signedKeyRecord: v1Signature,
+    wrappedPrivateKey: String,
+    wrappingKeyId: String
+  ) {
+    self.privateKeyId = privateKeyId
+    self.signedKeyRecord = signedKeyRecord
+    self.wrappedPrivateKey = wrappedPrivateKey
+    self.wrappingKeyId = wrappingKeyId
+  }
+}
+
 public struct v1Feature: Codable, Sendable {
   public let name: v1FeatureName?
   public let value: String?
@@ -6675,125 +7447,207 @@ public enum v1FeatureName: String, Codable, Sendable {
   case feature_name_swap_fixed_rate = "FEATURE_NAME_SWAP_FIXED_RATE"
 }
 
-public enum v1FiatOnRampBlockchainNetwork: String, Codable, Sendable {
-  case fiat_on_ramp_blockchain_network_ethereum = "FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_ETHEREUM"
-  case fiat_on_ramp_blockchain_network_solana = "FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_SOLANA"
-  case fiat_on_ramp_blockchain_network_base = "FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_BASE"
+public struct v1FiatOffRampQuote: Codable, Sendable {
+  /// CAIP-19 asset of crypto_amount. Each value is supported for both Coinbase and MoonPay sell, the same set as on-ramp.
+  public let caip19: String
+  /// Cryptocurrency the user would sell, in atomic units. Not locked in the session.
+  public let cryptoAmount: v1FiatRampAmount
+  /// Quote expiration as a millisecond epoch string. Empty when the provider does not send one.
+  public let expiresAt: String?
+  /// Fiat the user receives, in atomic units of fiat_currency_code. For USD, 100 dollars is "10000".
+  public let fiatAmount: v1FiatRampAmount
+  /// Fiat currency of fiat_amount and total_fee.
+  public let fiatCurrencyCode: v1FiatRampCurrency
+  /// Payout method this quote was priced for.
+  public let paymentMethod: v1FiatRampPaymentMethod
+  /// Provider that produced this quote.
+  public let provider: v1FiatRampProvider
+  /// Identifier for this saved quote.
+  public let quoteId: String
+  /// Underlying provider when provider aggregates several.
+  public let serviceProvider: String?
+  /// Total fee in atomic units of fiat_currency_code.
+  public let totalFee: v1FiatRampAmount
+
+  public init(
+    caip19: String,
+    cryptoAmount: v1FiatRampAmount,
+    expiresAt: String? = nil,
+    fiatAmount: v1FiatRampAmount,
+    fiatCurrencyCode: v1FiatRampCurrency,
+    paymentMethod: v1FiatRampPaymentMethod,
+    provider: v1FiatRampProvider,
+    quoteId: String,
+    serviceProvider: String? = nil,
+    totalFee: v1FiatRampAmount
+  ) {
+    self.caip19 = caip19
+    self.cryptoAmount = cryptoAmount
+    self.expiresAt = expiresAt
+    self.fiatAmount = fiatAmount
+    self.fiatCurrencyCode = fiatCurrencyCode
+    self.paymentMethod = paymentMethod
+    self.provider = provider
+    self.quoteId = quoteId
+    self.serviceProvider = serviceProvider
+    self.totalFee = totalFee
+  }
 }
 
 public struct v1FiatOnRampCredential: Codable, Sendable {
+  /// Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID.
+  public let apiKey: String
   public let createdAt: externaldatav1Timestamp
-  /// Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.
-  public let encryptedPrivateApiKey: String?
-  /// Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key.
-  public let encryptedSecretApiKey: String
-  /// Unique identifier for a given Fiat On-Ramp Credential.
-  public let fiatOnrampCredentialId: String
-  /// The fiat on-ramp provider.
-  public let onrampProvider: v1FiatOnRampProvider
+  /// Unique identifier for a given fiat ramp credential.
+  public let credentialId: String
+  /// Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key.
+  public let encryptedSecret: String
   /// Unique identifier for an Organization.
   public let organizationId: String
-  /// Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier.
-  public let projectId: String?
-  /// Publishable API key for the on-ramp provider.
-  public let publishableApiKey: String
+  /// The fiat ramp provider.
+  public let provider: v1FiatRampProvider
   /// If the on-ramp credential is a sandbox credential.
   public let sandboxMode: Bool?
   public let updatedAt: externaldatav1Timestamp
 
   public init(
+    apiKey: String,
     createdAt: externaldatav1Timestamp,
-    encryptedPrivateApiKey: String? = nil,
-    encryptedSecretApiKey: String,
-    fiatOnrampCredentialId: String,
-    onrampProvider: v1FiatOnRampProvider,
+    credentialId: String,
+    encryptedSecret: String,
     organizationId: String,
-    projectId: String? = nil,
-    publishableApiKey: String,
+    provider: v1FiatRampProvider,
     sandboxMode: Bool? = nil,
     updatedAt: externaldatav1Timestamp
   ) {
+    self.apiKey = apiKey
     self.createdAt = createdAt
-    self.encryptedPrivateApiKey = encryptedPrivateApiKey
-    self.encryptedSecretApiKey = encryptedSecretApiKey
-    self.fiatOnrampCredentialId = fiatOnrampCredentialId
-    self.onrampProvider = onrampProvider
+    self.credentialId = credentialId
+    self.encryptedSecret = encryptedSecret
     self.organizationId = organizationId
-    self.projectId = projectId
-    self.publishableApiKey = publishableApiKey
+    self.provider = provider
     self.sandboxMode = sandboxMode
     self.updatedAt = updatedAt
   }
 }
 
-public enum v1FiatOnRampCryptoCurrency: String, Codable, Sendable {
-  case fiat_on_ramp_crypto_currency_btc = "FIAT_ON_RAMP_CRYPTO_CURRENCY_BTC"
-  case fiat_on_ramp_crypto_currency_eth = "FIAT_ON_RAMP_CRYPTO_CURRENCY_ETH"
-  case fiat_on_ramp_crypto_currency_sol = "FIAT_ON_RAMP_CRYPTO_CURRENCY_SOL"
-  case fiat_on_ramp_crypto_currency_usdc = "FIAT_ON_RAMP_CRYPTO_CURRENCY_USDC"
+public struct v1FiatOnRampQuote: Codable, Sendable {
+  /// CAIP-19 asset of crypto_amount.
+  public let caip19: String
+  /// Cryptocurrency the user would receive, in atomic units. Not locked in the session.
+  public let cryptoAmount: v1FiatRampAmount
+  /// Quote expiration as a millisecond epoch string. Empty when the provider does not send one.
+  public let expiresAt: String?
+  /// Fiat the user pays, in atomic units of fiat_currency_code. For USD, 100 dollars is "10000".
+  public let fiatAmount: v1FiatRampAmount
+  /// Fiat currency of fiat_amount and total_fee.
+  public let fiatCurrencyCode: v1FiatRampCurrency
+  /// Payment method this quote was priced for. Bank transfers are not included.
+  public let paymentMethod: v1FiatRampPaymentMethod
+  /// Provider that produced this quote.
+  public let provider: v1FiatRampProvider
+  /// Identifier for this saved quote. Pass this to the create on ramp session activity.
+  public let quoteId: String
+  /// Underlying provider when provider aggregates several.
+  public let serviceProvider: String?
+  /// Total fee in atomic units of fiat_currency_code.
+  public let totalFee: v1FiatRampAmount
+
+  public init(
+    caip19: String,
+    cryptoAmount: v1FiatRampAmount,
+    expiresAt: String? = nil,
+    fiatAmount: v1FiatRampAmount,
+    fiatCurrencyCode: v1FiatRampCurrency,
+    paymentMethod: v1FiatRampPaymentMethod,
+    provider: v1FiatRampProvider,
+    quoteId: String,
+    serviceProvider: String? = nil,
+    totalFee: v1FiatRampAmount
+  ) {
+    self.caip19 = caip19
+    self.cryptoAmount = cryptoAmount
+    self.expiresAt = expiresAt
+    self.fiatAmount = fiatAmount
+    self.fiatCurrencyCode = fiatCurrencyCode
+    self.paymentMethod = paymentMethod
+    self.provider = provider
+    self.quoteId = quoteId
+    self.serviceProvider = serviceProvider
+    self.totalFee = totalFee
+  }
 }
 
-public enum v1FiatOnRampCurrency: String, Codable, Sendable {
-  case fiat_on_ramp_currency_aud = "FIAT_ON_RAMP_CURRENCY_AUD"
-  case fiat_on_ramp_currency_bgn = "FIAT_ON_RAMP_CURRENCY_BGN"
-  case fiat_on_ramp_currency_brl = "FIAT_ON_RAMP_CURRENCY_BRL"
-  case fiat_on_ramp_currency_cad = "FIAT_ON_RAMP_CURRENCY_CAD"
-  case fiat_on_ramp_currency_chf = "FIAT_ON_RAMP_CURRENCY_CHF"
-  case fiat_on_ramp_currency_cop = "FIAT_ON_RAMP_CURRENCY_COP"
-  case fiat_on_ramp_currency_czk = "FIAT_ON_RAMP_CURRENCY_CZK"
-  case fiat_on_ramp_currency_dkk = "FIAT_ON_RAMP_CURRENCY_DKK"
-  case fiat_on_ramp_currency_dop = "FIAT_ON_RAMP_CURRENCY_DOP"
-  case fiat_on_ramp_currency_egp = "FIAT_ON_RAMP_CURRENCY_EGP"
-  case fiat_on_ramp_currency_eur = "FIAT_ON_RAMP_CURRENCY_EUR"
-  case fiat_on_ramp_currency_gbp = "FIAT_ON_RAMP_CURRENCY_GBP"
-  case fiat_on_ramp_currency_hkd = "FIAT_ON_RAMP_CURRENCY_HKD"
-  case fiat_on_ramp_currency_idr = "FIAT_ON_RAMP_CURRENCY_IDR"
-  case fiat_on_ramp_currency_ils = "FIAT_ON_RAMP_CURRENCY_ILS"
-  case fiat_on_ramp_currency_jod = "FIAT_ON_RAMP_CURRENCY_JOD"
-  case fiat_on_ramp_currency_kes = "FIAT_ON_RAMP_CURRENCY_KES"
-  case fiat_on_ramp_currency_kwd = "FIAT_ON_RAMP_CURRENCY_KWD"
-  case fiat_on_ramp_currency_lkr = "FIAT_ON_RAMP_CURRENCY_LKR"
-  case fiat_on_ramp_currency_mxn = "FIAT_ON_RAMP_CURRENCY_MXN"
-  case fiat_on_ramp_currency_ngn = "FIAT_ON_RAMP_CURRENCY_NGN"
-  case fiat_on_ramp_currency_nok = "FIAT_ON_RAMP_CURRENCY_NOK"
-  case fiat_on_ramp_currency_nzd = "FIAT_ON_RAMP_CURRENCY_NZD"
-  case fiat_on_ramp_currency_omr = "FIAT_ON_RAMP_CURRENCY_OMR"
-  case fiat_on_ramp_currency_pen = "FIAT_ON_RAMP_CURRENCY_PEN"
-  case fiat_on_ramp_currency_pln = "FIAT_ON_RAMP_CURRENCY_PLN"
-  case fiat_on_ramp_currency_ron = "FIAT_ON_RAMP_CURRENCY_RON"
-  case fiat_on_ramp_currency_sek = "FIAT_ON_RAMP_CURRENCY_SEK"
-  case fiat_on_ramp_currency_thb = "FIAT_ON_RAMP_CURRENCY_THB"
-  case fiat_on_ramp_currency_try = "FIAT_ON_RAMP_CURRENCY_TRY"
-  case fiat_on_ramp_currency_twd = "FIAT_ON_RAMP_CURRENCY_TWD"
-  case fiat_on_ramp_currency_usd = "FIAT_ON_RAMP_CURRENCY_USD"
-  case fiat_on_ramp_currency_vnd = "FIAT_ON_RAMP_CURRENCY_VND"
-  case fiat_on_ramp_currency_zar = "FIAT_ON_RAMP_CURRENCY_ZAR"
+public struct v1FiatRampAmount: Codable, Sendable {
+  /// Amount in atomic units. Use this to compare quotes. Do not use display.
+  public let amount: String
+  /// Decimal places for this amount. Asset decimals for cryptocurrency, atomic-unit decimals for fiat (2 for USD).
+  public let decimals: Int
+  /// Decimal representation in standard currency units.
+  public let display: String
+
+  public init(
+    amount: String,
+    decimals: Int,
+    display: String
+  ) {
+    self.amount = amount
+    self.decimals = decimals
+    self.display = display
+  }
 }
 
-public enum v1FiatOnRampPaymentMethod: String, Codable, Sendable {
-  case fiat_on_ramp_payment_method_credit_debit_card =
-    "FIAT_ON_RAMP_PAYMENT_METHOD_CREDIT_DEBIT_CARD"
-  case fiat_on_ramp_payment_method_apple_pay = "FIAT_ON_RAMP_PAYMENT_METHOD_APPLE_PAY"
-  case fiat_on_ramp_payment_method_gbp_bank_transfer =
-    "FIAT_ON_RAMP_PAYMENT_METHOD_GBP_BANK_TRANSFER"
-  case fiat_on_ramp_payment_method_gbp_open_banking_payment =
-    "FIAT_ON_RAMP_PAYMENT_METHOD_GBP_OPEN_BANKING_PAYMENT"
-  case fiat_on_ramp_payment_method_google_pay = "FIAT_ON_RAMP_PAYMENT_METHOD_GOOGLE_PAY"
-  case fiat_on_ramp_payment_method_sepa_bank_transfer =
-    "FIAT_ON_RAMP_PAYMENT_METHOD_SEPA_BANK_TRANSFER"
-  case fiat_on_ramp_payment_method_pix_instant_payment =
-    "FIAT_ON_RAMP_PAYMENT_METHOD_PIX_INSTANT_PAYMENT"
-  case fiat_on_ramp_payment_method_paypal = "FIAT_ON_RAMP_PAYMENT_METHOD_PAYPAL"
-  case fiat_on_ramp_payment_method_venmo = "FIAT_ON_RAMP_PAYMENT_METHOD_VENMO"
-  case fiat_on_ramp_payment_method_moonpay_balance = "FIAT_ON_RAMP_PAYMENT_METHOD_MOONPAY_BALANCE"
-  case fiat_on_ramp_payment_method_crypto_account = "FIAT_ON_RAMP_PAYMENT_METHOD_CRYPTO_ACCOUNT"
-  case fiat_on_ramp_payment_method_fiat_wallet = "FIAT_ON_RAMP_PAYMENT_METHOD_FIAT_WALLET"
-  case fiat_on_ramp_payment_method_ach_bank_account = "FIAT_ON_RAMP_PAYMENT_METHOD_ACH_BANK_ACCOUNT"
+public enum v1FiatRampCurrency: String, Codable, Sendable {
+  case fiat_ramp_currency_aud = "FIAT_RAMP_CURRENCY_AUD"
+  case fiat_ramp_currency_bgn = "FIAT_RAMP_CURRENCY_BGN"
+  case fiat_ramp_currency_brl = "FIAT_RAMP_CURRENCY_BRL"
+  case fiat_ramp_currency_cad = "FIAT_RAMP_CURRENCY_CAD"
+  case fiat_ramp_currency_chf = "FIAT_RAMP_CURRENCY_CHF"
+  case fiat_ramp_currency_cop = "FIAT_RAMP_CURRENCY_COP"
+  case fiat_ramp_currency_czk = "FIAT_RAMP_CURRENCY_CZK"
+  case fiat_ramp_currency_dkk = "FIAT_RAMP_CURRENCY_DKK"
+  case fiat_ramp_currency_dop = "FIAT_RAMP_CURRENCY_DOP"
+  case fiat_ramp_currency_egp = "FIAT_RAMP_CURRENCY_EGP"
+  case fiat_ramp_currency_eur = "FIAT_RAMP_CURRENCY_EUR"
+  case fiat_ramp_currency_gbp = "FIAT_RAMP_CURRENCY_GBP"
+  case fiat_ramp_currency_hkd = "FIAT_RAMP_CURRENCY_HKD"
+  case fiat_ramp_currency_idr = "FIAT_RAMP_CURRENCY_IDR"
+  case fiat_ramp_currency_ils = "FIAT_RAMP_CURRENCY_ILS"
+  case fiat_ramp_currency_jod = "FIAT_RAMP_CURRENCY_JOD"
+  case fiat_ramp_currency_kes = "FIAT_RAMP_CURRENCY_KES"
+  case fiat_ramp_currency_kwd = "FIAT_RAMP_CURRENCY_KWD"
+  case fiat_ramp_currency_lkr = "FIAT_RAMP_CURRENCY_LKR"
+  case fiat_ramp_currency_mxn = "FIAT_RAMP_CURRENCY_MXN"
+  case fiat_ramp_currency_ngn = "FIAT_RAMP_CURRENCY_NGN"
+  case fiat_ramp_currency_nok = "FIAT_RAMP_CURRENCY_NOK"
+  case fiat_ramp_currency_nzd = "FIAT_RAMP_CURRENCY_NZD"
+  case fiat_ramp_currency_omr = "FIAT_RAMP_CURRENCY_OMR"
+  case fiat_ramp_currency_pen = "FIAT_RAMP_CURRENCY_PEN"
+  case fiat_ramp_currency_pln = "FIAT_RAMP_CURRENCY_PLN"
+  case fiat_ramp_currency_ron = "FIAT_RAMP_CURRENCY_RON"
+  case fiat_ramp_currency_sek = "FIAT_RAMP_CURRENCY_SEK"
+  case fiat_ramp_currency_thb = "FIAT_RAMP_CURRENCY_THB"
+  case fiat_ramp_currency_try = "FIAT_RAMP_CURRENCY_TRY"
+  case fiat_ramp_currency_twd = "FIAT_RAMP_CURRENCY_TWD"
+  case fiat_ramp_currency_usd = "FIAT_RAMP_CURRENCY_USD"
+  case fiat_ramp_currency_vnd = "FIAT_RAMP_CURRENCY_VND"
+  case fiat_ramp_currency_zar = "FIAT_RAMP_CURRENCY_ZAR"
 }
 
-public enum v1FiatOnRampProvider: String, Codable, Sendable {
-  case fiat_on_ramp_provider_coinbase = "FIAT_ON_RAMP_PROVIDER_COINBASE"
-  case fiat_on_ramp_provider_moonpay = "FIAT_ON_RAMP_PROVIDER_MOONPAY"
+public enum v1FiatRampPaymentMethod: String, Codable, Sendable {
+  case fiat_ramp_payment_method_credit_debit_card = "FIAT_RAMP_PAYMENT_METHOD_CREDIT_DEBIT_CARD"
+  case fiat_ramp_payment_method_apple_pay = "FIAT_RAMP_PAYMENT_METHOD_APPLE_PAY"
+  case fiat_ramp_payment_method_google_pay = "FIAT_RAMP_PAYMENT_METHOD_GOOGLE_PAY"
+  case fiat_ramp_payment_method_paypal = "FIAT_RAMP_PAYMENT_METHOD_PAYPAL"
+  case fiat_ramp_payment_method_moonpay_balance = "FIAT_RAMP_PAYMENT_METHOD_MOONPAY_BALANCE"
+  case fiat_ramp_payment_method_fiat_wallet = "FIAT_RAMP_PAYMENT_METHOD_FIAT_WALLET"
+  case fiat_ramp_payment_method_ach_bank_account = "FIAT_RAMP_PAYMENT_METHOD_ACH_BANK_ACCOUNT"
+}
+
+public enum v1FiatRampProvider: String, Codable, Sendable {
+  case fiat_ramp_provider_coinbase = "FIAT_RAMP_PROVIDER_COINBASE"
+  case fiat_ramp_provider_moonpay = "FIAT_RAMP_PROVIDER_MOONPAY"
+  case fiat_ramp_provider_meld = "FIAT_RAMP_PROVIDER_MELD"
 }
 
 public struct v1GetActivePoliciesRequest: Codable, Sendable {
@@ -7211,6 +8065,98 @@ public struct v1GetEarnWithdrawStatusResponse: Codable, Sendable {
   }
 }
 
+public struct v1GetFiatOffRampQuotesRequest: Codable, Sendable {
+  /// CAIP-19 asset to sell. Each value is supported for both Coinbase and MoonPay sell, the same set as on-ramp.
+  public let caip19: String
+  /// ISO 3166-1 alpha-2 country code of the selling user, for example US. When omitted, the country is taken from the location of the request.
+  public let countryCode: String?
+  /// ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.
+  public let countrySubdivisionCode: String?
+  /// Crypto amount the user wants to sell, in major units of the caip19 asset. For example, "0.05" for 0.05 ETH. The wallet address is not part of this query.
+  public let cryptoAmount: String
+  /// Fiat currency the user receives, for example USD.
+  public let fiatCurrencyCode: v1FiatRampCurrency
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  /// Quote sandbox credentials when true. Defaults to false.
+  public let sandboxMode: Bool?
+
+  public init(
+    caip19: String,
+    countryCode: String? = nil,
+    countrySubdivisionCode: String? = nil,
+    cryptoAmount: String,
+    fiatCurrencyCode: v1FiatRampCurrency,
+    organizationId: String,
+    sandboxMode: Bool? = nil
+  ) {
+    self.caip19 = caip19
+    self.countryCode = countryCode
+    self.countrySubdivisionCode = countrySubdivisionCode
+    self.cryptoAmount = cryptoAmount
+    self.fiatCurrencyCode = fiatCurrencyCode
+    self.organizationId = organizationId
+    self.sandboxMode = sandboxMode
+  }
+}
+
+public struct v1GetFiatOffRampQuotesResponse: Codable, Sendable {
+  /// One quote per provider and payment method that can serve this route. Empty when none can.
+  public let quotes: [v1FiatOffRampQuote]
+
+  public init(
+    quotes: [v1FiatOffRampQuote]
+  ) {
+    self.quotes = quotes
+  }
+}
+
+public struct v1GetFiatOnRampQuotesRequest: Codable, Sendable {
+  /// CAIP-19 asset to buy.
+  public let caip19: String
+  /// ISO 3166-1 alpha-2 country code of the purchasing user, for example US. When omitted, the country is taken from the location of the request.
+  public let countryCode: String?
+  /// ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.
+  public let countrySubdivisionCode: String?
+  /// Fiat amount the user wants to spend, in major units of fiat_currency_code. For example, "100" for 100 USD.
+  public let fiatAmount: String
+  /// Fiat currency for fiat_amount, for example USD.
+  public let fiatCurrencyCode: v1FiatRampCurrency
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  /// Quote sandbox credentials when true. Defaults to false.
+  public let sandboxMode: Bool?
+
+  public init(
+    caip19: String,
+    countryCode: String? = nil,
+    countrySubdivisionCode: String? = nil,
+    fiatAmount: String,
+    fiatCurrencyCode: v1FiatRampCurrency,
+    organizationId: String,
+    sandboxMode: Bool? = nil
+  ) {
+    self.caip19 = caip19
+    self.countryCode = countryCode
+    self.countrySubdivisionCode = countrySubdivisionCode
+    self.fiatAmount = fiatAmount
+    self.fiatCurrencyCode = fiatCurrencyCode
+    self.organizationId = organizationId
+    self.sandboxMode = sandboxMode
+  }
+}
+
+public struct v1GetFiatOnRampQuotesResponse: Codable, Sendable {
+  /// One quote per provider and payment method that can serve this route. Empty when none can.
+  public let quotes: [v1FiatOnRampQuote]
+
+  public init(
+    quotes: [v1FiatOnRampQuote]
+  ) {
+    self.quotes = quotes
+  }
+}
+
 public struct v1GetGasUsageRequest: Codable, Sendable {
   /// Unique identifier for a given Organization.
   public let organizationId: String
@@ -7241,16 +8187,110 @@ public struct v1GetGasUsageResponse: Codable, Sendable {
   }
 }
 
-public struct v1GetIpAllowlistRequest: Codable, Sendable {
+public struct v1GetIndicativeSwapQuoteRequest: Codable, Sendable {
+  /// Raw public address that would receive the output asset. Required for cross-protocol swaps and rejected otherwise.
+  public let destinationAddress: String?
+  /// Preview the price with Turnkey paying the provider fees. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
+  public let feeSponsorship: Bool?
+  /// Preview a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
+  public let fixedRate: Bool?
+  /// Exact base-unit amount of the input asset.
+  public let inputAmount: String
+  /// CAIP-19 asset ID for the input asset.
+  public let inputToken: String
   /// Unique identifier for a given Organization.
   public let organizationId: String
-  /// If provided, return only the allowlist for this specific API key.
+  /// CAIP-19 asset ID for the output asset.
+  public let outputToken: String
+  /// Wallet account address that would send the input asset. It must belong to the organization.
+  public let signWith: String
+  /// Maximum allowed slippage in basis points, at most 5000. When omitted, the provider chooses the slippage.
+  public let slippageBps: String?
+
+  public init(
+    destinationAddress: String? = nil,
+    feeSponsorship: Bool? = nil,
+    fixedRate: Bool? = nil,
+    inputAmount: String,
+    inputToken: String,
+    organizationId: String,
+    outputToken: String,
+    signWith: String,
+    slippageBps: String? = nil
+  ) {
+    self.destinationAddress = destinationAddress
+    self.feeSponsorship = feeSponsorship
+    self.fixedRate = fixedRate
+    self.inputAmount = inputAmount
+    self.inputToken = inputToken
+    self.organizationId = organizationId
+    self.outputToken = outputToken
+    self.signWith = signWith
+    self.slippageBps = slippageBps
+  }
+}
+
+public struct v1GetIndicativeSwapQuoteResponse: Codable, Sendable {
+  /// Client app fee in basis points included in this quote. "0" when no client fee applies.
+  public let clientFeeBps: String
+  /// Estimated charges this swap would add to your invoice, one field per swap line item. Present when fee_sponsorship or fixed_rate is true.
+  public let estimatedCharges: v1SwapCharges?
+  /// Deprecated: use estimated_charges.fixed_rate_adjustment_usd. Estimated fixed-rate adjustment in USD from the customer's side: positive is a cost, negative an earning. Present only for fixed-rate quotes the provider priced.
+  public let estimatedFixedRateAdjustmentUsd: String?
+  /// Provider's estimated time to complete the swap, in seconds.
+  public let estimatedTimeSeconds: String?
+  /// Whether this quote has Turnkey paying the execution costs.
+  public let feeSponsorship: Bool
+  /// Whether this quote uses a 1:1 fixed rate.
+  public let fixedRate: Bool
+  /// Minimum base-unit amount of the output asset after slippage.
+  public let minOutputAmount: String
+  /// Estimated base-unit amount of the output asset.
+  public let outputAmount: String
+  /// Swap provider that produced this quote.
+  public let provider: String
+  /// Slippage tolerance in basis points the provider applied.
+  public let slippageBps: String?
+
+  public init(
+    clientFeeBps: String,
+    estimatedCharges: v1SwapCharges? = nil,
+    estimatedFixedRateAdjustmentUsd: String? = nil,
+    estimatedTimeSeconds: String? = nil,
+    feeSponsorship: Bool,
+    fixedRate: Bool,
+    minOutputAmount: String,
+    outputAmount: String,
+    provider: String,
+    slippageBps: String? = nil
+  ) {
+    self.clientFeeBps = clientFeeBps
+    self.estimatedCharges = estimatedCharges
+    self.estimatedFixedRateAdjustmentUsd = estimatedFixedRateAdjustmentUsd
+    self.estimatedTimeSeconds = estimatedTimeSeconds
+    self.feeSponsorship = feeSponsorship
+    self.fixedRate = fixedRate
+    self.minOutputAmount = minOutputAmount
+    self.outputAmount = outputAmount
+    self.provider = provider
+    self.slippageBps = slippageBps
+  }
+}
+
+public struct v1GetIpAllowlistRequest: Codable, Sendable {
+  /// An organization policy applies to that organization only. An API key policy applies to the organization family.
+  public let allowlistType: v1IpAllowlistType
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  /// Required for an API key policy. Absent for an organization policy.
   public let publicKey: String?
 
   public init(
+    allowlistType: v1IpAllowlistType,
     organizationId: String,
     publicKey: String? = nil
   ) {
+    self.allowlistType = allowlistType
     self.organizationId = organizationId
     self.publicKey = publicKey
   }
@@ -7655,6 +8695,8 @@ public struct v1GetSendTransactionStatusResponse: Codable, Sendable {
   public let eth: v1EthSendTransactionStatus?
   /// Solana-specific transaction status.
   public let solana: v1SolanaSendTransactionStatus?
+  /// Tron-specific transaction status.
+  public let tron: v1TronSendTransactionStatus?
   /// The error encountered when broadcasting or confirming the transaction, if any.
   public let txError: String?
   /// The current status of the send transaction.
@@ -7664,12 +8706,14 @@ public struct v1GetSendTransactionStatusResponse: Codable, Sendable {
     error: v1TxError? = nil,
     eth: v1EthSendTransactionStatus? = nil,
     solana: v1SolanaSendTransactionStatus? = nil,
+    tron: v1TronSendTransactionStatus? = nil,
     txError: String? = nil,
     txStatus: String
   ) {
     self.error = error
     self.eth = eth
     self.solana = solana
+    self.tron = tron
     self.txError = txError
     self.txStatus = txStatus
   }
@@ -7772,7 +8816,7 @@ public struct v1GetSmartContractInterfacesResponse: Codable, Sendable {
 }
 
 public struct v1GetSubOrgIdsRequest: Codable, Sendable {
-  /// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'WALLET_ACCOUNT_ADDRESS' or 'PUBLIC_KEY'
+  /// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'WALLET_ACCOUNT_ADDRESS', 'WALLET_AUTH_TOKEN', or 'PUBLIC_KEY'
   public let filterType: String?
   /// The value of the filter to apply for the specified type. For example, a specific email or name string.
   public let filterValue: String?
@@ -7845,6 +8889,8 @@ public struct v1GetSwapStatusRequest: Codable, Sendable {
 }
 
 public struct v1GetSwapStatusResponse: Codable, Sendable {
+  /// Final charges this swap added to your invoice, one field per swap line item. Present once a fee-sponsored or fixed-rate swap's costs are settled; a swap that failed or was refunded settles at zero.
+  public let charges: v1SwapCharges?
   /// Address that receives the output asset.
   public let destinationAddress: String?
   /// Provider-reported destination-chain transaction hashes; cross-chain COMPLETED only.
@@ -7873,6 +8919,7 @@ public struct v1GetSwapStatusResponse: Codable, Sendable {
   public let updatedAt: String
 
   public init(
+    charges: v1SwapCharges? = nil,
     destinationAddress: String? = nil,
     destinationTxHashes: [String]? = nil,
     error: v1SwapError? = nil,
@@ -7887,6 +8934,7 @@ public struct v1GetSwapStatusResponse: Codable, Sendable {
     swapKind: String,
     updatedAt: String
   ) {
+    self.charges = charges
     self.destinationAddress = destinationAddress
     self.destinationTxHashes = destinationTxHashes
     self.error = error
@@ -8075,6 +9123,54 @@ public struct v1GetTvcDeploymentResponse: Codable, Sendable {
   }
 }
 
+public struct v1GetTvcManifestGenerationInfoRequest: Codable, Sendable {
+  public let appId: String
+  public let organizationId: String
+  /// QOS version of the deployment. Defaults to the latest recommended TVC QOS version.
+  public let qosVersion: String?
+
+  public init(
+    appId: String,
+    organizationId: String,
+    qosVersion: String? = nil
+  ) {
+    self.appId = appId
+    self.organizationId = organizationId
+    self.qosVersion = qosVersion
+  }
+}
+
+public struct v1GetTvcManifestGenerationInfoResponse: Codable, Sendable {
+  public let defaultDnsResolvers: [String]?
+  public let namespace: String
+  public let nonce: Int
+  public let pcr0: String
+  public let pcr1: String
+  public let pcr2: String
+  public let pcr3: String
+  public let qosVersion: String
+
+  public init(
+    defaultDnsResolvers: [String]? = nil,
+    namespace: String,
+    nonce: Int,
+    pcr0: String,
+    pcr1: String,
+    pcr2: String,
+    pcr3: String,
+    qosVersion: String
+  ) {
+    self.defaultDnsResolvers = defaultDnsResolvers
+    self.namespace = namespace
+    self.nonce = nonce
+    self.pcr0 = pcr0
+    self.pcr1 = pcr1
+    self.pcr2 = pcr2
+    self.pcr3 = pcr3
+    self.qosVersion = qosVersion
+  }
+}
+
 public struct v1GetTvcOperatorsRequest: Codable, Sendable {
   /// Unique identifier for a given Organization.
   public let organizationId: String
@@ -8192,7 +9288,7 @@ public struct v1GetUsersResponse: Codable, Sendable {
 }
 
 public struct v1GetVerifiedSubOrgIdsRequest: Codable, Sendable {
-  /// Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', or 'PUBLIC_KEY'
+  /// Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'.
   public let filterType: String?
   /// The value of the filter to apply for the specified type. For example, a specific email or phone number string.
   public let filterValue: String?
@@ -8323,6 +9419,32 @@ public struct v1GetWalletAddressBalancesResponse: Codable, Sendable {
   }
 }
 
+public struct v1GetWalletAuthenticatorsRequest: Codable, Sendable {
+  /// Unique identifier for a given organization.
+  public let organizationId: String
+  /// Unique identifier for a given user.
+  public let userId: String
+
+  public init(
+    organizationId: String,
+    userId: String
+  ) {
+    self.organizationId = organizationId
+    self.userId = userId
+  }
+}
+
+public struct v1GetWalletAuthenticatorsResponse: Codable, Sendable {
+  /// A list of wallet authenticators.
+  public let walletAuthenticators: [v1WalletAuthenticator]
+
+  public init(
+    walletAuthenticators: [v1WalletAuthenticator]
+  ) {
+    self.walletAuthenticators = walletAuthenticators
+  }
+}
+
 public struct v1GetWalletRequest: Codable, Sendable {
   /// Unique identifier for a given Organization.
   public let organizationId: String
@@ -8410,6 +9532,49 @@ public enum v1HashFunction: String, Codable, Sendable {
   case hash_function_sha256 = "HASH_FUNCTION_SHA256"
   case hash_function_keccak256 = "HASH_FUNCTION_KECCAK256"
   case hash_function_not_applicable = "HASH_FUNCTION_NOT_APPLICABLE"
+}
+
+public struct v1HttpAuthzV1Inputs: Codable, Sendable {
+  /// SHA-256 digest of the bound request body, as `sha-256=:<base64>:`. For a request with no body, the digest of empty content.
+  public let bodyDigest: String
+  /// SHA-256 digest of each bound header value, as `sha-256=:<base64>:`. One entry per entry in `header_names`.
+  public let headerDigest: [String]?
+  /// Lowercase names of the bound request headers, in order. At most 32 unique names of at most 64 characters each. Cannot include `authorization` or hop-by-hop headers (`proxy-authorization`, `connection`, `keep-alive`, `proxy-connection`, `te`, `transfer-encoding`, `upgrade`).
+  public let headerNames: [String]?
+  /// Unix time in seconds. Becomes the `iat` claim.
+  public let issuedAt: String
+  /// HTTP method of the bound request. One of `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, or `DELETE`.
+  public let method: String
+  /// Path of the bound request, starting with `/`.
+  public let path: String
+  /// Query of the bound request without the leading `?`, or empty for no query.
+  public let query: String?
+  /// ID of a user in the organization, as a lowercase UUID. Becomes the `sub` claim.
+  public let subject: String
+  /// Lifetime of the JWT in seconds, from 1 to 300. `exp` is `issued_at + time_to_live_seconds`.
+  public let timeToLiveSeconds: String
+
+  public init(
+    bodyDigest: String,
+    headerDigest: [String]? = nil,
+    headerNames: [String]? = nil,
+    issuedAt: String,
+    method: String,
+    path: String,
+    query: String? = nil,
+    subject: String,
+    timeToLiveSeconds: String
+  ) {
+    self.bodyDigest = bodyDigest
+    self.headerDigest = headerDigest
+    self.headerNames = headerNames
+    self.issuedAt = issuedAt
+    self.method = method
+    self.path = path
+    self.query = query
+    self.subject = subject
+    self.timeToLiveSeconds = timeToLiveSeconds
+  }
 }
 
 public struct v1ImportPrivateKeyIntent: Codable, Sendable {
@@ -8610,100 +9775,6 @@ public struct v1ImportWalletResult: Codable, Sendable {
   }
 }
 
-public struct v1InitFiatOnRampIntent: Codable, Sendable {
-  /// ISO 3166-1 two-digit country code for Coinbase representing the purchasing user’s country of residence, e.g., US, GB.
-  public let countryCode: String?
-  /// ISO 3166-2 two-digit country subdivision code for Coinbase representing the purchasing user’s subdivision of residence within their country, e.g. NY. Required if country_code=US.
-  public let countrySubdivisionCode: String?
-  /// Code for the cryptocurrency to be purchased, e.g., btc, eth. Maps to MoonPay's currencyCode or Coinbase's defaultAsset.
-  public let cryptoCurrencyCode: v1FiatOnRampCryptoCurrency
-  /// Specifies a preset fiat amount for the transaction, e.g., '100'. Must be greater than '20'. If not provided, the user will be prompted to enter an amount.
-  public let fiatCurrencyAmount: String?
-  /// Code for the fiat currency to be used in the transaction, e.g., USD, EUR.
-  public let fiatCurrencyCode: v1FiatOnRampCurrency?
-  /// Blockchain network to be used for the transaction, e.g., bitcoin, ethereum. Maps to MoonPay's network or Coinbase's defaultNetwork.
-  public let network: v1FiatOnRampBlockchainNetwork
-  /// Enum to specify which on-ramp provider to use
-  public let onrampProvider: v1FiatOnRampProvider
-  /// Pre-selected payment method, e.g., CREDIT_DEBIT_CARD, APPLE_PAY. Validated against the chosen provider.
-  public let paymentMethod: v1FiatOnRampPaymentMethod?
-  /// Optional flag to indicate whether to use the sandbox mode to simulate transactions for the on-ramp provider. Default is false.
-  public let sandboxMode: Bool?
-  /// Optional MoonPay Widget URL to sign when using MoonPay client SDKs with URL Signing enabled.
-  public let urlForSignature: String?
-  /// Destination wallet address for the buy transaction.
-  public let walletAddress: String
-
-  public init(
-    countryCode: String? = nil,
-    countrySubdivisionCode: String? = nil,
-    cryptoCurrencyCode: v1FiatOnRampCryptoCurrency,
-    fiatCurrencyAmount: String? = nil,
-    fiatCurrencyCode: v1FiatOnRampCurrency? = nil,
-    network: v1FiatOnRampBlockchainNetwork,
-    onrampProvider: v1FiatOnRampProvider,
-    paymentMethod: v1FiatOnRampPaymentMethod? = nil,
-    sandboxMode: Bool? = nil,
-    urlForSignature: String? = nil,
-    walletAddress: String
-  ) {
-    self.countryCode = countryCode
-    self.countrySubdivisionCode = countrySubdivisionCode
-    self.cryptoCurrencyCode = cryptoCurrencyCode
-    self.fiatCurrencyAmount = fiatCurrencyAmount
-    self.fiatCurrencyCode = fiatCurrencyCode
-    self.network = network
-    self.onrampProvider = onrampProvider
-    self.paymentMethod = paymentMethod
-    self.sandboxMode = sandboxMode
-    self.urlForSignature = urlForSignature
-    self.walletAddress = walletAddress
-  }
-}
-
-public struct v1InitFiatOnRampRequest: Codable, Sendable {
-  public let generateAppProofs: Bool?
-  /// Unique identifier for a given Organization.
-  public let organizationId: String
-  public let parameters: v1InitFiatOnRampIntent
-  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
-  public let timestampMs: String
-  public let type: String
-
-  public init(
-    generateAppProofs: Bool? = nil,
-    organizationId: String,
-    parameters: v1InitFiatOnRampIntent,
-    timestampMs: String,
-    type: String
-  ) {
-    self.generateAppProofs = generateAppProofs
-    self.organizationId = organizationId
-    self.parameters = parameters
-    self.timestampMs = timestampMs
-    self.type = type
-  }
-}
-
-public struct v1InitFiatOnRampResult: Codable, Sendable {
-  /// Unique identifier used to retrieve transaction statuses for a given fiat on-ramp flow.
-  public let onRampTransactionId: String
-  /// Unique URL for a given fiat on-ramp flow.
-  public let onRampUrl: String
-  /// Optional signature of the MoonPay Widget URL. The signature is generated if the Init Fiat On Ramp intent includes the urlForSignature field. The signature can be used to initialize the MoonPay SDKs when URL signing is enabled for your project.
-  public let onRampUrlSignature: String?
-
-  public init(
-    onRampTransactionId: String,
-    onRampUrl: String,
-    onRampUrlSignature: String? = nil
-  ) {
-    self.onRampTransactionId = onRampTransactionId
-    self.onRampUrl = onRampUrl
-    self.onRampUrlSignature = onRampUrlSignature
-  }
-}
-
 public struct v1InitImportPrivateKeyIntent: Codable, Sendable {
   /// The ID of the User importing a Private Key.
   public let userId: String
@@ -8840,6 +9911,56 @@ public struct v1InitImportWalletResult: Codable, Sendable {
     importBundle: String
   ) {
     self.importBundle = importBundle
+  }
+}
+
+public struct v1InitOauth2AuthenticateIntent: Codable, Sendable {
+  /// The transport encryption suite for the OAuth 2.0 authentication target.
+  public let encryptionSuite: v1TransportEncryptionSuite
+  /// The OAuth 2.0 credential whose authentication inputs will be encrypted to the target.
+  public let oauth2CredentialId: String
+
+  public init(
+    encryptionSuite: v1TransportEncryptionSuite,
+    oauth2CredentialId: String
+  ) {
+    self.encryptionSuite = encryptionSuite
+    self.oauth2CredentialId = oauth2CredentialId
+  }
+}
+
+public struct v1InitOauth2AuthenticateRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1InitOauth2AuthenticateIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1InitOauth2AuthenticateIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1InitOauth2AuthenticateResult: Codable, Sendable {
+  /// The TLS Fetcher-signed encryption target for OAuth 2.0 authentication inputs.
+  public let enclaveTargetMessage: String
+
+  public init(
+    enclaveTargetMessage: String
+  ) {
+    self.enclaveTargetMessage = enclaveTargetMessage
   }
 }
 
@@ -9350,6 +10471,7 @@ public struct v1Intent: Codable, Sendable {
   public let acceptInvitationIntent: v1AcceptInvitationIntent?
   public let acceptInvitationIntentV2: v1AcceptInvitationIntentV2?
   public let activateBillingTierIntent: billingActivateBillingTierIntent?
+  public let addNotificationDomainsIntent: v1AddNotificationDomainsIntent?
   public let approveActivityIntent: v1ApproveActivityIntent?
   public let claimEarnFeesIntent: v1ClaimEarnFeesIntent?
   public let claimSwapFeesIntent: v1ClaimSwapFeesIntent?
@@ -9358,9 +10480,12 @@ public struct v1Intent: Codable, Sendable {
   public let createApiOnlyUsersIntent: v1CreateApiOnlyUsersIntent?
   public let createAuthenticatorsIntent: v1CreateAuthenticatorsIntent?
   public let createAuthenticatorsIntentV2: v1CreateAuthenticatorsIntentV2?
-  public let createFiatOnRampCredentialIntent: v1CreateFiatOnRampCredentialIntent?
+  public let createExternalSignerIntentV1: v1CreateExternalSignerIntentV1?
+  public let createFiatOffRampSessionIntent: v1CreateFiatOffRampSessionIntent?
   public let createFiatOnRampSessionIntent: v1CreateFiatOnRampSessionIntent?
+  public let createFiatRampCredentialIntent: v1CreateFiatRampCredentialIntent?
   public let createInvitationsIntent: v1CreateInvitationsIntent?
+  public let createIpAllowlistsIntent: v1CreateIpAllowlistsIntent?
   public let createMfaPolicyIntent: v1CreateMfaPolicyIntent?
   public let createOauth2CredentialIntent: v1CreateOauth2CredentialIntent?
   public let createOauthProvidersIntent: v1CreateOauthProvidersIntent?
@@ -9387,6 +10512,7 @@ public struct v1Intent: Codable, Sendable {
   public let createSubOrganizationIntentV6: v1CreateSubOrganizationIntentV6?
   public let createSubOrganizationIntentV7: v1CreateSubOrganizationIntentV7?
   public let createSubOrganizationIntentV8: v1CreateSubOrganizationIntentV8?
+  public let createSubOrganizationIntentV9: v1CreateSubOrganizationIntentV9?
   public let createSwapQuoteIntent: v1CreateSwapQuoteIntent?
   public let createSwapQuoteIntentV2: v1CreateSwapQuoteIntentV2?
   public let createSwapQuoteIntentV3: v1CreateSwapQuoteIntentV3?
@@ -9395,20 +10521,24 @@ public struct v1Intent: Codable, Sendable {
   public let createTvcManifestApprovalsIntent: v1CreateTvcManifestApprovalsIntent?
   public let createTvcOperatorIntent: v1CreateTvcOperatorIntent?
   public let createTvcQuorumKeyIntent: v1CreateTvcQuorumKeyIntent?
+  public let createUsageControlIntent: v1CreateUsageControlIntent?
   public let createUserTagIntent: v1CreateUserTagIntent?
   public let createUsersIntent: v1CreateUsersIntent?
   public let createUsersIntentV2: v1CreateUsersIntentV2?
   public let createUsersIntentV3: v1CreateUsersIntentV3?
   public let createUsersIntentV4: v1CreateUsersIntentV4?
-  public let createVelocityControlIntent: v1CreateVelocityControlIntent?
   public let createWalletAccountsIntent: v1CreateWalletAccountsIntent?
+  public let createWalletAuthenticatorsIntent: v1CreateWalletAuthenticatorsIntent?
   public let createWalletIntent: v1CreateWalletIntent?
   public let createWebhookEndpointIntent: v1CreateWebhookEndpointIntent?
   public let deleteApiKeysIntent: v1DeleteApiKeysIntent?
   public let deleteAuthenticatorsIntent: v1DeleteAuthenticatorsIntent?
+  public let deleteExternalSignerIntentV1: v1DeleteExternalSignerIntentV1?
   public let deleteFiatOnRampCredentialIntent: v1DeleteFiatOnRampCredentialIntent?
   public let deleteInvitationIntent: v1DeleteInvitationIntent?
+  public let deleteIpAllowlistsIntent: v1DeleteIpAllowlistsIntent?
   public let deleteMfaPolicyIntent: v1DeleteMfaPolicyIntent?
+  public let deleteNotificationDomainsIntent: v1DeleteNotificationDomainsIntent?
   public let deleteOauth2CredentialIntent: v1DeleteOauth2CredentialIntent?
   public let deleteOauthProvidersIntent: v1DeleteOauthProvidersIntent?
   public let deleteOrganizationIntent: v1DeleteOrganizationIntent?
@@ -9422,14 +10552,16 @@ public struct v1Intent: Codable, Sendable {
   public let deleteSubOrganizationIntent: v1DeleteSubOrganizationIntent?
   public let deleteTvcAppAndDeploymentsIntent: v1DeleteTvcAppAndDeploymentsIntent?
   public let deleteTvcDeploymentIntent: v1DeleteTvcDeploymentIntent?
+  public let deleteUsageControlsIntent: v1DeleteUsageControlsIntent?
   public let deleteUserTagsIntent: v1DeleteUserTagsIntent?
   public let deleteUsersIntent: v1DeleteUsersIntent?
-  public let deleteVelocityControlsIntent: v1DeleteVelocityControlsIntent?
   public let deleteWalletAccountsIntent: v1DeleteWalletAccountsIntent?
+  public let deleteWalletAuthenticatorsIntent: v1DeleteWalletAuthenticatorsIntent?
   public let deleteWalletsIntent: v1DeleteWalletsIntent?
   public let deleteWebhookEndpointIntent: v1DeleteWebhookEndpointIntent?
   public let disableAuthProxyIntent: v1DisableAuthProxyIntent?
   public let disablePrivateKeyIntent: v1DisablePrivateKeyIntent?
+  public let disableSmsForCountriesIntent: v1DisableSmsForCountriesIntent?
   public let earnClaimRewardsIntent: v1EarnClaimRewardsIntent?
   public let earnDeployWrapperIntent: v1EarnDeployWrapperIntent?
   public let earnDepositIntent: v1EarnDepositIntent?
@@ -9439,6 +10571,7 @@ public struct v1Intent: Codable, Sendable {
   public let emailAuthIntentV2: v1EmailAuthIntentV2?
   public let emailAuthIntentV3: v1EmailAuthIntentV3?
   public let enableAuthProxyIntent: v1EnableAuthProxyIntent?
+  public let enableSmsForCountriesIntent: v1EnableSmsForCountriesIntent?
   public let ethSendRawTransactionIntent: v1EthSendRawTransactionIntent?
   public let ethSendTransactionIntent: v1EthSendTransactionIntent?
   public let ethSendTransactionIntentV2: v1EthSendTransactionIntentV2?
@@ -9446,6 +10579,7 @@ public struct v1Intent: Codable, Sendable {
   public let executeSwapIntent: v1ExecuteSwapIntent?
   public let executeSwapIntentV2: v1ExecuteSwapIntentV2?
   public let executeSwapIntentV3: v1ExecuteSwapIntentV3?
+  public let executeSwapIntentV4: v1ExecuteSwapIntentV4?
   public let exportPrivateKeyIntent: v1ExportPrivateKeyIntent?
   public let exportSecretsIntent: v1ExportSecretsIntent?
   public let exportWalletAccountIntent: v1ExportWalletAccountIntent?
@@ -9453,10 +10587,10 @@ public struct v1Intent: Codable, Sendable {
   public let importPrivateKeyIntent: v1ImportPrivateKeyIntent?
   public let importSecretsIntent: v1ImportSecretsIntent?
   public let importWalletIntent: v1ImportWalletIntent?
-  public let initFiatOnRampIntent: v1InitFiatOnRampIntent?
   public let initImportPrivateKeyIntent: v1InitImportPrivateKeyIntent?
   public let initImportSecretsIntent: v1InitImportSecretsIntent?
   public let initImportWalletIntent: v1InitImportWalletIntent?
+  public let initOauth2AuthenticateIntent: v1InitOauth2AuthenticateIntent?
   public let initOtpAuthIntent: v1InitOtpAuthIntent?
   public let initOtpAuthIntentV2: v1InitOtpAuthIntentV2?
   public let initOtpAuthIntentV3: v1InitOtpAuthIntentV3?
@@ -9465,7 +10599,9 @@ public struct v1Intent: Codable, Sendable {
   public let initOtpIntentV3: v1InitOtpIntentV3?
   public let initUserEmailRecoveryIntent: v1InitUserEmailRecoveryIntent?
   public let initUserEmailRecoveryIntentV2: v1InitUserEmailRecoveryIntentV2?
+  public let mintJwtIntent: v1MintJwtIntent?
   public let oauth2AuthenticateIntent: v1Oauth2AuthenticateIntent?
+  public let oauth2AuthenticateIntentV2: v1Oauth2AuthenticateIntentV2?
   public let oauthIntent: v1OauthIntent?
   public let oauthLoginIntent: v1OauthLoginIntent?
   public let otpAuthIntent: v1OtpAuthIntent?
@@ -9478,6 +10614,7 @@ public struct v1Intent: Codable, Sendable {
   public let removeIpAllowlistIntent: v1RemoveIpAllowlistIntent?
   public let removeOrganizationFeatureIntent: v1RemoveOrganizationFeatureIntent?
   public let restoreTvcDeploymentIntent: v1RestoreTvcDeploymentIntent?
+  public let setIpAllowlistEnforcementIntent: v1SetIpAllowlistEnforcementIntent?
   public let setIpAllowlistIntent: v1SetIpAllowlistIntent?
   public let setOrganizationFeatureIntent: v1SetOrganizationFeatureIntent?
   public let setPaymentMethodIntent: billingSetPaymentMethodIntent?
@@ -9494,9 +10631,11 @@ public struct v1Intent: Codable, Sendable {
   public let sparkPrepareTransferIntent: v1SparkPrepareTransferIntent?
   public let sparkSignFrostIntent: v1SparkSignFrostIntent?
   public let stampLoginIntent: v1StampLoginIntent?
+  public let tronSendTransactionIntent: v1TronSendTransactionIntent?
   public let updateAllowedOriginsIntent: v1UpdateAllowedOriginsIntent?
   public let updateAuthProxyConfigIntent: v1UpdateAuthProxyConfigIntent?
-  public let updateFiatOnRampCredentialIntent: v1UpdateFiatOnRampCredentialIntent?
+  public let updateFiatRampCredentialIntent: v1UpdateFiatRampCredentialIntent?
+  public let updateIpAllowlistRulesIntent: v1UpdateIpAllowlistRulesIntent?
   public let updateMfaPolicyIntent: v1UpdateMfaPolicyIntent?
   public let updateOauth2CredentialIntent: v1UpdateOauth2CredentialIntent?
   public let updateOrganizationNameIntent: v1UpdateOrganizationNameIntent?
@@ -9520,11 +10659,14 @@ public struct v1Intent: Codable, Sendable {
   public let upsertSwapFixedRateLimitConfigIntent: v1UpsertSwapFixedRateLimitConfigIntent?
   public let verifyOtpIntent: v1VerifyOtpIntent?
   public let verifyOtpIntentV2: v1VerifyOtpIntentV2?
+  public let verifyOtpIntentV3: v1VerifyOtpIntentV3?
+  public let verifyWalletAuthenticatorIntent: v1VerifyWalletAuthenticatorIntent?
 
   public init(
     acceptInvitationIntent: v1AcceptInvitationIntent? = nil,
     acceptInvitationIntentV2: v1AcceptInvitationIntentV2? = nil,
     activateBillingTierIntent: billingActivateBillingTierIntent? = nil,
+    addNotificationDomainsIntent: v1AddNotificationDomainsIntent? = nil,
     approveActivityIntent: v1ApproveActivityIntent? = nil,
     claimEarnFeesIntent: v1ClaimEarnFeesIntent? = nil,
     claimSwapFeesIntent: v1ClaimSwapFeesIntent? = nil,
@@ -9533,9 +10675,12 @@ public struct v1Intent: Codable, Sendable {
     createApiOnlyUsersIntent: v1CreateApiOnlyUsersIntent? = nil,
     createAuthenticatorsIntent: v1CreateAuthenticatorsIntent? = nil,
     createAuthenticatorsIntentV2: v1CreateAuthenticatorsIntentV2? = nil,
-    createFiatOnRampCredentialIntent: v1CreateFiatOnRampCredentialIntent? = nil,
+    createExternalSignerIntentV1: v1CreateExternalSignerIntentV1? = nil,
+    createFiatOffRampSessionIntent: v1CreateFiatOffRampSessionIntent? = nil,
     createFiatOnRampSessionIntent: v1CreateFiatOnRampSessionIntent? = nil,
+    createFiatRampCredentialIntent: v1CreateFiatRampCredentialIntent? = nil,
     createInvitationsIntent: v1CreateInvitationsIntent? = nil,
+    createIpAllowlistsIntent: v1CreateIpAllowlistsIntent? = nil,
     createMfaPolicyIntent: v1CreateMfaPolicyIntent? = nil,
     createOauth2CredentialIntent: v1CreateOauth2CredentialIntent? = nil,
     createOauthProvidersIntent: v1CreateOauthProvidersIntent? = nil,
@@ -9562,6 +10707,7 @@ public struct v1Intent: Codable, Sendable {
     createSubOrganizationIntentV6: v1CreateSubOrganizationIntentV6? = nil,
     createSubOrganizationIntentV7: v1CreateSubOrganizationIntentV7? = nil,
     createSubOrganizationIntentV8: v1CreateSubOrganizationIntentV8? = nil,
+    createSubOrganizationIntentV9: v1CreateSubOrganizationIntentV9? = nil,
     createSwapQuoteIntent: v1CreateSwapQuoteIntent? = nil,
     createSwapQuoteIntentV2: v1CreateSwapQuoteIntentV2? = nil,
     createSwapQuoteIntentV3: v1CreateSwapQuoteIntentV3? = nil,
@@ -9570,20 +10716,24 @@ public struct v1Intent: Codable, Sendable {
     createTvcManifestApprovalsIntent: v1CreateTvcManifestApprovalsIntent? = nil,
     createTvcOperatorIntent: v1CreateTvcOperatorIntent? = nil,
     createTvcQuorumKeyIntent: v1CreateTvcQuorumKeyIntent? = nil,
+    createUsageControlIntent: v1CreateUsageControlIntent? = nil,
     createUserTagIntent: v1CreateUserTagIntent? = nil,
     createUsersIntent: v1CreateUsersIntent? = nil,
     createUsersIntentV2: v1CreateUsersIntentV2? = nil,
     createUsersIntentV3: v1CreateUsersIntentV3? = nil,
     createUsersIntentV4: v1CreateUsersIntentV4? = nil,
-    createVelocityControlIntent: v1CreateVelocityControlIntent? = nil,
     createWalletAccountsIntent: v1CreateWalletAccountsIntent? = nil,
+    createWalletAuthenticatorsIntent: v1CreateWalletAuthenticatorsIntent? = nil,
     createWalletIntent: v1CreateWalletIntent? = nil,
     createWebhookEndpointIntent: v1CreateWebhookEndpointIntent? = nil,
     deleteApiKeysIntent: v1DeleteApiKeysIntent? = nil,
     deleteAuthenticatorsIntent: v1DeleteAuthenticatorsIntent? = nil,
+    deleteExternalSignerIntentV1: v1DeleteExternalSignerIntentV1? = nil,
     deleteFiatOnRampCredentialIntent: v1DeleteFiatOnRampCredentialIntent? = nil,
     deleteInvitationIntent: v1DeleteInvitationIntent? = nil,
+    deleteIpAllowlistsIntent: v1DeleteIpAllowlistsIntent? = nil,
     deleteMfaPolicyIntent: v1DeleteMfaPolicyIntent? = nil,
+    deleteNotificationDomainsIntent: v1DeleteNotificationDomainsIntent? = nil,
     deleteOauth2CredentialIntent: v1DeleteOauth2CredentialIntent? = nil,
     deleteOauthProvidersIntent: v1DeleteOauthProvidersIntent? = nil,
     deleteOrganizationIntent: v1DeleteOrganizationIntent? = nil,
@@ -9597,14 +10747,16 @@ public struct v1Intent: Codable, Sendable {
     deleteSubOrganizationIntent: v1DeleteSubOrganizationIntent? = nil,
     deleteTvcAppAndDeploymentsIntent: v1DeleteTvcAppAndDeploymentsIntent? = nil,
     deleteTvcDeploymentIntent: v1DeleteTvcDeploymentIntent? = nil,
+    deleteUsageControlsIntent: v1DeleteUsageControlsIntent? = nil,
     deleteUserTagsIntent: v1DeleteUserTagsIntent? = nil,
     deleteUsersIntent: v1DeleteUsersIntent? = nil,
-    deleteVelocityControlsIntent: v1DeleteVelocityControlsIntent? = nil,
     deleteWalletAccountsIntent: v1DeleteWalletAccountsIntent? = nil,
+    deleteWalletAuthenticatorsIntent: v1DeleteWalletAuthenticatorsIntent? = nil,
     deleteWalletsIntent: v1DeleteWalletsIntent? = nil,
     deleteWebhookEndpointIntent: v1DeleteWebhookEndpointIntent? = nil,
     disableAuthProxyIntent: v1DisableAuthProxyIntent? = nil,
     disablePrivateKeyIntent: v1DisablePrivateKeyIntent? = nil,
+    disableSmsForCountriesIntent: v1DisableSmsForCountriesIntent? = nil,
     earnClaimRewardsIntent: v1EarnClaimRewardsIntent? = nil,
     earnDeployWrapperIntent: v1EarnDeployWrapperIntent? = nil,
     earnDepositIntent: v1EarnDepositIntent? = nil,
@@ -9614,6 +10766,7 @@ public struct v1Intent: Codable, Sendable {
     emailAuthIntentV2: v1EmailAuthIntentV2? = nil,
     emailAuthIntentV3: v1EmailAuthIntentV3? = nil,
     enableAuthProxyIntent: v1EnableAuthProxyIntent? = nil,
+    enableSmsForCountriesIntent: v1EnableSmsForCountriesIntent? = nil,
     ethSendRawTransactionIntent: v1EthSendRawTransactionIntent? = nil,
     ethSendTransactionIntent: v1EthSendTransactionIntent? = nil,
     ethSendTransactionIntentV2: v1EthSendTransactionIntentV2? = nil,
@@ -9621,6 +10774,7 @@ public struct v1Intent: Codable, Sendable {
     executeSwapIntent: v1ExecuteSwapIntent? = nil,
     executeSwapIntentV2: v1ExecuteSwapIntentV2? = nil,
     executeSwapIntentV3: v1ExecuteSwapIntentV3? = nil,
+    executeSwapIntentV4: v1ExecuteSwapIntentV4? = nil,
     exportPrivateKeyIntent: v1ExportPrivateKeyIntent? = nil,
     exportSecretsIntent: v1ExportSecretsIntent? = nil,
     exportWalletAccountIntent: v1ExportWalletAccountIntent? = nil,
@@ -9628,10 +10782,10 @@ public struct v1Intent: Codable, Sendable {
     importPrivateKeyIntent: v1ImportPrivateKeyIntent? = nil,
     importSecretsIntent: v1ImportSecretsIntent? = nil,
     importWalletIntent: v1ImportWalletIntent? = nil,
-    initFiatOnRampIntent: v1InitFiatOnRampIntent? = nil,
     initImportPrivateKeyIntent: v1InitImportPrivateKeyIntent? = nil,
     initImportSecretsIntent: v1InitImportSecretsIntent? = nil,
     initImportWalletIntent: v1InitImportWalletIntent? = nil,
+    initOauth2AuthenticateIntent: v1InitOauth2AuthenticateIntent? = nil,
     initOtpAuthIntent: v1InitOtpAuthIntent? = nil,
     initOtpAuthIntentV2: v1InitOtpAuthIntentV2? = nil,
     initOtpAuthIntentV3: v1InitOtpAuthIntentV3? = nil,
@@ -9640,7 +10794,9 @@ public struct v1Intent: Codable, Sendable {
     initOtpIntentV3: v1InitOtpIntentV3? = nil,
     initUserEmailRecoveryIntent: v1InitUserEmailRecoveryIntent? = nil,
     initUserEmailRecoveryIntentV2: v1InitUserEmailRecoveryIntentV2? = nil,
+    mintJwtIntent: v1MintJwtIntent? = nil,
     oauth2AuthenticateIntent: v1Oauth2AuthenticateIntent? = nil,
+    oauth2AuthenticateIntentV2: v1Oauth2AuthenticateIntentV2? = nil,
     oauthIntent: v1OauthIntent? = nil,
     oauthLoginIntent: v1OauthLoginIntent? = nil,
     otpAuthIntent: v1OtpAuthIntent? = nil,
@@ -9653,6 +10809,7 @@ public struct v1Intent: Codable, Sendable {
     removeIpAllowlistIntent: v1RemoveIpAllowlistIntent? = nil,
     removeOrganizationFeatureIntent: v1RemoveOrganizationFeatureIntent? = nil,
     restoreTvcDeploymentIntent: v1RestoreTvcDeploymentIntent? = nil,
+    setIpAllowlistEnforcementIntent: v1SetIpAllowlistEnforcementIntent? = nil,
     setIpAllowlistIntent: v1SetIpAllowlistIntent? = nil,
     setOrganizationFeatureIntent: v1SetOrganizationFeatureIntent? = nil,
     setPaymentMethodIntent: billingSetPaymentMethodIntent? = nil,
@@ -9669,9 +10826,11 @@ public struct v1Intent: Codable, Sendable {
     sparkPrepareTransferIntent: v1SparkPrepareTransferIntent? = nil,
     sparkSignFrostIntent: v1SparkSignFrostIntent? = nil,
     stampLoginIntent: v1StampLoginIntent? = nil,
+    tronSendTransactionIntent: v1TronSendTransactionIntent? = nil,
     updateAllowedOriginsIntent: v1UpdateAllowedOriginsIntent? = nil,
     updateAuthProxyConfigIntent: v1UpdateAuthProxyConfigIntent? = nil,
-    updateFiatOnRampCredentialIntent: v1UpdateFiatOnRampCredentialIntent? = nil,
+    updateFiatRampCredentialIntent: v1UpdateFiatRampCredentialIntent? = nil,
+    updateIpAllowlistRulesIntent: v1UpdateIpAllowlistRulesIntent? = nil,
     updateMfaPolicyIntent: v1UpdateMfaPolicyIntent? = nil,
     updateOauth2CredentialIntent: v1UpdateOauth2CredentialIntent? = nil,
     updateOrganizationNameIntent: v1UpdateOrganizationNameIntent? = nil,
@@ -9694,11 +10853,14 @@ public struct v1Intent: Codable, Sendable {
     upsertSwapFeeSponsorshipLimitConfigIntent: v1UpsertSwapFeeSponsorshipLimitConfigIntent? = nil,
     upsertSwapFixedRateLimitConfigIntent: v1UpsertSwapFixedRateLimitConfigIntent? = nil,
     verifyOtpIntent: v1VerifyOtpIntent? = nil,
-    verifyOtpIntentV2: v1VerifyOtpIntentV2? = nil
+    verifyOtpIntentV2: v1VerifyOtpIntentV2? = nil,
+    verifyOtpIntentV3: v1VerifyOtpIntentV3? = nil,
+    verifyWalletAuthenticatorIntent: v1VerifyWalletAuthenticatorIntent? = nil
   ) {
     self.acceptInvitationIntent = acceptInvitationIntent
     self.acceptInvitationIntentV2 = acceptInvitationIntentV2
     self.activateBillingTierIntent = activateBillingTierIntent
+    self.addNotificationDomainsIntent = addNotificationDomainsIntent
     self.approveActivityIntent = approveActivityIntent
     self.claimEarnFeesIntent = claimEarnFeesIntent
     self.claimSwapFeesIntent = claimSwapFeesIntent
@@ -9707,9 +10869,12 @@ public struct v1Intent: Codable, Sendable {
     self.createApiOnlyUsersIntent = createApiOnlyUsersIntent
     self.createAuthenticatorsIntent = createAuthenticatorsIntent
     self.createAuthenticatorsIntentV2 = createAuthenticatorsIntentV2
-    self.createFiatOnRampCredentialIntent = createFiatOnRampCredentialIntent
+    self.createExternalSignerIntentV1 = createExternalSignerIntentV1
+    self.createFiatOffRampSessionIntent = createFiatOffRampSessionIntent
     self.createFiatOnRampSessionIntent = createFiatOnRampSessionIntent
+    self.createFiatRampCredentialIntent = createFiatRampCredentialIntent
     self.createInvitationsIntent = createInvitationsIntent
+    self.createIpAllowlistsIntent = createIpAllowlistsIntent
     self.createMfaPolicyIntent = createMfaPolicyIntent
     self.createOauth2CredentialIntent = createOauth2CredentialIntent
     self.createOauthProvidersIntent = createOauthProvidersIntent
@@ -9736,6 +10901,7 @@ public struct v1Intent: Codable, Sendable {
     self.createSubOrganizationIntentV6 = createSubOrganizationIntentV6
     self.createSubOrganizationIntentV7 = createSubOrganizationIntentV7
     self.createSubOrganizationIntentV8 = createSubOrganizationIntentV8
+    self.createSubOrganizationIntentV9 = createSubOrganizationIntentV9
     self.createSwapQuoteIntent = createSwapQuoteIntent
     self.createSwapQuoteIntentV2 = createSwapQuoteIntentV2
     self.createSwapQuoteIntentV3 = createSwapQuoteIntentV3
@@ -9744,20 +10910,24 @@ public struct v1Intent: Codable, Sendable {
     self.createTvcManifestApprovalsIntent = createTvcManifestApprovalsIntent
     self.createTvcOperatorIntent = createTvcOperatorIntent
     self.createTvcQuorumKeyIntent = createTvcQuorumKeyIntent
+    self.createUsageControlIntent = createUsageControlIntent
     self.createUserTagIntent = createUserTagIntent
     self.createUsersIntent = createUsersIntent
     self.createUsersIntentV2 = createUsersIntentV2
     self.createUsersIntentV3 = createUsersIntentV3
     self.createUsersIntentV4 = createUsersIntentV4
-    self.createVelocityControlIntent = createVelocityControlIntent
     self.createWalletAccountsIntent = createWalletAccountsIntent
+    self.createWalletAuthenticatorsIntent = createWalletAuthenticatorsIntent
     self.createWalletIntent = createWalletIntent
     self.createWebhookEndpointIntent = createWebhookEndpointIntent
     self.deleteApiKeysIntent = deleteApiKeysIntent
     self.deleteAuthenticatorsIntent = deleteAuthenticatorsIntent
+    self.deleteExternalSignerIntentV1 = deleteExternalSignerIntentV1
     self.deleteFiatOnRampCredentialIntent = deleteFiatOnRampCredentialIntent
     self.deleteInvitationIntent = deleteInvitationIntent
+    self.deleteIpAllowlistsIntent = deleteIpAllowlistsIntent
     self.deleteMfaPolicyIntent = deleteMfaPolicyIntent
+    self.deleteNotificationDomainsIntent = deleteNotificationDomainsIntent
     self.deleteOauth2CredentialIntent = deleteOauth2CredentialIntent
     self.deleteOauthProvidersIntent = deleteOauthProvidersIntent
     self.deleteOrganizationIntent = deleteOrganizationIntent
@@ -9771,14 +10941,16 @@ public struct v1Intent: Codable, Sendable {
     self.deleteSubOrganizationIntent = deleteSubOrganizationIntent
     self.deleteTvcAppAndDeploymentsIntent = deleteTvcAppAndDeploymentsIntent
     self.deleteTvcDeploymentIntent = deleteTvcDeploymentIntent
+    self.deleteUsageControlsIntent = deleteUsageControlsIntent
     self.deleteUserTagsIntent = deleteUserTagsIntent
     self.deleteUsersIntent = deleteUsersIntent
-    self.deleteVelocityControlsIntent = deleteVelocityControlsIntent
     self.deleteWalletAccountsIntent = deleteWalletAccountsIntent
+    self.deleteWalletAuthenticatorsIntent = deleteWalletAuthenticatorsIntent
     self.deleteWalletsIntent = deleteWalletsIntent
     self.deleteWebhookEndpointIntent = deleteWebhookEndpointIntent
     self.disableAuthProxyIntent = disableAuthProxyIntent
     self.disablePrivateKeyIntent = disablePrivateKeyIntent
+    self.disableSmsForCountriesIntent = disableSmsForCountriesIntent
     self.earnClaimRewardsIntent = earnClaimRewardsIntent
     self.earnDeployWrapperIntent = earnDeployWrapperIntent
     self.earnDepositIntent = earnDepositIntent
@@ -9788,6 +10960,7 @@ public struct v1Intent: Codable, Sendable {
     self.emailAuthIntentV2 = emailAuthIntentV2
     self.emailAuthIntentV3 = emailAuthIntentV3
     self.enableAuthProxyIntent = enableAuthProxyIntent
+    self.enableSmsForCountriesIntent = enableSmsForCountriesIntent
     self.ethSendRawTransactionIntent = ethSendRawTransactionIntent
     self.ethSendTransactionIntent = ethSendTransactionIntent
     self.ethSendTransactionIntentV2 = ethSendTransactionIntentV2
@@ -9795,6 +10968,7 @@ public struct v1Intent: Codable, Sendable {
     self.executeSwapIntent = executeSwapIntent
     self.executeSwapIntentV2 = executeSwapIntentV2
     self.executeSwapIntentV3 = executeSwapIntentV3
+    self.executeSwapIntentV4 = executeSwapIntentV4
     self.exportPrivateKeyIntent = exportPrivateKeyIntent
     self.exportSecretsIntent = exportSecretsIntent
     self.exportWalletAccountIntent = exportWalletAccountIntent
@@ -9802,10 +10976,10 @@ public struct v1Intent: Codable, Sendable {
     self.importPrivateKeyIntent = importPrivateKeyIntent
     self.importSecretsIntent = importSecretsIntent
     self.importWalletIntent = importWalletIntent
-    self.initFiatOnRampIntent = initFiatOnRampIntent
     self.initImportPrivateKeyIntent = initImportPrivateKeyIntent
     self.initImportSecretsIntent = initImportSecretsIntent
     self.initImportWalletIntent = initImportWalletIntent
+    self.initOauth2AuthenticateIntent = initOauth2AuthenticateIntent
     self.initOtpAuthIntent = initOtpAuthIntent
     self.initOtpAuthIntentV2 = initOtpAuthIntentV2
     self.initOtpAuthIntentV3 = initOtpAuthIntentV3
@@ -9814,7 +10988,9 @@ public struct v1Intent: Codable, Sendable {
     self.initOtpIntentV3 = initOtpIntentV3
     self.initUserEmailRecoveryIntent = initUserEmailRecoveryIntent
     self.initUserEmailRecoveryIntentV2 = initUserEmailRecoveryIntentV2
+    self.mintJwtIntent = mintJwtIntent
     self.oauth2AuthenticateIntent = oauth2AuthenticateIntent
+    self.oauth2AuthenticateIntentV2 = oauth2AuthenticateIntentV2
     self.oauthIntent = oauthIntent
     self.oauthLoginIntent = oauthLoginIntent
     self.otpAuthIntent = otpAuthIntent
@@ -9827,6 +11003,7 @@ public struct v1Intent: Codable, Sendable {
     self.removeIpAllowlistIntent = removeIpAllowlistIntent
     self.removeOrganizationFeatureIntent = removeOrganizationFeatureIntent
     self.restoreTvcDeploymentIntent = restoreTvcDeploymentIntent
+    self.setIpAllowlistEnforcementIntent = setIpAllowlistEnforcementIntent
     self.setIpAllowlistIntent = setIpAllowlistIntent
     self.setOrganizationFeatureIntent = setOrganizationFeatureIntent
     self.setPaymentMethodIntent = setPaymentMethodIntent
@@ -9843,9 +11020,11 @@ public struct v1Intent: Codable, Sendable {
     self.sparkPrepareTransferIntent = sparkPrepareTransferIntent
     self.sparkSignFrostIntent = sparkSignFrostIntent
     self.stampLoginIntent = stampLoginIntent
+    self.tronSendTransactionIntent = tronSendTransactionIntent
     self.updateAllowedOriginsIntent = updateAllowedOriginsIntent
     self.updateAuthProxyConfigIntent = updateAuthProxyConfigIntent
-    self.updateFiatOnRampCredentialIntent = updateFiatOnRampCredentialIntent
+    self.updateFiatRampCredentialIntent = updateFiatRampCredentialIntent
+    self.updateIpAllowlistRulesIntent = updateIpAllowlistRulesIntent
     self.updateMfaPolicyIntent = updateMfaPolicyIntent
     self.updateOauth2CredentialIntent = updateOauth2CredentialIntent
     self.updateOrganizationNameIntent = updateOrganizationNameIntent
@@ -9869,6 +11048,8 @@ public struct v1Intent: Codable, Sendable {
     self.upsertSwapFixedRateLimitConfigIntent = upsertSwapFixedRateLimitConfigIntent
     self.verifyOtpIntent = verifyOtpIntent
     self.verifyOtpIntentV2 = verifyOtpIntentV2
+    self.verifyOtpIntentV3 = verifyOtpIntentV3
+    self.verifyWalletAuthenticatorIntent = verifyWalletAuthenticatorIntent
   }
 }
 
@@ -9900,29 +11081,41 @@ public struct v1InvitationParams: Codable, Sendable {
 }
 
 public struct v1IpAllowlist: Codable, Sendable {
-  /// Whether the IP allowlist is enabled. Only present for organization-level allowlists. Null for API key-level allowlists (presence of the allowlist implies enablement).
-  public let enabled: Bool?
-  /// Behavior when an error occurs during IP allowlist evaluation. Valid values: ALLOW, DENY. Defaults to DENY.
-  public let onEvaluationError: String?
-  /// Unique identifier for the organization this allowlist belongs to.
+  /// An organization policy applies to that organization only. An API key policy applies to the organization family.
+  public let allowlistType: v1IpAllowlistType
+  /// Creation timestamp as a millisecond epoch string.
+  public let createdAt: String
+  /// Whether the policy is enforced.
+  public let enforced: Bool
+  /// Policy identifier.
+  public let id: String
+  /// Unique identifier for a given Organization.
   public let organizationId: String
-  /// Public key of the API key this allowlist applies to. Null means the allowlist applies to the entire organization.
+  /// Set for an API key policy. Absent for an organization policy.
   public let publicKey: String?
-  /// List of IP allowlist rules with their metadata.
+  /// CIDRs for this policy.
   public let rules: [v1IpAllowlistRule]
+  /// Update timestamp as a millisecond epoch string.
+  public let updatedAt: String
 
   public init(
-    enabled: Bool? = nil,
-    onEvaluationError: String? = nil,
+    allowlistType: v1IpAllowlistType,
+    createdAt: String,
+    enforced: Bool,
+    id: String,
     organizationId: String,
     publicKey: String? = nil,
-    rules: [v1IpAllowlistRule]
+    rules: [v1IpAllowlistRule],
+    updatedAt: String
   ) {
-    self.enabled = enabled
-    self.onEvaluationError = onEvaluationError
+    self.allowlistType = allowlistType
+    self.createdAt = createdAt
+    self.enforced = enforced
+    self.id = id
     self.organizationId = organizationId
     self.publicKey = publicKey
     self.rules = rules
+    self.updatedAt = updatedAt
   }
 }
 
@@ -9941,23 +11134,78 @@ public struct v1IpAllowlistIntentRule: Codable, Sendable {
   }
 }
 
+public struct v1IpAllowlistParams: Codable, Sendable {
+  /// An organization policy applies to that organization only. An API key policy applies to the organization family.
+  public let allowlistType: String
+  /// Whether the policy is enforced.
+  public let enforced: Bool
+  /// Set for an API key policy. Absent for an organization policy.
+  public let publicKey: String?
+  /// CIDRs for this policy.
+  public let rules: [v1IpAllowlistIntentRule]
+
+  public init(
+    allowlistType: String,
+    enforced: Bool,
+    publicKey: String? = nil,
+    rules: [v1IpAllowlistIntentRule]
+  ) {
+    self.allowlistType = allowlistType
+    self.enforced = enforced
+    self.publicKey = publicKey
+    self.rules = rules
+  }
+}
+
 public struct v1IpAllowlistRule: Codable, Sendable {
-  /// CIDR block (e.g., '192.168.1.0/24').
+  /// CIDR block.
   public let cidr: String
-  /// Creation timestamp as millisecond epoch string.
-  public let createdAt: String?
-  /// Optional human-readable label for this rule.
-  public let label: String?
+  /// Creation timestamp as a millisecond epoch string.
+  public let createdAt: String
+  /// Human-readable label for this CIDR.
+  public let label: String
 
   public init(
     cidr: String,
-    createdAt: String? = nil,
-    label: String? = nil
+    createdAt: String,
+    label: String
   ) {
     self.cidr = cidr
     self.createdAt = createdAt
     self.label = label
   }
+}
+
+public enum v1IpAllowlistType: String, Codable, Sendable {
+  case ip_allowlist_type_organization = "IP_ALLOWLIST_TYPE_ORGANIZATION"
+  case ip_allowlist_type_api_key = "IP_ALLOWLIST_TYPE_API_KEY"
+}
+
+public struct v1JsonWebKey: Codable, Sendable {
+  /// Curve. P-256.
+  public let crv: String
+  /// Key type. EC.
+  public let kty: String
+  /// Base64url-encoded X coordinate.
+  public let x: String
+  /// Base64url-encoded Y coordinate.
+  public let y: String
+
+  public init(
+    crv: String,
+    kty: String,
+    x: String,
+    y: String
+  ) {
+    self.crv = crv
+    self.kty = kty
+    self.x = x
+    self.y = y
+  }
+}
+
+public enum v1JwtProfile: String, Codable, Sendable {
+  case jwt_profile_http_authz_v1 = "JWT_PROFILE_HTTP_AUTHZ_V1"
 }
 
 public struct v1KeyValue: Codable, Sendable {
@@ -10190,6 +11438,31 @@ public struct v1ListFiatOnRampCredentialsResponse: Codable, Sendable {
     fiatOnRampCredentials: [v1FiatOnRampCredential]
   ) {
     self.fiatOnRampCredentials = fiatOnRampCredentials
+  }
+}
+
+public struct v1ListIpAllowlistsRequest: Codable, Sendable {
+  /// Omitted, the list returns both.
+  public let allowlistType: v1IpAllowlistType?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+
+  public init(
+    allowlistType: v1IpAllowlistType? = nil,
+    organizationId: String
+  ) {
+    self.allowlistType = allowlistType
+    self.organizationId = organizationId
+  }
+}
+
+public struct v1ListIpAllowlistsResponse: Codable, Sendable {
+  public let allowlists: [v1IpAllowlist]
+
+  public init(
+    allowlists: [v1IpAllowlist]
+  ) {
+    self.allowlists = allowlists
   }
 }
 
@@ -10458,6 +11731,61 @@ public struct v1MfaStatus: Codable, Sendable {
   }
 }
 
+public struct v1MintJwtIntent: Codable, Sendable {
+  /// Origin of the receiving service, as `https://<lowercase host>[:port]` with no default port, path, query, or fragment. At most 256 characters. Becomes the `aud` claim.
+  public let audience: String
+  /// Inputs for the `turnkey.io/http-authz/v1` profile.
+  public let httpAuthzV1: v1HttpAuthzV1Inputs?
+  /// Profile that defines which claims the JWT binds. Must match the set `profile_inputs` case.
+  public let profile: v1JwtProfile
+
+  public init(
+    audience: String,
+    httpAuthzV1: v1HttpAuthzV1Inputs? = nil,
+    profile: v1JwtProfile
+  ) {
+    self.audience = audience
+    self.httpAuthzV1 = httpAuthzV1
+    self.profile = profile
+  }
+}
+
+public struct v1MintJwtRequest: Codable, Sendable {
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1MintJwtIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    organizationId: String,
+    parameters: v1MintJwtIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1MintJwtResult: Codable, Sendable {
+  /// Signed JWT in JWS compact serialization.
+  public let jwt: String
+  /// Public JWK of the key that signed the JWT. Verifiers should pin this key or fetch it from the issuer's JWKS, not trust it from this response.
+  public let signingKeyJwk: String
+
+  public init(
+    jwt: String,
+    signingKeyJwk: String
+  ) {
+    self.jwt = jwt
+    self.signingKeyJwk = signingKeyJwk
+  }
+}
+
 public enum v1MnemonicLanguage: String, Codable, Sendable {
   case mnemonic_language_english = "MNEMONIC_LANGUAGE_ENGLISH"
   case mnemonic_language_simplified_chinese = "MNEMONIC_LANGUAGE_SIMPLIFIED_CHINESE"
@@ -10473,13 +11801,16 @@ public enum v1MnemonicLanguage: String, Codable, Sendable {
 public struct v1NOOPCodegenAnchorResponse: Codable, Sendable {
   public let stamp: v1WebAuthnStamp
   public let tokenUsage: v1TokenUsage?
+  public let verificationClaims: v1VerificationClaims?
 
   public init(
     stamp: v1WebAuthnStamp,
-    tokenUsage: v1TokenUsage? = nil
+    tokenUsage: v1TokenUsage? = nil,
+    verificationClaims: v1VerificationClaims? = nil
   ) {
     self.stamp = stamp
     self.tokenUsage = tokenUsage
+    self.verificationClaims = verificationClaims
   }
 }
 
@@ -10533,11 +11864,30 @@ public struct v1Oauth2AuthenticateIntent: Codable, Sendable {
   }
 }
 
+public struct v1Oauth2AuthenticateIntentV2: Codable, Sendable {
+  /// Encryption suite specific ciphertext of a JSON object containing organization_id, oauth2_credential_id, client_id, provider, auth_code, code_verifier, redirect_uri, nonce, and optional bearer_token_target_public_key. For enclave encrypt v1 this is a JSON-encoded ClientSendMsg encrypted to target_public_key.
+  public let encryptedMessage: String
+  /// The OAuth 2.0 credential selected by the client and repeated inside the encrypted payload.
+  public let oauth2CredentialId: String
+  /// Targeted transport encryption public key, from the enclave target message returned by InitOauth2Authenticate.
+  public let targetPublicKey: String
+
+  public init(
+    encryptedMessage: String,
+    oauth2CredentialId: String,
+    targetPublicKey: String
+  ) {
+    self.encryptedMessage = encryptedMessage
+    self.oauth2CredentialId = oauth2CredentialId
+    self.targetPublicKey = targetPublicKey
+  }
+}
+
 public struct v1Oauth2AuthenticateRequest: Codable, Sendable {
   public let generateAppProofs: Bool?
   /// Unique identifier for a given Organization.
   public let organizationId: String
-  public let parameters: v1Oauth2AuthenticateIntent
+  public let parameters: v1Oauth2AuthenticateIntentV2
   /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
   public let timestampMs: String
   public let type: String
@@ -10545,7 +11895,7 @@ public struct v1Oauth2AuthenticateRequest: Codable, Sendable {
   public init(
     generateAppProofs: Bool? = nil,
     organizationId: String,
-    parameters: v1Oauth2AuthenticateIntent,
+    parameters: v1Oauth2AuthenticateIntentV2,
     timestampMs: String,
     type: String
   ) {
@@ -11651,14 +13001,18 @@ public struct v1RestoreTvcDeploymentResult: Codable, Sendable {
 public struct v1Result: Codable, Sendable {
   public let acceptInvitationResult: v1AcceptInvitationResult?
   public let activateBillingTierResult: billingActivateBillingTierResult?
+  public let addNotificationDomainsResult: v1AddNotificationDomainsResult?
   public let claimEarnFeesResult: v1ClaimEarnFeesResult?
   public let claimSwapFeesResult: v1ClaimSwapFeesResult?
   public let createApiKeysResult: v1CreateApiKeysResult?
   public let createApiOnlyUsersResult: v1CreateApiOnlyUsersResult?
   public let createAuthenticatorsResult: v1CreateAuthenticatorsResult?
-  public let createFiatOnRampCredentialResult: v1CreateFiatOnRampCredentialResult?
+  public let createExternalSignerResultV1: v1CreateExternalSignerResultV1?
+  public let createFiatOffRampSessionResult: v1CreateFiatOffRampSessionResult?
   public let createFiatOnRampSessionResult: v1CreateFiatOnRampSessionResult?
+  public let createFiatRampCredentialResult: v1CreateFiatRampCredentialResult?
   public let createInvitationsResult: v1CreateInvitationsResult?
+  public let createIpAllowlistsResult: v1CreateIpAllowlistsResult?
   public let createMfaPolicyResult: v1CreateMfaPolicyResult?
   public let createOauth2CredentialResult: v1CreateOauth2CredentialResult?
   public let createOauthProvidersResult: v1CreateOauthProvidersResult?
@@ -11681,6 +13035,7 @@ public struct v1Result: Codable, Sendable {
   public let createSubOrganizationResultV6: v1CreateSubOrganizationResultV6?
   public let createSubOrganizationResultV7: v1CreateSubOrganizationResultV7?
   public let createSubOrganizationResultV8: v1CreateSubOrganizationResultV8?
+  public let createSubOrganizationResultV9: v1CreateSubOrganizationResultV9?
   public let createSwapQuoteResult: v1CreateSwapQuoteResult?
   public let createSwapQuoteResultV2: v1CreateSwapQuoteResultV2?
   public let createTvcAppResult: v1CreateTvcAppResult?
@@ -11688,17 +13043,21 @@ public struct v1Result: Codable, Sendable {
   public let createTvcManifestApprovalsResult: v1CreateTvcManifestApprovalsResult?
   public let createTvcOperatorResult: v1CreateTvcOperatorResult?
   public let createTvcQuorumKeyResult: v1CreateTvcQuorumKeyResult?
+  public let createUsageControlResult: v1CreateUsageControlResult?
   public let createUserTagResult: v1CreateUserTagResult?
   public let createUsersResult: v1CreateUsersResult?
-  public let createVelocityControlResult: v1CreateVelocityControlResult?
   public let createWalletAccountsResult: v1CreateWalletAccountsResult?
+  public let createWalletAuthenticatorsResult: v1CreateWalletAuthenticatorsResult?
   public let createWalletResult: v1CreateWalletResult?
   public let createWebhookEndpointResult: v1CreateWebhookEndpointResult?
   public let deleteApiKeysResult: v1DeleteApiKeysResult?
   public let deleteAuthenticatorsResult: v1DeleteAuthenticatorsResult?
+  public let deleteExternalSignerResultV1: v1DeleteExternalSignerResultV1?
   public let deleteFiatOnRampCredentialResult: v1DeleteFiatOnRampCredentialResult?
   public let deleteInvitationResult: v1DeleteInvitationResult?
+  public let deleteIpAllowlistsResult: v1DeleteIpAllowlistsResult?
   public let deleteMfaPolicyResult: v1DeleteMfaPolicyResult?
+  public let deleteNotificationDomainsResult: v1DeleteNotificationDomainsResult?
   public let deleteOauth2CredentialResult: v1DeleteOauth2CredentialResult?
   public let deleteOauthProvidersResult: v1DeleteOauthProvidersResult?
   public let deleteOrganizationResult: v1DeleteOrganizationResult?
@@ -11712,14 +13071,16 @@ public struct v1Result: Codable, Sendable {
   public let deleteSubOrganizationResult: v1DeleteSubOrganizationResult?
   public let deleteTvcAppAndDeploymentsResult: v1DeleteTvcAppAndDeploymentsResult?
   public let deleteTvcDeploymentResult: v1DeleteTvcDeploymentResult?
+  public let deleteUsageControlsResult: v1DeleteUsageControlsResult?
   public let deleteUserTagsResult: v1DeleteUserTagsResult?
   public let deleteUsersResult: v1DeleteUsersResult?
-  public let deleteVelocityControlsResult: v1DeleteVelocityControlsResult?
   public let deleteWalletAccountsResult: v1DeleteWalletAccountsResult?
+  public let deleteWalletAuthenticatorsResult: v1DeleteWalletAuthenticatorsResult?
   public let deleteWalletsResult: v1DeleteWalletsResult?
   public let deleteWebhookEndpointResult: v1DeleteWebhookEndpointResult?
   public let disableAuthProxyResult: v1DisableAuthProxyResult?
   public let disablePrivateKeyResult: v1DisablePrivateKeyResult?
+  public let disableSmsForCountriesResult: v1DisableSmsForCountriesResult?
   public let earnClaimRewardsResult: v1EarnClaimRewardsResult?
   public let earnDeployWrapperResult: v1EarnDeployWrapperResult?
   public let earnDepositResult: v1EarnDepositResult?
@@ -11727,6 +13088,7 @@ public struct v1Result: Codable, Sendable {
   public let earnWithdrawResult: v1EarnWithdrawResult?
   public let emailAuthResult: v1EmailAuthResult?
   public let enableAuthProxyResult: v1EnableAuthProxyResult?
+  public let enableSmsForCountriesResult: v1EnableSmsForCountriesResult?
   public let ethSendRawTransactionResult: v1EthSendRawTransactionResult?
   public let ethSendTransactionResult: v1EthSendTransactionResult?
   public let ethSendTransactionResultV2: v1EthSendTransactionResultV2?
@@ -11739,15 +13101,16 @@ public struct v1Result: Codable, Sendable {
   public let importPrivateKeyResult: v1ImportPrivateKeyResult?
   public let importSecretsResult: v1ImportSecretsResult?
   public let importWalletResult: v1ImportWalletResult?
-  public let initFiatOnRampResult: v1InitFiatOnRampResult?
   public let initImportPrivateKeyResult: v1InitImportPrivateKeyResult?
   public let initImportSecretsResult: v1InitImportSecretsResult?
   public let initImportWalletResult: v1InitImportWalletResult?
+  public let initOauth2AuthenticateResult: v1InitOauth2AuthenticateResult?
   public let initOtpAuthResult: v1InitOtpAuthResult?
   public let initOtpAuthResultV2: v1InitOtpAuthResultV2?
   public let initOtpResult: v1InitOtpResult?
   public let initOtpResultV2: v1InitOtpResultV2?
   public let initUserEmailRecoveryResult: v1InitUserEmailRecoveryResult?
+  public let mintJwtResult: v1MintJwtResult?
   public let oauth2AuthenticateResult: v1Oauth2AuthenticateResult?
   public let oauthLoginResult: v1OauthLoginResult?
   public let oauthResult: v1OauthResult?
@@ -11759,6 +13122,7 @@ public struct v1Result: Codable, Sendable {
   public let removeIpAllowlistResult: v1RemoveIpAllowlistResult?
   public let removeOrganizationFeatureResult: v1RemoveOrganizationFeatureResult?
   public let restoreTvcDeploymentResult: v1RestoreTvcDeploymentResult?
+  public let setIpAllowlistEnforcementResult: v1SetIpAllowlistEnforcementResult?
   public let setIpAllowlistResult: v1SetIpAllowlistResult?
   public let setOrganizationFeatureResult: v1SetOrganizationFeatureResult?
   public let setPaymentMethodResult: billingSetPaymentMethodResult?
@@ -11772,9 +13136,11 @@ public struct v1Result: Codable, Sendable {
   public let sparkPrepareTransferResult: v1SparkPrepareTransferResult?
   public let sparkSignFrostResult: v1SparkSignFrostResult?
   public let stampLoginResult: v1StampLoginResult?
+  public let tronSendTransactionResult: v1TronSendTransactionResult?
   public let updateAllowedOriginsResult: v1UpdateAllowedOriginsResult?
   public let updateAuthProxyConfigResult: v1UpdateAuthProxyConfigResult?
-  public let updateFiatOnRampCredentialResult: v1UpdateFiatOnRampCredentialResult?
+  public let updateFiatRampCredentialResult: v1UpdateFiatRampCredentialResult?
+  public let updateIpAllowlistRulesResult: v1UpdateIpAllowlistRulesResult?
   public let updateMfaPolicyResult: v1UpdateMfaPolicyResult?
   public let updateOauth2CredentialResult: v1UpdateOauth2CredentialResult?
   public let updateOrganizationNameResult: v1UpdateOrganizationNameResult?
@@ -11797,18 +13163,23 @@ public struct v1Result: Codable, Sendable {
   public let upsertSwapFeeSponsorshipLimitConfigResult: v1UpsertSwapFeeSponsorshipLimitConfigResult?
   public let upsertSwapFixedRateLimitConfigResult: v1UpsertSwapFixedRateLimitConfigResult?
   public let verifyOtpResult: v1VerifyOtpResult?
+  public let verifyWalletAuthenticatorResult: v1VerifyWalletAuthenticatorResult?
 
   public init(
     acceptInvitationResult: v1AcceptInvitationResult? = nil,
     activateBillingTierResult: billingActivateBillingTierResult? = nil,
+    addNotificationDomainsResult: v1AddNotificationDomainsResult? = nil,
     claimEarnFeesResult: v1ClaimEarnFeesResult? = nil,
     claimSwapFeesResult: v1ClaimSwapFeesResult? = nil,
     createApiKeysResult: v1CreateApiKeysResult? = nil,
     createApiOnlyUsersResult: v1CreateApiOnlyUsersResult? = nil,
     createAuthenticatorsResult: v1CreateAuthenticatorsResult? = nil,
-    createFiatOnRampCredentialResult: v1CreateFiatOnRampCredentialResult? = nil,
+    createExternalSignerResultV1: v1CreateExternalSignerResultV1? = nil,
+    createFiatOffRampSessionResult: v1CreateFiatOffRampSessionResult? = nil,
     createFiatOnRampSessionResult: v1CreateFiatOnRampSessionResult? = nil,
+    createFiatRampCredentialResult: v1CreateFiatRampCredentialResult? = nil,
     createInvitationsResult: v1CreateInvitationsResult? = nil,
+    createIpAllowlistsResult: v1CreateIpAllowlistsResult? = nil,
     createMfaPolicyResult: v1CreateMfaPolicyResult? = nil,
     createOauth2CredentialResult: v1CreateOauth2CredentialResult? = nil,
     createOauthProvidersResult: v1CreateOauthProvidersResult? = nil,
@@ -11831,6 +13202,7 @@ public struct v1Result: Codable, Sendable {
     createSubOrganizationResultV6: v1CreateSubOrganizationResultV6? = nil,
     createSubOrganizationResultV7: v1CreateSubOrganizationResultV7? = nil,
     createSubOrganizationResultV8: v1CreateSubOrganizationResultV8? = nil,
+    createSubOrganizationResultV9: v1CreateSubOrganizationResultV9? = nil,
     createSwapQuoteResult: v1CreateSwapQuoteResult? = nil,
     createSwapQuoteResultV2: v1CreateSwapQuoteResultV2? = nil,
     createTvcAppResult: v1CreateTvcAppResult? = nil,
@@ -11838,17 +13210,21 @@ public struct v1Result: Codable, Sendable {
     createTvcManifestApprovalsResult: v1CreateTvcManifestApprovalsResult? = nil,
     createTvcOperatorResult: v1CreateTvcOperatorResult? = nil,
     createTvcQuorumKeyResult: v1CreateTvcQuorumKeyResult? = nil,
+    createUsageControlResult: v1CreateUsageControlResult? = nil,
     createUserTagResult: v1CreateUserTagResult? = nil,
     createUsersResult: v1CreateUsersResult? = nil,
-    createVelocityControlResult: v1CreateVelocityControlResult? = nil,
     createWalletAccountsResult: v1CreateWalletAccountsResult? = nil,
+    createWalletAuthenticatorsResult: v1CreateWalletAuthenticatorsResult? = nil,
     createWalletResult: v1CreateWalletResult? = nil,
     createWebhookEndpointResult: v1CreateWebhookEndpointResult? = nil,
     deleteApiKeysResult: v1DeleteApiKeysResult? = nil,
     deleteAuthenticatorsResult: v1DeleteAuthenticatorsResult? = nil,
+    deleteExternalSignerResultV1: v1DeleteExternalSignerResultV1? = nil,
     deleteFiatOnRampCredentialResult: v1DeleteFiatOnRampCredentialResult? = nil,
     deleteInvitationResult: v1DeleteInvitationResult? = nil,
+    deleteIpAllowlistsResult: v1DeleteIpAllowlistsResult? = nil,
     deleteMfaPolicyResult: v1DeleteMfaPolicyResult? = nil,
+    deleteNotificationDomainsResult: v1DeleteNotificationDomainsResult? = nil,
     deleteOauth2CredentialResult: v1DeleteOauth2CredentialResult? = nil,
     deleteOauthProvidersResult: v1DeleteOauthProvidersResult? = nil,
     deleteOrganizationResult: v1DeleteOrganizationResult? = nil,
@@ -11862,14 +13238,16 @@ public struct v1Result: Codable, Sendable {
     deleteSubOrganizationResult: v1DeleteSubOrganizationResult? = nil,
     deleteTvcAppAndDeploymentsResult: v1DeleteTvcAppAndDeploymentsResult? = nil,
     deleteTvcDeploymentResult: v1DeleteTvcDeploymentResult? = nil,
+    deleteUsageControlsResult: v1DeleteUsageControlsResult? = nil,
     deleteUserTagsResult: v1DeleteUserTagsResult? = nil,
     deleteUsersResult: v1DeleteUsersResult? = nil,
-    deleteVelocityControlsResult: v1DeleteVelocityControlsResult? = nil,
     deleteWalletAccountsResult: v1DeleteWalletAccountsResult? = nil,
+    deleteWalletAuthenticatorsResult: v1DeleteWalletAuthenticatorsResult? = nil,
     deleteWalletsResult: v1DeleteWalletsResult? = nil,
     deleteWebhookEndpointResult: v1DeleteWebhookEndpointResult? = nil,
     disableAuthProxyResult: v1DisableAuthProxyResult? = nil,
     disablePrivateKeyResult: v1DisablePrivateKeyResult? = nil,
+    disableSmsForCountriesResult: v1DisableSmsForCountriesResult? = nil,
     earnClaimRewardsResult: v1EarnClaimRewardsResult? = nil,
     earnDeployWrapperResult: v1EarnDeployWrapperResult? = nil,
     earnDepositResult: v1EarnDepositResult? = nil,
@@ -11877,6 +13255,7 @@ public struct v1Result: Codable, Sendable {
     earnWithdrawResult: v1EarnWithdrawResult? = nil,
     emailAuthResult: v1EmailAuthResult? = nil,
     enableAuthProxyResult: v1EnableAuthProxyResult? = nil,
+    enableSmsForCountriesResult: v1EnableSmsForCountriesResult? = nil,
     ethSendRawTransactionResult: v1EthSendRawTransactionResult? = nil,
     ethSendTransactionResult: v1EthSendTransactionResult? = nil,
     ethSendTransactionResultV2: v1EthSendTransactionResultV2? = nil,
@@ -11889,15 +13268,16 @@ public struct v1Result: Codable, Sendable {
     importPrivateKeyResult: v1ImportPrivateKeyResult? = nil,
     importSecretsResult: v1ImportSecretsResult? = nil,
     importWalletResult: v1ImportWalletResult? = nil,
-    initFiatOnRampResult: v1InitFiatOnRampResult? = nil,
     initImportPrivateKeyResult: v1InitImportPrivateKeyResult? = nil,
     initImportSecretsResult: v1InitImportSecretsResult? = nil,
     initImportWalletResult: v1InitImportWalletResult? = nil,
+    initOauth2AuthenticateResult: v1InitOauth2AuthenticateResult? = nil,
     initOtpAuthResult: v1InitOtpAuthResult? = nil,
     initOtpAuthResultV2: v1InitOtpAuthResultV2? = nil,
     initOtpResult: v1InitOtpResult? = nil,
     initOtpResultV2: v1InitOtpResultV2? = nil,
     initUserEmailRecoveryResult: v1InitUserEmailRecoveryResult? = nil,
+    mintJwtResult: v1MintJwtResult? = nil,
     oauth2AuthenticateResult: v1Oauth2AuthenticateResult? = nil,
     oauthLoginResult: v1OauthLoginResult? = nil,
     oauthResult: v1OauthResult? = nil,
@@ -11909,6 +13289,7 @@ public struct v1Result: Codable, Sendable {
     removeIpAllowlistResult: v1RemoveIpAllowlistResult? = nil,
     removeOrganizationFeatureResult: v1RemoveOrganizationFeatureResult? = nil,
     restoreTvcDeploymentResult: v1RestoreTvcDeploymentResult? = nil,
+    setIpAllowlistEnforcementResult: v1SetIpAllowlistEnforcementResult? = nil,
     setIpAllowlistResult: v1SetIpAllowlistResult? = nil,
     setOrganizationFeatureResult: v1SetOrganizationFeatureResult? = nil,
     setPaymentMethodResult: billingSetPaymentMethodResult? = nil,
@@ -11922,9 +13303,11 @@ public struct v1Result: Codable, Sendable {
     sparkPrepareTransferResult: v1SparkPrepareTransferResult? = nil,
     sparkSignFrostResult: v1SparkSignFrostResult? = nil,
     stampLoginResult: v1StampLoginResult? = nil,
+    tronSendTransactionResult: v1TronSendTransactionResult? = nil,
     updateAllowedOriginsResult: v1UpdateAllowedOriginsResult? = nil,
     updateAuthProxyConfigResult: v1UpdateAuthProxyConfigResult? = nil,
-    updateFiatOnRampCredentialResult: v1UpdateFiatOnRampCredentialResult? = nil,
+    updateFiatRampCredentialResult: v1UpdateFiatRampCredentialResult? = nil,
+    updateIpAllowlistRulesResult: v1UpdateIpAllowlistRulesResult? = nil,
     updateMfaPolicyResult: v1UpdateMfaPolicyResult? = nil,
     updateOauth2CredentialResult: v1UpdateOauth2CredentialResult? = nil,
     updateOrganizationNameResult: v1UpdateOrganizationNameResult? = nil,
@@ -11946,18 +13329,23 @@ public struct v1Result: Codable, Sendable {
     upsertSwapConfigResult: v1UpsertSwapConfigResult? = nil,
     upsertSwapFeeSponsorshipLimitConfigResult: v1UpsertSwapFeeSponsorshipLimitConfigResult? = nil,
     upsertSwapFixedRateLimitConfigResult: v1UpsertSwapFixedRateLimitConfigResult? = nil,
-    verifyOtpResult: v1VerifyOtpResult? = nil
+    verifyOtpResult: v1VerifyOtpResult? = nil,
+    verifyWalletAuthenticatorResult: v1VerifyWalletAuthenticatorResult? = nil
   ) {
     self.acceptInvitationResult = acceptInvitationResult
     self.activateBillingTierResult = activateBillingTierResult
+    self.addNotificationDomainsResult = addNotificationDomainsResult
     self.claimEarnFeesResult = claimEarnFeesResult
     self.claimSwapFeesResult = claimSwapFeesResult
     self.createApiKeysResult = createApiKeysResult
     self.createApiOnlyUsersResult = createApiOnlyUsersResult
     self.createAuthenticatorsResult = createAuthenticatorsResult
-    self.createFiatOnRampCredentialResult = createFiatOnRampCredentialResult
+    self.createExternalSignerResultV1 = createExternalSignerResultV1
+    self.createFiatOffRampSessionResult = createFiatOffRampSessionResult
     self.createFiatOnRampSessionResult = createFiatOnRampSessionResult
+    self.createFiatRampCredentialResult = createFiatRampCredentialResult
     self.createInvitationsResult = createInvitationsResult
+    self.createIpAllowlistsResult = createIpAllowlistsResult
     self.createMfaPolicyResult = createMfaPolicyResult
     self.createOauth2CredentialResult = createOauth2CredentialResult
     self.createOauthProvidersResult = createOauthProvidersResult
@@ -11980,6 +13368,7 @@ public struct v1Result: Codable, Sendable {
     self.createSubOrganizationResultV6 = createSubOrganizationResultV6
     self.createSubOrganizationResultV7 = createSubOrganizationResultV7
     self.createSubOrganizationResultV8 = createSubOrganizationResultV8
+    self.createSubOrganizationResultV9 = createSubOrganizationResultV9
     self.createSwapQuoteResult = createSwapQuoteResult
     self.createSwapQuoteResultV2 = createSwapQuoteResultV2
     self.createTvcAppResult = createTvcAppResult
@@ -11987,17 +13376,21 @@ public struct v1Result: Codable, Sendable {
     self.createTvcManifestApprovalsResult = createTvcManifestApprovalsResult
     self.createTvcOperatorResult = createTvcOperatorResult
     self.createTvcQuorumKeyResult = createTvcQuorumKeyResult
+    self.createUsageControlResult = createUsageControlResult
     self.createUserTagResult = createUserTagResult
     self.createUsersResult = createUsersResult
-    self.createVelocityControlResult = createVelocityControlResult
     self.createWalletAccountsResult = createWalletAccountsResult
+    self.createWalletAuthenticatorsResult = createWalletAuthenticatorsResult
     self.createWalletResult = createWalletResult
     self.createWebhookEndpointResult = createWebhookEndpointResult
     self.deleteApiKeysResult = deleteApiKeysResult
     self.deleteAuthenticatorsResult = deleteAuthenticatorsResult
+    self.deleteExternalSignerResultV1 = deleteExternalSignerResultV1
     self.deleteFiatOnRampCredentialResult = deleteFiatOnRampCredentialResult
     self.deleteInvitationResult = deleteInvitationResult
+    self.deleteIpAllowlistsResult = deleteIpAllowlistsResult
     self.deleteMfaPolicyResult = deleteMfaPolicyResult
+    self.deleteNotificationDomainsResult = deleteNotificationDomainsResult
     self.deleteOauth2CredentialResult = deleteOauth2CredentialResult
     self.deleteOauthProvidersResult = deleteOauthProvidersResult
     self.deleteOrganizationResult = deleteOrganizationResult
@@ -12011,14 +13404,16 @@ public struct v1Result: Codable, Sendable {
     self.deleteSubOrganizationResult = deleteSubOrganizationResult
     self.deleteTvcAppAndDeploymentsResult = deleteTvcAppAndDeploymentsResult
     self.deleteTvcDeploymentResult = deleteTvcDeploymentResult
+    self.deleteUsageControlsResult = deleteUsageControlsResult
     self.deleteUserTagsResult = deleteUserTagsResult
     self.deleteUsersResult = deleteUsersResult
-    self.deleteVelocityControlsResult = deleteVelocityControlsResult
     self.deleteWalletAccountsResult = deleteWalletAccountsResult
+    self.deleteWalletAuthenticatorsResult = deleteWalletAuthenticatorsResult
     self.deleteWalletsResult = deleteWalletsResult
     self.deleteWebhookEndpointResult = deleteWebhookEndpointResult
     self.disableAuthProxyResult = disableAuthProxyResult
     self.disablePrivateKeyResult = disablePrivateKeyResult
+    self.disableSmsForCountriesResult = disableSmsForCountriesResult
     self.earnClaimRewardsResult = earnClaimRewardsResult
     self.earnDeployWrapperResult = earnDeployWrapperResult
     self.earnDepositResult = earnDepositResult
@@ -12026,6 +13421,7 @@ public struct v1Result: Codable, Sendable {
     self.earnWithdrawResult = earnWithdrawResult
     self.emailAuthResult = emailAuthResult
     self.enableAuthProxyResult = enableAuthProxyResult
+    self.enableSmsForCountriesResult = enableSmsForCountriesResult
     self.ethSendRawTransactionResult = ethSendRawTransactionResult
     self.ethSendTransactionResult = ethSendTransactionResult
     self.ethSendTransactionResultV2 = ethSendTransactionResultV2
@@ -12038,15 +13434,16 @@ public struct v1Result: Codable, Sendable {
     self.importPrivateKeyResult = importPrivateKeyResult
     self.importSecretsResult = importSecretsResult
     self.importWalletResult = importWalletResult
-    self.initFiatOnRampResult = initFiatOnRampResult
     self.initImportPrivateKeyResult = initImportPrivateKeyResult
     self.initImportSecretsResult = initImportSecretsResult
     self.initImportWalletResult = initImportWalletResult
+    self.initOauth2AuthenticateResult = initOauth2AuthenticateResult
     self.initOtpAuthResult = initOtpAuthResult
     self.initOtpAuthResultV2 = initOtpAuthResultV2
     self.initOtpResult = initOtpResult
     self.initOtpResultV2 = initOtpResultV2
     self.initUserEmailRecoveryResult = initUserEmailRecoveryResult
+    self.mintJwtResult = mintJwtResult
     self.oauth2AuthenticateResult = oauth2AuthenticateResult
     self.oauthLoginResult = oauthLoginResult
     self.oauthResult = oauthResult
@@ -12058,6 +13455,7 @@ public struct v1Result: Codable, Sendable {
     self.removeIpAllowlistResult = removeIpAllowlistResult
     self.removeOrganizationFeatureResult = removeOrganizationFeatureResult
     self.restoreTvcDeploymentResult = restoreTvcDeploymentResult
+    self.setIpAllowlistEnforcementResult = setIpAllowlistEnforcementResult
     self.setIpAllowlistResult = setIpAllowlistResult
     self.setOrganizationFeatureResult = setOrganizationFeatureResult
     self.setPaymentMethodResult = setPaymentMethodResult
@@ -12071,9 +13469,11 @@ public struct v1Result: Codable, Sendable {
     self.sparkPrepareTransferResult = sparkPrepareTransferResult
     self.sparkSignFrostResult = sparkSignFrostResult
     self.stampLoginResult = stampLoginResult
+    self.tronSendTransactionResult = tronSendTransactionResult
     self.updateAllowedOriginsResult = updateAllowedOriginsResult
     self.updateAuthProxyConfigResult = updateAuthProxyConfigResult
-    self.updateFiatOnRampCredentialResult = updateFiatOnRampCredentialResult
+    self.updateFiatRampCredentialResult = updateFiatRampCredentialResult
+    self.updateIpAllowlistRulesResult = updateIpAllowlistRulesResult
     self.updateMfaPolicyResult = updateMfaPolicyResult
     self.updateOauth2CredentialResult = updateOauth2CredentialResult
     self.updateOrganizationNameResult = updateOrganizationNameResult
@@ -12096,6 +13496,7 @@ public struct v1Result: Codable, Sendable {
     self.upsertSwapFeeSponsorshipLimitConfigResult = upsertSwapFeeSponsorshipLimitConfigResult
     self.upsertSwapFixedRateLimitConfigResult = upsertSwapFixedRateLimitConfigResult
     self.verifyOtpResult = verifyOtpResult
+    self.verifyWalletAuthenticatorResult = verifyWalletAuthenticatorResult
   }
 }
 
@@ -12269,6 +13670,41 @@ public struct v1RootUserParamsV5: Codable, Sendable {
   }
 }
 
+public struct v1RootUserParamsV6: Codable, Sendable {
+  /// A list of API Key parameters. This field, if not needed, should be an empty array in your request body.
+  public let apiKeys: [v1ApiKeyParamsV2]
+  /// A list of Authenticator parameters. This field, if not needed, should be an empty array in your request body.
+  public let authenticators: [v1AuthenticatorParamsV2]
+  /// A list of Oauth providers. This field, if not needed, should be an empty array in your request body.
+  public let oauthProviders: [v1OauthProviderParamsV2]
+  /// The user's email address.
+  public let userEmail: String?
+  /// Human-readable name for a User.
+  public let userName: String
+  /// The user's phone number in E.164 format e.g. +13214567890
+  public let userPhoneNumber: String?
+  /// A list of wallet authenticators. This field, if not needed, should be an empty array in your request body.
+  public let walletAuthenticators: [v1WalletAuthenticatorParams]
+
+  public init(
+    apiKeys: [v1ApiKeyParamsV2],
+    authenticators: [v1AuthenticatorParamsV2],
+    oauthProviders: [v1OauthProviderParamsV2],
+    userEmail: String? = nil,
+    userName: String,
+    userPhoneNumber: String? = nil,
+    walletAuthenticators: [v1WalletAuthenticatorParams]
+  ) {
+    self.apiKeys = apiKeys
+    self.authenticators = authenticators
+    self.oauthProviders = oauthProviders
+    self.userEmail = userEmail
+    self.userName = userName
+    self.userPhoneNumber = userPhoneNumber
+    self.walletAuthenticators = walletAuthenticators
+  }
+}
+
 public struct v1SecretMetadata: Codable, Sendable {
   /// Unix timestamp in milliseconds for when the secret was created.
   public let createdAtUnixMs: String
@@ -12276,7 +13712,7 @@ public struct v1SecretMetadata: Codable, Sendable {
   public let name: String?
   /// Unique identifier for the secret.
   public let secretId: String
-  /// Policy visible static properties bound to the secret at creation time.
+  /// Policy visible static properties bound to the secret at creation time. For display only: the enclave does not authenticate them in this view.
   public let staticProperties: [v1KeyValue]
 
   public init(
@@ -12369,6 +13805,49 @@ public struct v1SessionProfile: Codable, Sendable {
   }
 }
 
+public struct v1SetIpAllowlistEnforcementIntent: Codable, Sendable {
+  /// Policy to update.
+  public let allowlistId: String
+  /// Whether the policy is enforced.
+  public let enforced: Bool
+
+  public init(
+    allowlistId: String,
+    enforced: Bool
+  ) {
+    self.allowlistId = allowlistId
+    self.enforced = enforced
+  }
+}
+
+public struct v1SetIpAllowlistEnforcementRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1SetIpAllowlistEnforcementIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1SetIpAllowlistEnforcementIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1SetIpAllowlistEnforcementResult: Codable, Sendable {
+  public init() {}
+}
+
 public struct v1SetIpAllowlistIntent: Codable, Sendable {
   /// Whether the IP allowlist is enabled. Only meaningful for organization-level allowlists. Omit for API key-level allowlists.
   public let enabled: Bool?
@@ -12424,11 +13903,11 @@ public struct v1SetOrganizationFeatureIntent: Codable, Sendable {
   /// Name of the feature to set
   public let name: v1FeatureName
   /// Optional value for the feature. Will override existing values if feature is already set.
-  public let value: String
+  public let value: String?
 
   public init(
     name: v1FeatureName,
-    value: String
+    value: String? = nil
   ) {
     self.name = name
     self.value = value
@@ -12496,7 +13975,7 @@ public struct v1SignRawPayloadIntent: Codable, Sendable {
 public struct v1SignRawPayloadIntentV2: Codable, Sendable {
   /// Encoding of the `payload` string. Turnkey uses this information to convert `payload` into bytes with the correct decoder (e.g. hex, utf8).
   public let encoding: v1PayloadEncoding
-  /// The public key of the external signer to use for signing the payload.
+  /// The public key of the external signer to use for signing the payload. Only needed for external signer requests.
   public let externalSignerPubkey: String?
   /// Hash function to apply to payload bytes before signing. This field must be set to HASH_FUNCTION_NOT_APPLICABLE for EdDSA/ed25519 signature requests; configurable payload hashing is not supported by RFC 8032.
   public let hashFunction: v1HashFunction
@@ -12566,7 +14045,7 @@ public struct v1SignRawPayloadResult: Codable, Sendable {
 public struct v1SignRawPayloadsIntent: Codable, Sendable {
   /// Encoding of the `payload` string. Turnkey uses this information to convert `payload` into bytes with the correct decoder (e.g. hex, utf8).
   public let encoding: v1PayloadEncoding
-  /// The public key of the external signer to use for signing the payloads.
+  /// The public key of the external signer to use for signing the payloads. Only needed for external signer requests.
   public let externalSignerPubkey: String?
   /// Hash function to apply to payload bytes before signing. This field must be set to HASH_FUNCTION_NOT_APPLICABLE for EdDSA/ed25519 signature requests; configurable payload hashing is not supported by RFC 8032.
   public let hashFunction: v1HashFunction
@@ -12643,7 +14122,7 @@ public struct v1SignTransactionIntent: Codable, Sendable {
 }
 
 public struct v1SignTransactionIntentV2: Codable, Sendable {
-  /// The public key of the external signer to use for signing this transaction.
+  /// The public key of the external signer to use for signing this transaction. Only needed for external signer requests.
   public let externalSignerPubkey: String?
   /// A Wallet account address, Private Key address, or Private Key identifier.
   public let signWith: String
@@ -12698,6 +14177,25 @@ public struct v1SignTransactionResult: Codable, Sendable {
   }
 }
 
+public struct v1Signature: Codable, Sendable {
+  public let message: String?
+  public let publicKey: String?
+  public let scheme: immutablemodelsv1SignatureScheme?
+  public let signature: String?
+
+  public init(
+    message: String? = nil,
+    publicKey: String? = nil,
+    scheme: immutablemodelsv1SignatureScheme? = nil,
+    signature: String? = nil
+  ) {
+    self.message = message
+    self.publicKey = publicKey
+    self.scheme = scheme
+    self.signature = signature
+  }
+}
+
 public struct v1SignupUsage: Codable, Sendable {
   public let apiKeys: [v1ApiKeyParamsV2]?
   public let authenticators: [v1AuthenticatorParamsV2]?
@@ -12739,6 +14237,31 @@ public struct v1SignupUsageV2: Codable, Sendable {
     self.email = email
     self.oauthProviders = oauthProviders
     self.phoneNumber = phoneNumber
+  }
+}
+
+public struct v1SignupUsageV3: Codable, Sendable {
+  public let apiKeys: [v1ApiKeyParamsV2]?
+  public let authenticators: [v1AuthenticatorParamsV2]?
+  public let email: String?
+  public let oauthProviders: [v1OauthProviderParamsV2]?
+  public let phoneNumber: String?
+  public let walletAuthenticators: [v1WalletAuthenticatorParams]?
+
+  public init(
+    apiKeys: [v1ApiKeyParamsV2]? = nil,
+    authenticators: [v1AuthenticatorParamsV2]? = nil,
+    email: String? = nil,
+    oauthProviders: [v1OauthProviderParamsV2]? = nil,
+    phoneNumber: String? = nil,
+    walletAuthenticators: [v1WalletAuthenticatorParams]? = nil
+  ) {
+    self.apiKeys = apiKeys
+    self.authenticators = authenticators
+    self.email = email
+    self.oauthProviders = oauthProviders
+    self.phoneNumber = phoneNumber
+    self.walletAuthenticators = walletAuthenticators
   }
 }
 
@@ -12804,6 +14327,8 @@ public struct v1SolSendTransactionIntent: Codable, Sendable {
 public struct v1SolSendTransactionIntentV2: Codable, Sendable {
   /// CAIP-2 chain ID (e.g., 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp' for Solana mainnet). Human-readable Solana aliases ('solana:mainnet', 'solana:devnet') are also accepted and normalized to canonical CAIP-2 values.
   public let caip2: String
+  /// The public key of the external signer to use for signing this transaction. Only needed for external signer requests.
+  public let externalSignerPubkey: String?
   /// User-provided blockhash for replay protection / deadline control. If provided, it is used as-is, including for sponsored transactions (the transaction is only broadcastable while the blockhash is current). If omitted and sponsor=true, a fresh blockhash is fetched during execution.
   public let recentBlockhash: String?
   /// Ordered Solana signer addresses Turnkey signs with. Between 1 and 16 signers for legacy/V0, or up to 12 for V1 (11 when sponsored). For sponsored transactions this must list every required signer of the transaction in transaction order.
@@ -12815,12 +14340,14 @@ public struct v1SolSendTransactionIntentV2: Codable, Sendable {
 
   public init(
     caip2: String,
+    externalSignerPubkey: String? = nil,
     recentBlockhash: String? = nil,
     signWiths: [String],
     sponsor: Bool? = nil,
     unsignedTransaction: String
   ) {
     self.caip2 = caip2
+    self.externalSignerPubkey = externalSignerPubkey
     self.recentBlockhash = recentBlockhash
     self.signWiths = signWiths
     self.sponsor = sponsor
@@ -12983,13 +14510,44 @@ public struct v1SolanaFailureDetails: Codable, Sendable {
 }
 
 public struct v1SolanaSendTransactionStatus: Codable, Sendable {
+  /// Fee the landed transaction paid, including when it failed on chain, when available.
+  public let fee: v1SolanaTransactionFee?
   /// The Solana transaction signature, if available.
   public let signature: String?
 
   public init(
+    fee: v1SolanaTransactionFee? = nil,
     signature: String? = nil
   ) {
+    self.fee = fee
     self.signature = signature
+  }
+}
+
+public struct v1SolanaTransactionFee: Codable, Sendable {
+  /// The transaction fee portion of total_cost_usd, in USD.
+  public let feeCostUsd: String?
+  /// Total fee the landed transaction paid, in lamports (meta.fee). Excludes rent.
+  public let feeLamports: String?
+  /// The sponsored rent portion of total_cost_usd, in USD. Unset when no rent was sponsored.
+  public let rentCostUsd: String?
+  /// Rent the paymaster covered for accounts this transaction created, in lamports, net of any rent swept back in the same transaction. Unset when none was sponsored. Not reduced if an account is later closed.
+  public let sponsoredRentLamports: String?
+  /// Sponsored cost recorded for this transaction, in USD, at the token price used for billing: fee_cost_usd plus rent_cost_usd. Unset for non-sponsored and testnet transactions, and until the cost is recorded.
+  public let totalCostUsd: String?
+
+  public init(
+    feeCostUsd: String? = nil,
+    feeLamports: String? = nil,
+    rentCostUsd: String? = nil,
+    sponsoredRentLamports: String? = nil,
+    totalCostUsd: String? = nil
+  ) {
+    self.feeCostUsd = feeCostUsd
+    self.feeLamports = feeLamports
+    self.rentCostUsd = rentCostUsd
+    self.sponsoredRentLamports = sponsoredRentLamports
+    self.totalCostUsd = totalCostUsd
   }
 }
 
@@ -13545,6 +15103,69 @@ public struct v1StampLoginResult: Codable, Sendable {
   }
 }
 
+public struct v1SubjectIdentifier: Codable, Sendable {
+  public let address: String?
+  public let aud: String?
+  public let credential_id: String?
+  public let domain: String?
+  public let email: String?
+  /// Subject shape.
+  public let format: String
+  public let iss: String?
+  public let jwk: v1JsonWebKey?
+  public let phone_number: String?
+  public let rp_id: String?
+  public let sub: String?
+  public let type: String?
+
+  public init(
+    address: String? = nil,
+    aud: String? = nil,
+    credential_id: String? = nil,
+    domain: String? = nil,
+    email: String? = nil,
+    format: String,
+    iss: String? = nil,
+    jwk: v1JsonWebKey? = nil,
+    phone_number: String? = nil,
+    rp_id: String? = nil,
+    sub: String? = nil,
+    type: String? = nil
+  ) {
+    self.address = address
+    self.aud = aud
+    self.credential_id = credential_id
+    self.domain = domain
+    self.email = email
+    self.format = format
+    self.iss = iss
+    self.jwk = jwk
+    self.phone_number = phone_number
+    self.rp_id = rp_id
+    self.sub = sub
+    self.type = type
+  }
+}
+
+public struct v1SwapCharges: Codable, Sendable {
+  /// Swap Execution: the provider's execution costs Turnkey pays, including DEX fees and price impact, the provider's fixed cost, destination gas, and provider fees. Present when fee_sponsorship is true.
+  public let executionUsd: String?
+  /// Swap Fixed Rate: the difference between the 1:1 rate and the market rate. Positive is a cost billed to you; negative is an earning credited against your transaction management charges at the end of the billing period. Present when fixed_rate is true.
+  public let fixedRateAdjustmentUsd: String?
+  /// Swap Turnkey Fee: Turnkey's fee for a fee-sponsored swap. Present when fee_sponsorship is true.
+  public let turnkeyFeeUsd: String?
+
+  public init(
+    executionUsd: String? = nil,
+    fixedRateAdjustmentUsd: String? = nil,
+    turnkeyFeeUsd: String? = nil
+  ) {
+    self.executionUsd = executionUsd
+    self.fixedRateAdjustmentUsd = fixedRateAdjustmentUsd
+    self.turnkeyFeeUsd = turnkeyFeeUsd
+  }
+}
+
 public struct v1SwapError: Codable, Sendable {
   /// Human-readable description of the swap failure.
   public let message: String
@@ -13565,6 +15186,25 @@ public struct v1SwapError: Codable, Sendable {
     self.originTxError = originTxError
     self.providerReason = providerReason
     self.reason = reason
+  }
+}
+
+public struct v1SwapExecutionCall: Codable, Sendable {
+  /// EVM calldata, or Solana instruction JSON. Solana execution adds the blockhash, lookup tables, and, when sponsored, the fee payer and rent instructions around this payload.
+  public let data: String
+  /// Call target. Empty for a Solana transaction, whose instructions are in data.
+  public let to: String
+  /// Native value in atomic units. Zero when the call sends none.
+  public let value: String
+
+  public init(
+    data: String,
+    to: String,
+    value: String
+  ) {
+    self.data = data
+    self.to = to
+    self.value = value
   }
 }
 
@@ -13610,13 +15250,15 @@ public struct v1SwapQuote: Codable, Sendable {
 public struct v1SwapQuoteV2: Codable, Sendable {
   /// Client fee in basis points applied for this pair. Informational only; already reflected in output_amount and min_output_amount.
   public let clientFeeBps: String
-  /// Estimated USD adjustment for the fixed rate. Present only for fixed-rate quotes. Positive is a cost billed to you; negative is an earning credited against your transaction management charges at the end of the billing period. Informational; the final amount is settled after execution.
+  /// Estimated charges this swap adds to your invoice, one field per swap line item. Present when fee_sponsorship or fixed_rate is true. Informational; the final amounts are settled after execution and reported by get_swap_status.
+  public let estimatedCharges: v1SwapCharges?
+  /// Deprecated: use estimated_charges.fixed_rate_adjustment_usd. Estimated USD adjustment for the fixed rate. Present only for fixed-rate quotes. Positive is a cost billed to you; negative is an earning credited against your transaction management charges at the end of the billing period. Informational; the final amount is settled after execution.
   public let estimatedFixedRateAdjustmentUsd: String?
   /// Provider-estimated completion time in seconds, when available.
   public let estimatedTimeSeconds: String?
   /// Quote expiration as a millisecond epoch string.
   public let expiresAt: String
-  /// Whether Turnkey pays the provider fees for this quote.
+  /// Whether Turnkey pays the execution costs for this quote.
   public let feeSponsorship: Bool
   /// Whether this quote uses a 1:1 fixed rate.
   public let fixedRate: Bool
@@ -13630,9 +15272,12 @@ public struct v1SwapQuoteV2: Codable, Sendable {
   public let quoteId: String
   /// Effective total slippage tolerance in basis points for this quote, taken from the provider response when present. When the request omits input slippage_bps, the provider may calculate this value.
   public let slippageBps: String?
+  /// Calls executed, in order, including approvals. On EVM, execution signs a batch or an EIP-7702 wrapper around these calls. On Solana, data is the instruction payload; execution adds the blockhash and address lookup tables, and when the swap is sponsored it also adds the fee payer and rent instructions.
+  public let transactions: [v1SwapExecutionCall]
 
   public init(
     clientFeeBps: String,
+    estimatedCharges: v1SwapCharges? = nil,
     estimatedFixedRateAdjustmentUsd: String? = nil,
     estimatedTimeSeconds: String? = nil,
     expiresAt: String,
@@ -13642,9 +15287,11 @@ public struct v1SwapQuoteV2: Codable, Sendable {
     outputAmount: String,
     provider: String,
     quoteId: String,
-    slippageBps: String? = nil
+    slippageBps: String? = nil,
+    transactions: [v1SwapExecutionCall]
   ) {
     self.clientFeeBps = clientFeeBps
+    self.estimatedCharges = estimatedCharges
     self.estimatedFixedRateAdjustmentUsd = estimatedFixedRateAdjustmentUsd
     self.estimatedTimeSeconds = estimatedTimeSeconds
     self.expiresAt = expiresAt
@@ -13655,6 +15302,7 @@ public struct v1SwapQuoteV2: Codable, Sendable {
     self.provider = provider
     self.quoteId = quoteId
     self.slippageBps = slippageBps
+    self.transactions = transactions
   }
 }
 
@@ -13709,7 +15357,7 @@ public struct v1SwapSpendingWindow: Codable, Sendable {
 }
 
 public struct v1SwapSponsorshipFeature: Codable, Sendable {
-  /// Whether the billing parent holds this feature's signed permission. Quotes can use the feature only when it is permitted and its window is enabled.
+  /// Whether the billing parent holds this feature's signed permission, which enabling its spending window grants. Quotes can use the feature only when it is permitted and its window is enabled.
   public let permitted: Bool
   /// Absent until the billing parent saves a spending window.
   public let window: v1SwapSpendingWindow?
@@ -13732,6 +15380,7 @@ public struct v1TokenUsage: Codable, Sendable {
   public let login: v1LoginUsage?
   public let signup: v1SignupUsage?
   public let signupV2: v1SignupUsageV2?
+  public let signupV3: v1SignupUsageV3?
   /// Unique identifier for the verification token
   public let tokenId: String
   /// Type of token usage
@@ -13741,12 +15390,14 @@ public struct v1TokenUsage: Codable, Sendable {
     login: v1LoginUsage? = nil,
     signup: v1SignupUsage? = nil,
     signupV2: v1SignupUsageV2? = nil,
+    signupV3: v1SignupUsageV3? = nil,
     tokenId: String,
     type: v1UsageType
   ) {
     self.login = login
     self.signup = signup
     self.signupV2 = signupV2
+    self.signupV3 = signupV3
     self.tokenId = tokenId
     self.type = type
   }
@@ -13881,6 +15532,111 @@ public enum v1TransactionType: String, Codable, Sendable {
 public enum v1TransportEncryptionSuite: String, Codable, Sendable {
   case transport_encryption_suite_enclave_encrypt_v1 =
     "TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V1"
+  case transport_encryption_suite_enclave_encrypt_v2 =
+    "TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V2"
+}
+
+public struct v1TronFailureDetails: Codable, Sendable {
+  /// The Tron result code of a transaction that landed but did not execute successfully, such as REVERT or OUT_OF_ENERGY.
+  public let result: String?
+
+  public init(
+    result: String? = nil
+  ) {
+    self.result = result
+  }
+}
+
+public struct v1TronSendTransactionIntent: Codable, Sendable {
+  /// CAIP-2 chain ID (e.g., 'tron:728126428' for Tron mainnet). The reference is the decimal chain id.
+  public let caip2: String
+  /// Hex-encoded call data. When set, the transaction is a contract call to 'to'.
+  public let data: String?
+  /// Milliseconds since the Unix epoch after which the transaction is invalid. Must be after timestamp and at most 50 minutes after the request (the network allows 24h). Omit to have it expire 5 minutes after the newest approval, so the send must follow that approval within 5 minutes.
+  public let expiration: String?
+  /// Maximum TRX, in SUN, a contract call may burn to pay for Energy (Tron's equivalent of gas). A cap, not a price: only the Energy used is charged, and staked Energy is used first. A call that needs more fails with OUT_OF_ENERGY. Only valid with data. Omit to have Turnkey estimate it.
+  public let feeLimit: String?
+  /// A wallet or private key Tron address (base58, starting with T) to send from. This does not support private key IDs.
+  public let from: String
+  /// Hex ID (32 bytes) of the block the transaction references, as blockID in a node's getblock or getnowblock response. The transaction is only valid on the network that has this block, until about two days after it. Omit to have Turnkey reference the latest block when it sends.
+  public let refBlockId: String?
+  /// Whether Turnkey pays this transaction's fees. Not supported yet: must be false or unset.
+  public let sponsor: Bool?
+  /// Milliseconds since the Unix epoch recorded as the transaction's creation time. Omit to use the activity's timestamp.
+  public let timestamp: String?
+  /// Recipient Tron address (base58, starting with T). For a contract call, the contract address.
+  public let to: String
+  /// Amount of TRX to send, in SUN (1 TRX = 1,000,000 SUN). Required and positive for a transfer; optional call value for a contract call.
+  public let value: String?
+
+  public init(
+    caip2: String,
+    data: String? = nil,
+    expiration: String? = nil,
+    feeLimit: String? = nil,
+    from: String,
+    refBlockId: String? = nil,
+    sponsor: Bool? = nil,
+    timestamp: String? = nil,
+    to: String,
+    value: String? = nil
+  ) {
+    self.caip2 = caip2
+    self.data = data
+    self.expiration = expiration
+    self.feeLimit = feeLimit
+    self.from = from
+    self.refBlockId = refBlockId
+    self.sponsor = sponsor
+    self.timestamp = timestamp
+    self.to = to
+    self.value = value
+  }
+}
+
+public struct v1TronSendTransactionResult: Codable, Sendable {
+  /// The send_transaction_status ID associated with the transaction submission
+  public let sendTransactionStatusId: String
+
+  public init(
+    sendTransactionStatusId: String
+  ) {
+    self.sendTransactionStatusId = sendTransactionStatusId
+  }
+}
+
+public struct v1TronSendTransactionStatus: Codable, Sendable {
+  /// Fee the landed transaction paid, including when it failed on chain, when available.
+  public let fee: v1TronTransactionFee?
+  /// The Tron transaction ID, if available.
+  public let txId: String?
+
+  public init(
+    fee: v1TronTransactionFee? = nil,
+    txId: String? = nil
+  ) {
+    self.fee = fee
+    self.txId = txId
+  }
+}
+
+public struct v1TronTransactionFee: Codable, Sendable {
+  /// Bandwidth the landed transaction used from the sender's staked or free daily allowance, in bytes. 0 when the sender burned TRX for Bandwidth instead; that TRX is part of fee_sun.
+  public let bandwidthUsed: String?
+  /// Energy the landed transaction consumed. Only contract calls use Energy.
+  public let energyUsed: String?
+  /// TRX the landed transaction burned, in SUN (1 TRX is 1,000,000 SUN). 0 when the sender's staked or delegated Energy and Bandwidth covered it.
+  public let feeSun: String?
+
+  public init(
+    bandwidthUsed: String? = nil,
+    energyUsed: String? = nil,
+    feeSun: String? = nil
+  ) {
+    self.bandwidthUsed = bandwidthUsed
+    self.energyUsed = energyUsed
+    self.feeSun = feeSun
+  }
 }
 
 public struct v1TvcApp: Codable, Sendable {
@@ -13889,6 +15645,8 @@ public struct v1TvcApp: Codable, Sendable {
   public let enableDebugModeDeployments: Bool
   /// Whether or not this TVC App has network egress enabled.
   public let enableEgress: Bool
+  /// Whether this TVC app has static egress IPs enabled. Set at app creation.
+  public let enableStaticEgressIps: Bool
   /// Unique Identifier for this TVC App.
   public let id: String
   /// The deployment currently designated to receive traffic. Null if no deployment for this app is deployed.
@@ -13899,18 +15657,23 @@ public struct v1TvcApp: Codable, Sendable {
   public let name: String
   /// Unique Identifier of the Organization for this TVC App
   public let organizationId: String
-  /// The public domain for ingress to this TVC App (in the format "app-<ID>.turnkey.cloud").
+  /// The public domain for ingress to this TVC App (in the format "app-<ID>.app.turnkey.cloud"). May contain multiple comma-separated hostnames.
   public let publicDomain: String
   /// Public key for the Quorum Key associated with this TVC App
   public let quorumPublicKey: String
+  /// region this TVC App is deployed in, e.g. us-east-1 or ap-southeast-1. Set at app creation.
+  public let region: String
   /// Share Set (people who have a share of the Quorum Key)
   public let shareSet: v1TvcOperatorSet
+  /// All possible shared static egress addresses for this TVC app's environment and region, if app has static IP enabled.
+  public let staticEgressIps: [String]
   public let updatedAt: externaldatav1Timestamp
 
   public init(
     createdAt: externaldatav1Timestamp,
     enableDebugModeDeployments: Bool,
     enableEgress: Bool,
+    enableStaticEgressIps: Bool,
     id: String,
     liveDeploymentId: String? = nil,
     manifestSet: v1TvcOperatorSet,
@@ -13918,12 +15681,15 @@ public struct v1TvcApp: Codable, Sendable {
     organizationId: String,
     publicDomain: String,
     quorumPublicKey: String,
+    region: String,
     shareSet: v1TvcOperatorSet,
+    staticEgressIps: [String],
     updatedAt: externaldatav1Timestamp
   ) {
     self.createdAt = createdAt
     self.enableDebugModeDeployments = enableDebugModeDeployments
     self.enableEgress = enableEgress
+    self.enableStaticEgressIps = enableStaticEgressIps
     self.id = id
     self.liveDeploymentId = liveDeploymentId
     self.manifestSet = manifestSet
@@ -13931,7 +15697,9 @@ public struct v1TvcApp: Codable, Sendable {
     self.organizationId = organizationId
     self.publicDomain = publicDomain
     self.quorumPublicKey = quorumPublicKey
+    self.region = region
     self.shareSet = shareSet
+    self.staticEgressIps = staticEgressIps
     self.updatedAt = updatedAt
   }
 }
@@ -14272,17 +16040,21 @@ public struct v1TxError: Codable, Sendable {
   public let revertChain: [v1RevertChainEntry]?
   /// Solana-specific failure details for simulation or preflight errors, if available.
   public let solana: v1SolanaFailureDetails?
+  /// Tron-specific failure details, if available.
+  public let tron: v1TronFailureDetails?
 
   public init(
     eth: v1EthFailureDetails? = nil,
     message: String? = nil,
     revertChain: [v1RevertChainEntry]? = nil,
-    solana: v1SolanaFailureDetails? = nil
+    solana: v1SolanaFailureDetails? = nil,
+    tron: v1TronFailureDetails? = nil
   ) {
     self.eth = eth
     self.message = message
     self.revertChain = revertChain
     self.solana = solana
+    self.tron = tron
   }
 }
 
@@ -14406,42 +16178,34 @@ public struct v1UpdateAuthProxyConfigResult: Codable, Sendable {
   }
 }
 
-public struct v1UpdateFiatOnRampCredentialIntent: Codable, Sendable {
-  /// Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.
-  public let encryptedPrivateApiKey: String?
-  /// Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key
-  public let encryptedSecretApiKey: String
-  /// The ID of the fiat on-ramp credential to update
-  public let fiatOnrampCredentialId: String
-  /// The fiat on-ramp provider
-  public let onrampProvider: v1FiatOnRampProvider
-  /// Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier.
-  public let projectId: String?
-  /// Publishable API key for the on-ramp provider
-  public let publishableApiKey: String
+public struct v1UpdateFiatRampCredentialIntent: Codable, Sendable {
+  /// Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID
+  public let apiKey: String
+  /// The ID of the fiat ramp credential to update
+  public let credentialId: String
+  /// Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key
+  public let encryptedSecret: String
+  /// The fiat ramp provider
+  public let provider: v1FiatRampProvider
 
   public init(
-    encryptedPrivateApiKey: String? = nil,
-    encryptedSecretApiKey: String,
-    fiatOnrampCredentialId: String,
-    onrampProvider: v1FiatOnRampProvider,
-    projectId: String? = nil,
-    publishableApiKey: String
+    apiKey: String,
+    credentialId: String,
+    encryptedSecret: String,
+    provider: v1FiatRampProvider
   ) {
-    self.encryptedPrivateApiKey = encryptedPrivateApiKey
-    self.encryptedSecretApiKey = encryptedSecretApiKey
-    self.fiatOnrampCredentialId = fiatOnrampCredentialId
-    self.onrampProvider = onrampProvider
-    self.projectId = projectId
-    self.publishableApiKey = publishableApiKey
+    self.apiKey = apiKey
+    self.credentialId = credentialId
+    self.encryptedSecret = encryptedSecret
+    self.provider = provider
   }
 }
 
-public struct v1UpdateFiatOnRampCredentialRequest: Codable, Sendable {
+public struct v1UpdateFiatRampCredentialRequest: Codable, Sendable {
   public let generateAppProofs: Bool?
   /// Unique identifier for a given Organization.
   public let organizationId: String
-  public let parameters: v1UpdateFiatOnRampCredentialIntent
+  public let parameters: v1UpdateFiatRampCredentialIntent
   /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
   public let timestampMs: String
   public let type: String
@@ -14449,7 +16213,7 @@ public struct v1UpdateFiatOnRampCredentialRequest: Codable, Sendable {
   public init(
     generateAppProofs: Bool? = nil,
     organizationId: String,
-    parameters: v1UpdateFiatOnRampCredentialIntent,
+    parameters: v1UpdateFiatRampCredentialIntent,
     timestampMs: String,
     type: String
   ) {
@@ -14461,15 +16225,62 @@ public struct v1UpdateFiatOnRampCredentialRequest: Codable, Sendable {
   }
 }
 
-public struct v1UpdateFiatOnRampCredentialResult: Codable, Sendable {
-  /// Unique identifier of the Fiat On-Ramp credential that was updated
-  public let fiatOnRampCredentialId: String
+public struct v1UpdateFiatRampCredentialResult: Codable, Sendable {
+  /// Unique identifier of the fiat ramp credential that was updated
+  public let credentialId: String
 
   public init(
-    fiatOnRampCredentialId: String
+    credentialId: String
   ) {
-    self.fiatOnRampCredentialId = fiatOnRampCredentialId
+    self.credentialId = credentialId
   }
+}
+
+public struct v1UpdateIpAllowlistRulesIntent: Codable, Sendable {
+  /// CIDRs to add. May be empty.
+  public let addRules: [v1IpAllowlistIntentRule]
+  /// Policy to update.
+  public let allowlistId: String
+  /// CIDRs to remove. May be empty.
+  public let removeRules: [String]
+
+  public init(
+    addRules: [v1IpAllowlistIntentRule],
+    allowlistId: String,
+    removeRules: [String]
+  ) {
+    self.addRules = addRules
+    self.allowlistId = allowlistId
+    self.removeRules = removeRules
+  }
+}
+
+public struct v1UpdateIpAllowlistRulesRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1UpdateIpAllowlistRulesIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1UpdateIpAllowlistRulesIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1UpdateIpAllowlistRulesResult: Codable, Sendable {
+  public init() {}
 }
 
 public struct v1UpdateMfaPolicyIntent: Codable, Sendable {
@@ -15413,7 +17224,7 @@ public struct v1UpsertSwapConfigResult: Codable, Sendable {
 }
 
 public struct v1UpsertSwapFeeSponsorshipLimitConfigIntent: Codable, Sendable {
-  /// Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission.
+  /// Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum.
   public let enabled: Bool
   /// Positive USD limit shared by the billing parent and its sub-organizations. At most 18 integer and 12 fractional digits.
   public let orgWindowLimitUsd: String
@@ -15468,7 +17279,7 @@ public struct v1UpsertSwapFeeSponsorshipLimitConfigResult: Codable, Sendable {
 }
 
 public struct v1UpsertSwapFixedRateLimitConfigIntent: Codable, Sendable {
-  /// Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission.
+  /// Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum.
   public let enabled: Bool
   /// Positive USD limit shared by the billing parent and its sub-organizations. At most 18 integer and 12 fractional digits.
   public let orgWindowLimitUsd: String
@@ -15522,6 +17333,189 @@ public struct v1UpsertSwapFixedRateLimitConfigResult: Codable, Sendable {
   }
 }
 
+public enum v1UsageControlAggregationMethod: String, Codable, Sendable {
+  case usage_control_aggregation_method_sum = "USAGE_CONTROL_AGGREGATION_METHOD_SUM"
+  case usage_control_aggregation_method_count = "USAGE_CONTROL_AGGREGATION_METHOD_COUNT"
+}
+
+public struct v1UsageControlAggregationWindow: Codable, Sendable {
+  /// Uses all matching data without a time limit.
+  public let infinite: v1UsageControlAggregationWindowInfinite?
+  /// Uses a rolling time window.
+  public let rolling: v1UsageControlAggregationWindowRolling?
+
+  public init(
+    infinite: v1UsageControlAggregationWindowInfinite? = nil,
+    rolling: v1UsageControlAggregationWindowRolling? = nil
+  ) {
+    self.infinite = infinite
+    self.rolling = rolling
+  }
+}
+
+public struct v1UsageControlAggregationWindowInfinite: Codable, Sendable {
+  public init() {}
+}
+
+public struct v1UsageControlAggregationWindowRolling: Codable, Sendable {
+  /// Duration of the rolling window, in seconds.
+  public let duration: Int
+
+  public init(
+    duration: Int
+  ) {
+    self.duration = duration
+  }
+}
+
+public struct v1UsageControlBudget: Codable, Sendable {
+  /// Non-negative base-10 decimal string with at most 46 integer digits and 32 fractional digits.
+  public let limit: String
+  /// Method that aggregates matching data points.
+  public let method: v1UsageControlAggregationMethod
+  /// Time window for the aggregation.
+  public let window: v1UsageControlAggregationWindow
+
+  public init(
+    limit: String,
+    method: v1UsageControlAggregationMethod,
+    window: v1UsageControlAggregationWindow
+  ) {
+    self.limit = limit
+    self.method = method
+    self.window = window
+  }
+}
+
+public struct v1UsageControlDataSource: Codable, Sendable {
+  /// Uses executed Turnkey activities as input data.
+  public let activityExecution: v1UsageControlDataSourceActivityExecution?
+  /// Uses transfers of the listed on-chain assets as input data.
+  public let chainAssetTransfer: v1UsageControlDataSourceChainAssetTransfer?
+
+  public init(
+    activityExecution: v1UsageControlDataSourceActivityExecution? = nil,
+    chainAssetTransfer: v1UsageControlDataSourceChainAssetTransfer? = nil
+  ) {
+    self.activityExecution = activityExecution
+    self.chainAssetTransfer = chainAssetTransfer
+  }
+}
+
+public struct v1UsageControlDataSourceActivityExecution: Codable, Sendable {
+  public init() {}
+}
+
+public struct v1UsageControlDataSourceChainAssetTransfer: Codable, Sendable {
+  /// Assets whose transfers are included in the data source.
+  public let definition: [v1UsageControlDataSourceChainAssetTransferDefinition]
+
+  public init(
+    definition: [v1UsageControlDataSourceChainAssetTransferDefinition]
+  ) {
+    self.definition = definition
+  }
+}
+
+public struct v1UsageControlDataSourceChainAssetTransferDefinition: Codable, Sendable {
+  /// CAIP-19 identifier for the asset.
+  public let caip19: String
+  /// Integer between 0 and 32 (inclusive) that specifies the number of decimal places for the asset.
+  public let decimals: Int
+
+  public init(
+    caip19: String,
+    decimals: Int
+  ) {
+    self.caip19 = caip19
+    self.decimals = decimals
+  }
+}
+
+public struct v1UsageControlScope: Codable, Sendable {
+  /// Limits the scope of the usage control to particular Activity Types.
+  public let activity: v1UsageControlScopeActivity?
+  /// Limits the scope of the usage control to particular Users.
+  public let user: v1UsageControlScopeUser?
+  /// Limits the scope of the usage control to particular Wallets.
+  public let wallet: v1UsageControlScopeWallet?
+  /// Limits the scope of the usage control to particular Wallet Accounts.
+  public let walletAccount: v1UsageControlScopeWalletAccount?
+
+  public init(
+    activity: v1UsageControlScopeActivity? = nil,
+    user: v1UsageControlScopeUser? = nil,
+    wallet: v1UsageControlScopeWallet? = nil,
+    walletAccount: v1UsageControlScopeWalletAccount? = nil
+  ) {
+    self.activity = activity
+    self.user = user
+    self.wallet = wallet
+    self.walletAccount = walletAccount
+  }
+}
+
+public struct v1UsageControlScopeActivity: Codable, Sendable {
+  /// List of Activity Types for which the control will capture the usage. If empty, the control will apply to all supported Activity Types.
+  public let types: [String]
+
+  public init(
+    types: [String]
+  ) {
+    self.types = types
+  }
+}
+
+public enum v1UsageControlScopeAggregation: String, Codable, Sendable {
+  case usage_control_scope_aggregation_shared = "USAGE_CONTROL_SCOPE_AGGREGATION_SHARED"
+  case usage_control_scope_aggregation_per = "USAGE_CONTROL_SCOPE_AGGREGATION_PER"
+}
+
+public struct v1UsageControlScopeUser: Codable, Sendable {
+  /// Defines how the usage control is aggregated for the specified Users.
+  public let aggregation: v1UsageControlScopeAggregation?
+  /// List of User IDs for which the control will capture the usage. If empty, the control will apply to all Users.
+  public let ids: [String]
+
+  public init(
+    aggregation: v1UsageControlScopeAggregation? = nil,
+    ids: [String]
+  ) {
+    self.aggregation = aggregation
+    self.ids = ids
+  }
+}
+
+public struct v1UsageControlScopeWallet: Codable, Sendable {
+  /// Defines how the usage control is aggregated for the specified Wallets.
+  public let aggregation: v1UsageControlScopeAggregation?
+  /// List of Wallet IDs for which the control will capture the usage. If empty, the control will apply to all Wallets.
+  public let ids: [String]
+
+  public init(
+    aggregation: v1UsageControlScopeAggregation? = nil,
+    ids: [String]
+  ) {
+    self.aggregation = aggregation
+    self.ids = ids
+  }
+}
+
+public struct v1UsageControlScopeWalletAccount: Codable, Sendable {
+  /// List of Wallet Account addresses for which the control will capture the usage. If empty, the control will apply to all Wallet Accounts.
+  public let addresses: [String]
+  /// Defines how the usage control is aggregated for the specified Wallet Accounts.
+  public let aggregation: v1UsageControlScopeAggregation?
+
+  public init(
+    addresses: [String],
+    aggregation: v1UsageControlScopeAggregation? = nil
+  ) {
+    self.addresses = addresses
+    self.aggregation = aggregation
+  }
+}
+
 public enum v1UsageType: String, Codable, Sendable {
   case usage_type_signup = "USAGE_TYPE_SIGNUP"
   case usage_type_login = "USAGE_TYPE_LOGIN"
@@ -15548,6 +17542,8 @@ public struct v1User: Codable, Sendable {
   public let userPhoneNumber: String?
   /// A list of User Tag IDs.
   public let userTags: [String]
+  /// A list of wallet authenticators (externally-owned Ethereum or Solana accounts used to authenticate). If not needed, this should be an empty array.
+  public let walletAuthenticators: [v1WalletAuthenticator]
 
   public init(
     apiKeys: [v1ApiKey],
@@ -15560,7 +17556,8 @@ public struct v1User: Codable, Sendable {
     userId: String,
     userName: String,
     userPhoneNumber: String? = nil,
-    userTags: [String]
+    userTags: [String],
+    walletAuthenticators: [v1WalletAuthenticator]
   ) {
     self.apiKeys = apiKeys
     self.authenticators = authenticators
@@ -15573,6 +17570,7 @@ public struct v1User: Codable, Sendable {
     self.userName = userName
     self.userPhoneNumber = userPhoneNumber
     self.userTags = userTags
+    self.walletAuthenticators = walletAuthenticators
   }
 }
 
@@ -15733,233 +17731,51 @@ public struct v1ValidateTvcImageResponse: Codable, Sendable {
   }
 }
 
-public struct v1VelocityControlAggregation: Codable, Sendable {
-  /// Scope that partitions matching data before aggregation.
-  public let groupBy: v1VelocityControlAggregationGroupBy
-  /// Method that aggregates matching data points.
-  public let method: v1VelocityControlAggregationMethod
-  /// Comparison between the aggregate and the threshold.
-  public let _operator: v1VelocityControlAggregationOperator
-  /// Non-negative base-10 decimal string with at most 38 total digits and 18 fractional digits.
-  public let threshold: String
-  /// Time window for the aggregation.
-  public let window: v1VelocityControlAggregationWindow
+public struct v1VerificationClaims: Codable, Sendable {
+  /// Audience. urn:turnkey:org:<organization id>, urn:turnkey:org:<parent organization id>:suborgs, or urn:turnkey:parent-orgs.
+  public let aud: String
+  /// Authentication method that was verified.
+  public let auth_method: String
+  /// Ephemeral P-256 key that signs the attested stamp.
+  public let cnf: v1Confirmation
+  /// Expiration time, in seconds since the epoch.
+  public let exp: String
+  /// Issued-at time, in seconds since the epoch.
+  public let iat: String
+  /// Issuer. https://id.turnkey.com.
+  public let iss: String
+  /// Unique identifier for this verification.
+  public let jti: String
+  /// Hex SHA-256 of the ephemeral P-256 key.
+  public let nonce: String
+  /// session_profile:<uuid>. The nil UUID is used when no session profile is set.
+  public let scope: String
+  /// Subject of the verified authentication method. format selects which fields are set.
+  public let sub_id: v1SubjectIdentifier
 
   public init(
-    _operator: v1VelocityControlAggregationOperator,
-    groupBy: v1VelocityControlAggregationGroupBy,
-    method: v1VelocityControlAggregationMethod,
-    threshold: String,
-    window: v1VelocityControlAggregationWindow
+    aud: String,
+    auth_method: String,
+    cnf: v1Confirmation,
+    exp: String,
+    iat: String,
+    iss: String,
+    jti: String,
+    nonce: String,
+    scope: String,
+    sub_id: v1SubjectIdentifier
   ) {
-    self._operator = _operator
-    self.groupBy = groupBy
-    self.method = method
-    self.threshold = threshold
-    self.window = window
+    self.aud = aud
+    self.auth_method = auth_method
+    self.cnf = cnf
+    self.exp = exp
+    self.iat = iat
+    self.iss = iss
+    self.jti = jti
+    self.nonce = nonce
+    self.scope = scope
+    self.sub_id = sub_id
   }
-
-  private enum CodingKeys: String, CodingKey {
-    case groupBy = "groupBy"
-    case method = "method"
-    case _operator = "operator"
-    case threshold = "threshold"
-    case window = "window"
-  }
-}
-
-public struct v1VelocityControlAggregationGroupBy: Codable, Sendable {
-  /// Uses one shared bucket for the Organization.
-  public let organization: v1VelocityControlAggregationGroupByOrganization?
-  /// Uses one bucket for each User.
-  public let user: v1VelocityControlAggregationGroupByUser?
-  /// Uses one bucket for each Wallet.
-  public let wallet: v1VelocityControlAggregationGroupByWallet?
-
-  public init(
-    organization: v1VelocityControlAggregationGroupByOrganization? = nil,
-    user: v1VelocityControlAggregationGroupByUser? = nil,
-    wallet: v1VelocityControlAggregationGroupByWallet? = nil
-  ) {
-    self.organization = organization
-    self.user = user
-    self.wallet = wallet
-  }
-}
-
-public struct v1VelocityControlAggregationGroupByOrganization: Codable, Sendable {
-  public init() {}
-}
-
-public struct v1VelocityControlAggregationGroupByUser: Codable, Sendable {
-  public init() {}
-}
-
-public struct v1VelocityControlAggregationGroupByWallet: Codable, Sendable {
-  public init() {}
-}
-
-public enum v1VelocityControlAggregationMethod: String, Codable, Sendable {
-  case velocity_control_aggregation_method_sum = "VELOCITY_CONTROL_AGGREGATION_METHOD_SUM"
-  case velocity_control_aggregation_method_count = "VELOCITY_CONTROL_AGGREGATION_METHOD_COUNT"
-}
-
-public enum v1VelocityControlAggregationOperator: String, Codable, Sendable {
-  case velocity_control_aggregation_operator_less_than =
-    "VELOCITY_CONTROL_AGGREGATION_OPERATOR_LESS_THAN"
-  case velocity_control_aggregation_operator_less_than_or_equal =
-    "VELOCITY_CONTROL_AGGREGATION_OPERATOR_LESS_THAN_OR_EQUAL"
-  case velocity_control_aggregation_operator_equal = "VELOCITY_CONTROL_AGGREGATION_OPERATOR_EQUAL"
-  case velocity_control_aggregation_operator_greater_than_or_equal =
-    "VELOCITY_CONTROL_AGGREGATION_OPERATOR_GREATER_THAN_OR_EQUAL"
-  case velocity_control_aggregation_operator_greater_than =
-    "VELOCITY_CONTROL_AGGREGATION_OPERATOR_GREATER_THAN"
-}
-
-public struct v1VelocityControlAggregationWindow: Codable, Sendable {
-  /// Uses all matching data without a time limit.
-  public let infinite: v1VelocityControlAggregationWindowInfinite?
-  /// Uses a rolling time window.
-  public let rolling: v1VelocityControlAggregationWindowRolling?
-
-  public init(
-    infinite: v1VelocityControlAggregationWindowInfinite? = nil,
-    rolling: v1VelocityControlAggregationWindowRolling? = nil
-  ) {
-    self.infinite = infinite
-    self.rolling = rolling
-  }
-}
-
-public struct v1VelocityControlAggregationWindowInfinite: Codable, Sendable {
-  public init() {}
-}
-
-public struct v1VelocityControlAggregationWindowRolling: Codable, Sendable {
-  /// Duration of the rolling window, in seconds.
-  public let duration: Int
-
-  public init(
-    duration: Int
-  ) {
-    self.duration = duration
-  }
-}
-
-public struct v1VelocityControlDataSource: Codable, Sendable {
-  /// Uses executed Turnkey activities as input data.
-  public let activityExecution: v1VelocityControlDataSourceActivityExecution?
-  /// Uses transfers of the listed on-chain assets as input data.
-  public let chainAssetTransfer: v1VelocityControlDataSourceChainAssetTransfer?
-
-  public init(
-    activityExecution: v1VelocityControlDataSourceActivityExecution? = nil,
-    chainAssetTransfer: v1VelocityControlDataSourceChainAssetTransfer? = nil
-  ) {
-    self.activityExecution = activityExecution
-    self.chainAssetTransfer = chainAssetTransfer
-  }
-}
-
-public struct v1VelocityControlDataSourceActivityExecution: Codable, Sendable {
-  /// Filters activity executions by type.
-  public let filter: v1VelocityControlDataSourceActivityExecutionFilter?
-
-  public init(
-    filter: v1VelocityControlDataSourceActivityExecutionFilter? = nil
-  ) {
-    self.filter = filter
-  }
-}
-
-public struct v1VelocityControlDataSourceActivityExecutionFilter: Codable, Sendable {
-  /// Activity types whose executions are included.
-  public let activity: [v1VelocityControlDataSourceFilterActivity]?
-
-  public init(
-    activity: [v1VelocityControlDataSourceFilterActivity]? = nil
-  ) {
-    self.activity = activity
-  }
-}
-
-public struct v1VelocityControlDataSourceChainAssetTransfer: Codable, Sendable {
-  /// Assets whose transfers are included in the data source.
-  public let definition: [v1VelocityControlDataSourceChainAssetTransferDefinition]
-  /// Filters asset transfers by activity type.
-  public let filter: v1VelocityControlDataSourceChainAssetTransferFilter?
-  /// Selects when to measure an asset transfer.
-  public let phase: v1VelocityControlDataSourcePhase?
-
-  public init(
-    definition: [v1VelocityControlDataSourceChainAssetTransferDefinition],
-    filter: v1VelocityControlDataSourceChainAssetTransferFilter? = nil,
-    phase: v1VelocityControlDataSourcePhase? = nil
-  ) {
-    self.definition = definition
-    self.filter = filter
-    self.phase = phase
-  }
-}
-
-public struct v1VelocityControlDataSourceChainAssetTransferDefinition: Codable, Sendable {
-  /// CAIP-19 identifier for the asset.
-  public let caip19: String
-  /// Integer between 0 and 255 (inclusive) that specifies the number of decimal places for the asset.
-  public let decimals: Int
-
-  public init(
-    caip19: String,
-    decimals: Int
-  ) {
-    self.caip19 = caip19
-    self.decimals = decimals
-  }
-}
-
-public struct v1VelocityControlDataSourceChainAssetTransferFilter: Codable, Sendable {
-  /// Activity types whose asset transfers are included.
-  public let activity: [v1VelocityControlDataSourceFilterActivity]?
-
-  public init(
-    activity: [v1VelocityControlDataSourceFilterActivity]? = nil
-  ) {
-    self.activity = activity
-  }
-}
-
-public struct v1VelocityControlDataSourceFilterActivity: Codable, Sendable {
-  /// Name of an activity type to include, such as `ACTIVITY_TYPE_SOL_SEND_TRANSACTION`.
-  public let activityType: String
-
-  public init(
-    activityType: String
-  ) {
-    self.activityType = activityType
-  }
-}
-
-public struct v1VelocityControlDataSourcePhase: Codable, Sendable {
-  /// Measures the transfer when Turnkey signs the transaction and returns it to the user.
-  public let signature: v1VelocityControlDataSourcePhaseSignature?
-  /// Reserved for future use. Measures the transfer after the transaction lands on chain.
-  public let submission: v1VelocityControlDataSourcePhaseSubmission?
-
-  public init(
-    signature: v1VelocityControlDataSourcePhaseSignature? = nil,
-    submission: v1VelocityControlDataSourcePhaseSubmission? = nil
-  ) {
-    self.signature = signature
-    self.submission = submission
-  }
-}
-
-public struct v1VelocityControlDataSourcePhaseSignature: Codable, Sendable {
-  public init() {}
-}
-
-public struct v1VelocityControlDataSourcePhaseSubmission: Codable, Sendable {
-  public init() {}
 }
 
 public struct v1VerifyOtpIntent: Codable, Sendable {
@@ -16004,6 +17820,25 @@ public struct v1VerifyOtpIntentV2: Codable, Sendable {
   }
 }
 
+public struct v1VerifyOtpIntentV3: Codable, Sendable {
+  /// Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a verification token. Encrypted using the target encryption key provided in the INIT_OTP activity result.
+  public let encryptedOtpBundle: String
+  /// Expiration window (in seconds) indicating how long the verification token is valid for. If not provided, a default of 1 hour will be used. Maximum value is 86400 seconds (24 hours)
+  public let expirationSeconds: String?
+  /// UUID representing an OTP flow. A new UUID is created for each init OTP activity.
+  public let otpId: String
+
+  public init(
+    encryptedOtpBundle: String,
+    expirationSeconds: String? = nil,
+    otpId: String
+  ) {
+    self.encryptedOtpBundle = encryptedOtpBundle
+    self.expirationSeconds = expirationSeconds
+    self.otpId = otpId
+  }
+}
+
 public struct v1VerifyOtpRequest: Codable, Sendable {
   public let generateAppProofs: Bool?
   /// Unique identifier for a given Organization.
@@ -16030,6 +17865,60 @@ public struct v1VerifyOtpRequest: Codable, Sendable {
 
 public struct v1VerifyOtpResult: Codable, Sendable {
   /// Signed JWT containing a unique id, expiry, verification type, contact. Verification status of a user is updated when the token is consumed (in OTP_LOGIN requests)
+  public let verificationToken: String
+
+  public init(
+    verificationToken: String
+  ) {
+    self.verificationToken = verificationToken
+  }
+}
+
+public struct v1VerifyWalletAuthenticatorIntent: Codable, Sendable {
+  /// SIWE or SIWS message. Ump accepts only the Turnkey supported login template.
+  public let message: String
+  /// Wallet public key that signed the message. Ethereum: sec1 secp256k1 hex, compressed or uncompressed. Solana: 32-byte ed25519 hex.
+  public let publicKey: String
+  /// Wallet signature over the message. Ethereum: 65-byte hex personal_sign (r || s || v). Solana: 64-byte hex ed25519 signature.
+  public let signature: String
+
+  public init(
+    message: String,
+    publicKey: String,
+    signature: String
+  ) {
+    self.message = message
+    self.publicKey = publicKey
+    self.signature = signature
+  }
+}
+
+public struct v1VerifyWalletAuthenticatorRequest: Codable, Sendable {
+  public let generateAppProofs: Bool?
+  /// Unique identifier for a given Organization.
+  public let organizationId: String
+  public let parameters: v1VerifyWalletAuthenticatorIntent
+  /// Timestamp (in milliseconds) of the request, used to verify liveness of user requests.
+  public let timestampMs: String
+  public let type: String
+
+  public init(
+    generateAppProofs: Bool? = nil,
+    organizationId: String,
+    parameters: v1VerifyWalletAuthenticatorIntent,
+    timestampMs: String,
+    type: String
+  ) {
+    self.generateAppProofs = generateAppProofs
+    self.organizationId = organizationId
+    self.parameters = parameters
+    self.timestampMs = timestampMs
+    self.type = type
+  }
+}
+
+public struct v1VerifyWalletAuthenticatorResult: Codable, Sendable {
+  /// Enclave-signed JWT binding the wallet, the wallet public key, and the ephemeral P-256 session key.
   public let verificationToken: String
 
   public init(
@@ -16199,6 +18088,63 @@ public struct v1WalletAccountParams: Codable, Sendable {
     self.path = path
     self.pathFormat = pathFormat
   }
+}
+
+public struct v1WalletAuthenticator: Codable, Sendable {
+  /// Normalized account address.
+  public let address: String
+  public let createdAt: externaldatav1Timestamp
+  /// SIWE/SIWS domain this authenticator is bound to.
+  public let domain: String
+  /// Network this authenticator belongs to.
+  public let type: v1WalletAuthenticatorType
+  public let updatedAt: externaldatav1Timestamp
+  /// Unique identifier for a wallet authenticator.
+  public let walletAuthenticatorId: String
+
+  public init(
+    address: String,
+    createdAt: externaldatav1Timestamp,
+    domain: String,
+    type: v1WalletAuthenticatorType,
+    updatedAt: externaldatav1Timestamp,
+    walletAuthenticatorId: String
+  ) {
+    self.address = address
+    self.createdAt = createdAt
+    self.domain = domain
+    self.type = type
+    self.updatedAt = updatedAt
+    self.walletAuthenticatorId = walletAuthenticatorId
+  }
+}
+
+public struct v1WalletAuthenticatorParams: Codable, Sendable {
+  /// Account address. Ethereum addresses are stored lowercase with a 0x prefix. Solana addresses are canonical base58.
+  public let address: String
+  /// SIWE/SIWS domain this authenticator is bound to. Host only, lowercased.
+  public let domain: String
+  /// Network this authenticator belongs to.
+  public let type: v1WalletAuthenticatorType
+  /// Wallet verification JWT for this claim. Omit to attach the authenticator unverified.
+  public let verificationToken: String?
+
+  public init(
+    address: String,
+    domain: String,
+    type: v1WalletAuthenticatorType,
+    verificationToken: String? = nil
+  ) {
+    self.address = address
+    self.domain = domain
+    self.type = type
+    self.verificationToken = verificationToken
+  }
+}
+
+public enum v1WalletAuthenticatorType: String, Codable, Sendable {
+  case wallet_authenticator_type_ethereum = "WALLET_AUTHENTICATOR_TYPE_ETHEREUM"
+  case wallet_authenticator_type_solana = "WALLET_AUTHENTICATOR_TYPE_SOLANA"
 }
 
 public struct v1WalletKitSettingsParams: Codable, Sendable {
@@ -16846,6 +18792,87 @@ public struct TGetGasUsageInput: Codable, Sendable {
   }
 }
 
+// MARK: - TGetIndicativeSwapQuoteResponse
+
+public struct TGetIndicativeSwapQuoteResponse: Codable, Sendable {
+  /// Client app fee in basis points included in this quote. "0" when no client fee applies.
+  public let clientFeeBps: String
+  /// Estimated charges this swap would add to your invoice, one field per swap line item. Present when fee_sponsorship or fixed_rate is true.
+  public let estimatedCharges: v1SwapCharges?
+  /// Deprecated: use estimated_charges.fixed_rate_adjustment_usd. Estimated fixed-rate adjustment in USD from the customer's side: positive is a cost, negative an earning. Present only for fixed-rate quotes the provider priced.
+  public let estimatedFixedRateAdjustmentUsd: String?
+  /// Provider's estimated time to complete the swap, in seconds.
+  public let estimatedTimeSeconds: String?
+  /// Whether this quote has Turnkey paying the execution costs.
+  public let feeSponsorship: Bool
+  /// Whether this quote uses a 1:1 fixed rate.
+  public let fixedRate: Bool
+  /// Minimum base-unit amount of the output asset after slippage.
+  public let minOutputAmount: String
+  /// Estimated base-unit amount of the output asset.
+  public let outputAmount: String
+  /// Swap provider that produced this quote.
+  public let provider: String
+  /// Slippage tolerance in basis points the provider applied.
+  public let slippageBps: String?
+}
+
+// MARK: - TGetIndicativeSwapQuoteBody
+
+public struct TGetIndicativeSwapQuoteBody: Codable, Sendable {
+  public let organizationId: String?
+  /// Raw public address that would receive the output asset. Required for cross-protocol swaps and rejected otherwise.
+  public let destinationAddress: String?
+  /// Preview the price with Turnkey paying the provider fees. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
+  public let feeSponsorship: Bool?
+  /// Preview a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
+  public let fixedRate: Bool?
+  /// Exact base-unit amount of the input asset.
+  public let inputAmount: String
+  /// CAIP-19 asset ID for the input asset.
+  public let inputToken: String
+  /// CAIP-19 asset ID for the output asset.
+  public let outputToken: String
+  /// Wallet account address that would send the input asset. It must belong to the organization.
+  public let signWith: String
+  /// Maximum allowed slippage in basis points, at most 5000. When omitted, the provider chooses the slippage.
+  public let slippageBps: String?
+
+  public init(
+    organizationId: String? = nil,
+    destinationAddress: String? = nil,
+    feeSponsorship: Bool? = nil,
+    fixedRate: Bool? = nil,
+    inputAmount: String,
+    inputToken: String,
+    outputToken: String,
+    signWith: String,
+    slippageBps: String? = nil
+  ) {
+    self.organizationId = organizationId
+    self.destinationAddress = destinationAddress
+    self.feeSponsorship = feeSponsorship
+    self.fixedRate = fixedRate
+    self.inputAmount = inputAmount
+    self.inputToken = inputToken
+    self.outputToken = outputToken
+    self.signWith = signWith
+    self.slippageBps = slippageBps
+  }
+}
+
+// MARK: - TGetIndicativeSwapQuoteInput
+
+public struct TGetIndicativeSwapQuoteInput: Codable, Sendable {
+  public let body: TGetIndicativeSwapQuoteBody
+
+  public init(
+    body: TGetIndicativeSwapQuoteBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TGetIpAllowlistResponse
 
 public struct TGetIpAllowlistResponse: Codable, Sendable {
@@ -16856,14 +18883,18 @@ public struct TGetIpAllowlistResponse: Codable, Sendable {
 
 public struct TGetIpAllowlistBody: Codable, Sendable {
   public let organizationId: String?
-  /// If provided, return only the allowlist for this specific API key.
+  /// An organization policy applies to that organization only. An API key policy applies to the organization family.
+  public let allowlistType: v1IpAllowlistType
+  /// Required for an API key policy. Absent for an organization policy.
   public let publicKey: String?
 
   public init(
     organizationId: String? = nil,
+    allowlistType: v1IpAllowlistType,
     publicKey: String? = nil
   ) {
     self.organizationId = organizationId
+    self.allowlistType = allowlistType
     self.publicKey = publicKey
   }
 }
@@ -17328,6 +19359,8 @@ public struct TGetSendTransactionStatusResponse: Codable, Sendable {
   public let eth: v1EthSendTransactionStatus?
   /// Solana-specific transaction status.
   public let solana: v1SolanaSendTransactionStatus?
+  /// Tron-specific transaction status.
+  public let tron: v1TronSendTransactionStatus?
   /// The error encountered when broadcasting or confirming the transaction, if any.
   public let txError: String?
   /// The current status of the send transaction.
@@ -17497,6 +19530,8 @@ public struct TGetSwapSponsorshipUsageInput: Codable, Sendable {
 // MARK: - TGetSwapStatusResponse
 
 public struct TGetSwapStatusResponse: Codable, Sendable {
+  /// Final charges this swap added to your invoice, one field per swap line item. Present once a fee-sponsored or fixed-rate swap's costs are settled; a swap that failed or was refunded settles at zero.
+  public let charges: v1SwapCharges?
   /// Address that receives the output asset.
   public let destinationAddress: String?
   /// Provider-reported destination-chain transaction hashes; cross-chain COMPLETED only.
@@ -17705,6 +19740,50 @@ public struct TGetTvcDeploymentProvisioningDetailsInput: Codable, Sendable {
   }
 }
 
+// MARK: - TGetTvcManifestGenerationInfoResponse
+
+public struct TGetTvcManifestGenerationInfoResponse: Codable, Sendable {
+  public let defaultDnsResolvers: [String]?
+  public let namespace: String
+  public let nonce: Int
+  public let pcr0: String
+  public let pcr1: String
+  public let pcr2: String
+  public let pcr3: String
+  public let qosVersion: String
+}
+
+// MARK: - TGetTvcManifestGenerationInfoBody
+
+public struct TGetTvcManifestGenerationInfoBody: Codable, Sendable {
+  public let organizationId: String?
+  public let appId: String
+  /// QOS version of the deployment. Defaults to the latest recommended TVC QOS version.
+  public let qosVersion: String?
+
+  public init(
+    organizationId: String? = nil,
+    appId: String,
+    qosVersion: String? = nil
+  ) {
+    self.organizationId = organizationId
+    self.appId = appId
+    self.qosVersion = qosVersion
+  }
+}
+
+// MARK: - TGetTvcManifestGenerationInfoInput
+
+public struct TGetTvcManifestGenerationInfoInput: Codable, Sendable {
+  public let body: TGetTvcManifestGenerationInfoBody
+
+  public init(
+    body: TGetTvcManifestGenerationInfoBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TGetTvcQosVersionsResponse
 
 public struct TGetTvcQosVersionsResponse: Codable, Sendable {
@@ -17885,6 +19964,41 @@ public struct TGetWalletAddressBalancesInput: Codable, Sendable {
 
   public init(
     body: TGetWalletAddressBalancesBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TGetWalletAuthenticatorsResponse
+
+public struct TGetWalletAuthenticatorsResponse: Codable, Sendable {
+  /// A list of wallet authenticators.
+  public let walletAuthenticators: [v1WalletAuthenticator]
+}
+
+// MARK: - TGetWalletAuthenticatorsBody
+
+public struct TGetWalletAuthenticatorsBody: Codable, Sendable {
+  public let organizationId: String?
+  /// Unique identifier for a given user.
+  public let userId: String
+
+  public init(
+    organizationId: String? = nil,
+    userId: String
+  ) {
+    self.organizationId = organizationId
+    self.userId = userId
+  }
+}
+
+// MARK: - TGetWalletAuthenticatorsInput
+
+public struct TGetWalletAuthenticatorsInput: Codable, Sendable {
+  public let body: TGetWalletAuthenticatorsBody
+
+  public init(
+    body: TGetWalletAuthenticatorsBody
   ) {
     self.body = body
   }
@@ -18216,6 +20330,61 @@ public struct TListEthTransactionHistoryInput: Codable, Sendable {
   }
 }
 
+// MARK: - TGetFiatOffRampQuotesResponse
+
+public struct TGetFiatOffRampQuotesResponse: Codable, Sendable {
+  /// One quote per provider and payment method that can serve this route. Empty when none can.
+  public let quotes: [v1FiatOffRampQuote]
+}
+
+// MARK: - TGetFiatOffRampQuotesBody
+
+public struct TGetFiatOffRampQuotesBody: Codable, Sendable {
+  public let organizationId: String?
+  /// CAIP-19 asset to sell. Each value is supported for both Coinbase and MoonPay sell, the same set as on-ramp.
+  public let caip19: String
+  /// ISO 3166-1 alpha-2 country code of the selling user, for example US. When omitted, the country is taken from the location of the request.
+  public let countryCode: String?
+  /// ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.
+  public let countrySubdivisionCode: String?
+  /// Crypto amount the user wants to sell, in major units of the caip19 asset. For example, "0.05" for 0.05 ETH. The wallet address is not part of this query.
+  public let cryptoAmount: String
+  /// Fiat currency the user receives, for example USD.
+  public let fiatCurrencyCode: v1FiatRampCurrency
+  /// Quote sandbox credentials when true. Defaults to false.
+  public let sandboxMode: Bool?
+
+  public init(
+    organizationId: String? = nil,
+    caip19: String,
+    countryCode: String? = nil,
+    countrySubdivisionCode: String? = nil,
+    cryptoAmount: String,
+    fiatCurrencyCode: v1FiatRampCurrency,
+    sandboxMode: Bool? = nil
+  ) {
+    self.organizationId = organizationId
+    self.caip19 = caip19
+    self.countryCode = countryCode
+    self.countrySubdivisionCode = countrySubdivisionCode
+    self.cryptoAmount = cryptoAmount
+    self.fiatCurrencyCode = fiatCurrencyCode
+    self.sandboxMode = sandboxMode
+  }
+}
+
+// MARK: - TGetFiatOffRampQuotesInput
+
+public struct TGetFiatOffRampQuotesInput: Codable, Sendable {
+  public let body: TGetFiatOffRampQuotesBody
+
+  public init(
+    body: TGetFiatOffRampQuotesBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TListFiatOnRampCredentialsResponse
 
 public struct TListFiatOnRampCredentialsResponse: Codable, Sendable {
@@ -18241,6 +20410,95 @@ public struct TListFiatOnRampCredentialsInput: Codable, Sendable {
 
   public init(
     body: TListFiatOnRampCredentialsBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TGetFiatOnRampQuotesResponse
+
+public struct TGetFiatOnRampQuotesResponse: Codable, Sendable {
+  /// One quote per provider and payment method that can serve this route. Empty when none can.
+  public let quotes: [v1FiatOnRampQuote]
+}
+
+// MARK: - TGetFiatOnRampQuotesBody
+
+public struct TGetFiatOnRampQuotesBody: Codable, Sendable {
+  public let organizationId: String?
+  /// CAIP-19 asset to buy.
+  public let caip19: String
+  /// ISO 3166-1 alpha-2 country code of the purchasing user, for example US. When omitted, the country is taken from the location of the request.
+  public let countryCode: String?
+  /// ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.
+  public let countrySubdivisionCode: String?
+  /// Fiat amount the user wants to spend, in major units of fiat_currency_code. For example, "100" for 100 USD.
+  public let fiatAmount: String
+  /// Fiat currency for fiat_amount, for example USD.
+  public let fiatCurrencyCode: v1FiatRampCurrency
+  /// Quote sandbox credentials when true. Defaults to false.
+  public let sandboxMode: Bool?
+
+  public init(
+    organizationId: String? = nil,
+    caip19: String,
+    countryCode: String? = nil,
+    countrySubdivisionCode: String? = nil,
+    fiatAmount: String,
+    fiatCurrencyCode: v1FiatRampCurrency,
+    sandboxMode: Bool? = nil
+  ) {
+    self.organizationId = organizationId
+    self.caip19 = caip19
+    self.countryCode = countryCode
+    self.countrySubdivisionCode = countrySubdivisionCode
+    self.fiatAmount = fiatAmount
+    self.fiatCurrencyCode = fiatCurrencyCode
+    self.sandboxMode = sandboxMode
+  }
+}
+
+// MARK: - TGetFiatOnRampQuotesInput
+
+public struct TGetFiatOnRampQuotesInput: Codable, Sendable {
+  public let body: TGetFiatOnRampQuotesBody
+
+  public init(
+    body: TGetFiatOnRampQuotesBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TListIpAllowlistsResponse
+
+public struct TListIpAllowlistsResponse: Codable, Sendable {
+  public let allowlists: [v1IpAllowlist]
+}
+
+// MARK: - TListIpAllowlistsBody
+
+public struct TListIpAllowlistsBody: Codable, Sendable {
+  public let organizationId: String?
+  /// Omitted, the list returns both.
+  public let allowlistType: v1IpAllowlistType?
+
+  public init(
+    organizationId: String? = nil,
+    allowlistType: v1IpAllowlistType? = nil
+  ) {
+    self.organizationId = organizationId
+    self.allowlistType = allowlistType
+  }
+}
+
+// MARK: - TListIpAllowlistsInput
+
+public struct TListIpAllowlistsInput: Codable, Sendable {
+  public let body: TListIpAllowlistsBody
+
+  public init(
+    body: TListIpAllowlistsBody
   ) {
     self.body = body
   }
@@ -18490,7 +20748,7 @@ public struct TGetSubOrgIdsResponse: Codable, Sendable {
 
 public struct TGetSubOrgIdsBody: Codable, Sendable {
   public let organizationId: String?
-  /// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'WALLET_ACCOUNT_ADDRESS' or 'PUBLIC_KEY'
+  /// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'WALLET_ACCOUNT_ADDRESS', 'WALLET_AUTH_TOKEN', or 'PUBLIC_KEY'
   public let filterType: String?
   /// The value of the filter to apply for the specified type. For example, a specific email or name string.
   public let filterValue: String?
@@ -18760,7 +21018,7 @@ public struct TGetVerifiedSubOrgIdsResponse: Codable, Sendable {
 
 public struct TGetVerifiedSubOrgIdsBody: Codable, Sendable {
   public let organizationId: String?
-  /// Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', or 'PUBLIC_KEY'
+  /// Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'.
   public let filterType: String?
   /// The value of the filter to apply for the specified type. For example, a specific email or phone number string.
   public let filterValue: String?
@@ -19168,60 +21426,189 @@ public struct TCreateAuthenticatorsInput: Codable, Sendable {
   }
 }
 
-// MARK: - TCreateFiatOnRampCredentialResponse
+// MARK: - TCreateExternalSignerResponse
 
-public struct TCreateFiatOnRampCredentialResponse: Codable, Sendable {
+public struct TCreateExternalSignerResponse: Codable, Sendable {
   public let activity: v1Activity
-  /// Unique identifier of the Fiat On-Ramp credential that was created
-  public let fiatOnRampCredentialId: String
+  /// Hex-encoded public key of the created external signer.
+  public let publicKey: String
 }
 
-// MARK: - TCreateFiatOnRampCredentialBody
+// MARK: - TCreateExternalSignerBody
 
-public struct TCreateFiatOnRampCredentialBody: Codable, Sendable {
+public struct TCreateExternalSignerBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.
-  public let encryptedPrivateApiKey: String?
-  /// Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key
-  public let encryptedSecretApiKey: String
-  /// The fiat on-ramp provider
-  public let onrampProvider: v1FiatOnRampProvider
-  /// Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier
-  public let projectId: String?
-  /// Publishable API key for the on-ramp provider
-  public let publishableApiKey: String
-  /// If the on-ramp credential is a sandbox credential
+  /// Human-readable name for the external signer. Must be between 1 and 256 characters.
+  public let name: String
+  /// Hex-encoded public key of the external signer.
+  public let publicKey: String
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    name: String,
+    publicKey: String
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.name = name
+    self.publicKey = publicKey
+  }
+}
+
+// MARK: - TCreateExternalSignerInput
+
+public struct TCreateExternalSignerInput: Codable, Sendable {
+  public let body: TCreateExternalSignerBody
+
+  public init(
+    body: TCreateExternalSignerBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TCreateFiatOffRampSessionResponse
+
+public struct TCreateFiatOffRampSessionResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Unique identifier used to retrieve transaction statuses for a given fiat off-ramp flow.
+  public let offRampTransactionId: String
+  /// URL of the fiat off-ramp session for the saved quote.
+  public let offRampUrl: String
+}
+
+// MARK: - TCreateFiatOffRampSessionBody
+
+public struct TCreateFiatOffRampSessionBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Identifier of a saved fiat off-ramp quote. Returned by GetFiatOffRampQuotes.
+  public let quoteId: String
+  /// URL the provider redirects to after the user submits the sell. Required when the saved quote is from Coinbase. When set for MoonPay, it is included in the signed sell URL so MoonPay can append the deposit address.
+  public let redirectUrl: String?
+  /// Wallet address for this sale. Coinbase uses it as the source address. MoonPay uses it as the refund address; the user deposits the crypto to MoonPay separately.
+  public let walletAddress: String
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    quoteId: String,
+    redirectUrl: String? = nil,
+    walletAddress: String
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.quoteId = quoteId
+    self.redirectUrl = redirectUrl
+    self.walletAddress = walletAddress
+  }
+}
+
+// MARK: - TCreateFiatOffRampSessionInput
+
+public struct TCreateFiatOffRampSessionInput: Codable, Sendable {
+  public let body: TCreateFiatOffRampSessionBody
+
+  public init(
+    body: TCreateFiatOffRampSessionBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TCreateFiatOnRampSessionResponse
+
+public struct TCreateFiatOnRampSessionResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Unique identifier used to retrieve transaction statuses for a given fiat on-ramp flow.
+  public let onRampTransactionId: String
+  /// URL of the fiat on-ramp session for the saved quote.
+  public let onRampUrl: String
+}
+
+// MARK: - TCreateFiatOnRampSessionBody
+
+public struct TCreateFiatOnRampSessionBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Identifier of a saved fiat on-ramp quote. Returned by GetFiatOnRampQuotes.
+  public let quoteId: String
+  /// Destination wallet address for the buy transaction.
+  public let walletAddress: String
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    quoteId: String,
+    walletAddress: String
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.quoteId = quoteId
+    self.walletAddress = walletAddress
+  }
+}
+
+// MARK: - TCreateFiatOnRampSessionInput
+
+public struct TCreateFiatOnRampSessionInput: Codable, Sendable {
+  public let body: TCreateFiatOnRampSessionBody
+
+  public init(
+    body: TCreateFiatOnRampSessionBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TCreateFiatRampCredentialResponse
+
+public struct TCreateFiatRampCredentialResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Unique identifier of the fiat ramp credential that was created
+  public let credentialId: String
+}
+
+// MARK: - TCreateFiatRampCredentialBody
+
+public struct TCreateFiatRampCredentialBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID
+  public let apiKey: String
+  /// Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key
+  public let encryptedSecret: String
+  /// The fiat ramp provider
+  public let provider: v1FiatRampProvider
+  /// If the credential is a sandbox credential
   public let sandboxMode: Bool?
 
   public init(
     timestampMs: String? = nil,
     organizationId: String? = nil,
-    encryptedPrivateApiKey: String? = nil,
-    encryptedSecretApiKey: String,
-    onrampProvider: v1FiatOnRampProvider,
-    projectId: String? = nil,
-    publishableApiKey: String,
+    apiKey: String,
+    encryptedSecret: String,
+    provider: v1FiatRampProvider,
     sandboxMode: Bool? = nil
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
-    self.encryptedPrivateApiKey = encryptedPrivateApiKey
-    self.encryptedSecretApiKey = encryptedSecretApiKey
-    self.onrampProvider = onrampProvider
-    self.projectId = projectId
-    self.publishableApiKey = publishableApiKey
+    self.apiKey = apiKey
+    self.encryptedSecret = encryptedSecret
+    self.provider = provider
     self.sandboxMode = sandboxMode
   }
 }
 
-// MARK: - TCreateFiatOnRampCredentialInput
+// MARK: - TCreateFiatRampCredentialInput
 
-public struct TCreateFiatOnRampCredentialInput: Codable, Sendable {
-  public let body: TCreateFiatOnRampCredentialBody
+public struct TCreateFiatRampCredentialInput: Codable, Sendable {
+  public let body: TCreateFiatRampCredentialBody
 
   public init(
-    body: TCreateFiatOnRampCredentialBody
+    body: TCreateFiatRampCredentialBody
   ) {
     self.body = body
   }
@@ -19261,6 +21648,45 @@ public struct TCreateInvitationsInput: Codable, Sendable {
 
   public init(
     body: TCreateInvitationsBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TCreateIpAllowlistsResponse
+
+public struct TCreateIpAllowlistsResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Identifiers of the created policies.
+  public let allowlistIds: [String]
+}
+
+// MARK: - TCreateIpAllowlistsBody
+
+public struct TCreateIpAllowlistsBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Policies to create.
+  public let allowlists: [v1IpAllowlistParams]
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    allowlists: [v1IpAllowlistParams]
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.allowlists = allowlists
+  }
+}
+
+// MARK: - TCreateIpAllowlistsInput
+
+public struct TCreateIpAllowlistsInput: Codable, Sendable {
+  public let body: TCreateIpAllowlistsBody
+
+  public init(
+    body: TCreateIpAllowlistsBody
   ) {
     self.body = body
   }
@@ -19562,6 +21988,8 @@ public struct TCreatePrivateKeyTagInput: Codable, Sendable {
 
 public struct TCreatePrivateKeysResponse: Codable, Sendable {
   public let activity: v1Activity
+  /// For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.
+  public let externalSignerEncryptedPrivateKeys: [v1ExternalSignerEncryptedPrivateKey]?
   /// A list of Private Key IDs and addresses.
   public let privateKeys: [v1PrivateKeyResult]
 }
@@ -19571,8 +21999,10 @@ public struct TCreatePrivateKeysResponse: Codable, Sendable {
 public struct TCreatePrivateKeysBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// The public key of the external signer to use for creating the private keys.
+  /// The public key of the external signer to use for creating the private keys. Only needed for external signer requests.
   public let externalSignerPubkey: String?
+  /// The object ID of the wrapping key the external signer will use when creating the private keys. Only needed for external signer requests.
+  public let externalSignerWrappingKeyId: String?
   /// A list of Private Keys.
   public let privateKeys: [v1PrivateKeyParams]
 
@@ -19580,11 +22010,13 @@ public struct TCreatePrivateKeysBody: Codable, Sendable {
     timestampMs: String? = nil,
     organizationId: String? = nil,
     externalSignerPubkey: String? = nil,
+    externalSignerWrappingKeyId: String? = nil,
     privateKeys: [v1PrivateKeyParams]
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
     self.externalSignerPubkey = externalSignerPubkey
+    self.externalSignerWrappingKeyId = externalSignerWrappingKeyId
     self.privateKeys = privateKeys
   }
 }
@@ -19907,7 +22339,9 @@ public struct TCreateSwapQuoteBody: Codable, Sendable {
   public let organizationId: String?
   /// Raw public address that receives the output asset. Required for cross-protocol swaps. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
   public let destinationAddress: String?
-  /// When true, Turnkey pays the provider fees for this swap and invoices them to the billing parent organization. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.
+  public let evmDataSuffix: String?
+  /// When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
   public let feeSponsorship: Bool?
   /// When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
   public let fixedRate: Bool?
@@ -19926,6 +22360,7 @@ public struct TCreateSwapQuoteBody: Codable, Sendable {
     timestampMs: String? = nil,
     organizationId: String? = nil,
     destinationAddress: String? = nil,
+    evmDataSuffix: String? = nil,
     feeSponsorship: Bool? = nil,
     fixedRate: Bool? = nil,
     inputAmount: String,
@@ -19937,6 +22372,7 @@ public struct TCreateSwapQuoteBody: Codable, Sendable {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
     self.destinationAddress = destinationAddress
+    self.evmDataSuffix = evmDataSuffix
     self.feeSponsorship = feeSponsorship
     self.fixedRate = fixedRate
     self.inputAmount = inputAmount
@@ -19988,6 +22424,8 @@ public struct TCreateTvcAppBody: Codable, Sendable {
   public let enableDebugModeDeployments: Bool?
   /// Enables network egress for this TVC app. Default if not provided: false.
   public let enableEgress: Bool?
+  /// Enables static egress IPs for this TVC app. Requires enableEgress to be true. Set at app creation. Default if not provided: false.
+  public let enableStaticEgressIps: Bool?
   /// Unique identifier for an existing TVC operator set to use as the Manifest Set for this TVC application. If left empty, a new Manifest Set configuration is required
   public let manifestSetId: String?
   /// Configuration to create a new TVC operator set, used as the Manifest Set for this TVC application. If left empty, a Manifest Set ID is required
@@ -19996,6 +22434,8 @@ public struct TCreateTvcAppBody: Codable, Sendable {
   public let name: String
   /// Quorum public key to use for this application
   public let quorumPublicKey: String
+  /// AWS region in which to place this TVC application. Allowed values: us-east-1, ap-southeast-1. Default if not provided: us-east-1.
+  public let region: String?
   /// Unique identifier for an existing TVC operator set to use as the Share Set for this TVC application. If left empty, a new Share Set configuration is required
   public let shareSetId: String?
   /// Configuration to create a new TVC operator set, used as the Share Set for this TVC application. If left empty, a Share Set ID is required
@@ -20006,10 +22446,12 @@ public struct TCreateTvcAppBody: Codable, Sendable {
     organizationId: String? = nil,
     enableDebugModeDeployments: Bool? = nil,
     enableEgress: Bool? = nil,
+    enableStaticEgressIps: Bool? = nil,
     manifestSetId: String? = nil,
     manifestSetParams: v1TvcOperatorSetParams? = nil,
     name: String,
     quorumPublicKey: String,
+    region: String? = nil,
     shareSetId: String? = nil,
     shareSetParams: v1TvcOperatorSetParams? = nil
   ) {
@@ -20017,10 +22459,12 @@ public struct TCreateTvcAppBody: Codable, Sendable {
     self.organizationId = organizationId
     self.enableDebugModeDeployments = enableDebugModeDeployments
     self.enableEgress = enableEgress
+    self.enableStaticEgressIps = enableStaticEgressIps
     self.manifestSetId = manifestSetId
     self.manifestSetParams = manifestSetParams
     self.name = name
     self.quorumPublicKey = quorumPublicKey
+    self.region = region
     self.shareSetId = shareSetId
     self.shareSetParams = shareSetParams
   }
@@ -20079,6 +22523,8 @@ public struct TCreateTvcDeploymentBody: Codable, Sendable {
   public let pivotPath: String
   /// Port to use for public ingress.
   public let publicIngressPort: Int
+  /// Optional client-generated QOS manifest.
+  public let qosManifest: String?
   /// The QuorumOS version to use to deploy this application
   public let qosVersion: String
   /// Optional desired replica count for this deployment.
@@ -20100,6 +22546,7 @@ public struct TCreateTvcDeploymentBody: Codable, Sendable {
     pivotContainerImageUrl: String,
     pivotPath: String,
     publicIngressPort: Int,
+    qosManifest: String? = nil,
     qosVersion: String,
     replicas: Int? = nil
   ) {
@@ -20118,6 +22565,7 @@ public struct TCreateTvcDeploymentBody: Codable, Sendable {
     self.pivotContainerImageUrl = pivotContainerImageUrl
     self.pivotPath = pivotPath
     self.publicIngressPort = publicIngressPort
+    self.qosManifest = qosManifest
     self.qosVersion = qosVersion
     self.replicas = replicas
   }
@@ -20462,6 +22910,49 @@ public struct TCreateWalletAccountsInput: Codable, Sendable {
   }
 }
 
+// MARK: - TCreateWalletAuthenticatorsResponse
+
+public struct TCreateWalletAuthenticatorsResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// IDs of the wallet authenticators created.
+  public let walletAuthenticatorIds: [String]
+}
+
+// MARK: - TCreateWalletAuthenticatorsBody
+
+public struct TCreateWalletAuthenticatorsBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// The ID of the User to add wallet authenticators to.
+  public let userId: String
+  /// Wallet authenticators to add. Each entry is a type, address, and domain. verification_token is optional.
+  public let walletAuthenticators: [v1WalletAuthenticatorParams]
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    userId: String,
+    walletAuthenticators: [v1WalletAuthenticatorParams]
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.userId = userId
+    self.walletAuthenticators = walletAuthenticators
+  }
+}
+
+// MARK: - TCreateWalletAuthenticatorsInput
+
+public struct TCreateWalletAuthenticatorsInput: Codable, Sendable {
+  public let body: TCreateWalletAuthenticatorsBody
+
+  public init(
+    body: TCreateWalletAuthenticatorsBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TCreateWebhookEndpointResponse
 
 public struct TCreateWebhookEndpointResponse: Codable, Sendable {
@@ -20597,6 +23088,49 @@ public struct TDeleteAuthenticatorsInput: Codable, Sendable {
   }
 }
 
+// MARK: - TDeleteExternalSignerResponse
+
+public struct TDeleteExternalSignerResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Hex-encoded public key of the deleted external signer.
+  public let publicKey: String
+}
+
+// MARK: - TDeleteExternalSignerBody
+
+public struct TDeleteExternalSignerBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Optional parameter for deleting the external signer along with the wrapped keys it generated, including keys owned by other organizations in its family. Turnkey stores a copy of these wrapped keys; the operator must keep its own backup, or the keys are permanently lost.
+  public let deleteWithoutExport: Bool?
+  /// Hex-encoded public key of the external signer to delete. The external signer must belong to the organization.
+  public let publicKey: String
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    deleteWithoutExport: Bool? = nil,
+    publicKey: String
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.deleteWithoutExport = deleteWithoutExport
+    self.publicKey = publicKey
+  }
+}
+
+// MARK: - TDeleteExternalSignerInput
+
+public struct TDeleteExternalSignerInput: Codable, Sendable {
+  public let body: TDeleteExternalSignerBody
+
+  public init(
+    body: TDeleteExternalSignerBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TDeleteFiatOnRampCredentialResponse
 
 public struct TDeleteFiatOnRampCredentialResponse: Codable, Sendable {
@@ -20670,6 +23204,43 @@ public struct TDeleteInvitationInput: Codable, Sendable {
 
   public init(
     body: TDeleteInvitationBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TDeleteIpAllowlistsResponse
+
+public struct TDeleteIpAllowlistsResponse: Codable, Sendable {
+  public let activity: v1Activity
+}
+
+// MARK: - TDeleteIpAllowlistsBody
+
+public struct TDeleteIpAllowlistsBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Policies to delete, with their CIDRs.
+  public let allowlistIds: [String]
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    allowlistIds: [String]
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.allowlistIds = allowlistIds
+  }
+}
+
+// MARK: - TDeleteIpAllowlistsInput
+
+public struct TDeleteIpAllowlistsInput: Codable, Sendable {
+  public let body: TDeleteIpAllowlistsBody
+
+  public init(
+    body: TDeleteIpAllowlistsBody
   ) {
     self.body = body
   }
@@ -21280,6 +23851,49 @@ public struct TDeleteWalletAccountsInput: Codable, Sendable {
   }
 }
 
+// MARK: - TDeleteWalletAuthenticatorsResponse
+
+public struct TDeleteWalletAuthenticatorsResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// IDs of the wallet authenticators deleted.
+  public let walletAuthenticatorIds: [String]
+}
+
+// MARK: - TDeleteWalletAuthenticatorsBody
+
+public struct TDeleteWalletAuthenticatorsBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// The ID of the User to remove wallet authenticators from.
+  public let userId: String
+  /// IDs of the wallet authenticators to delete.
+  public let walletAuthenticatorIds: [String]
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    userId: String,
+    walletAuthenticatorIds: [String]
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.userId = userId
+    self.walletAuthenticatorIds = walletAuthenticatorIds
+  }
+}
+
+// MARK: - TDeleteWalletAuthenticatorsInput
+
+public struct TDeleteWalletAuthenticatorsInput: Codable, Sendable {
+  public let body: TDeleteWalletAuthenticatorsBody
+
+  public init(
+    body: TDeleteWalletAuthenticatorsBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TDeleteWalletsResponse
 
 public struct TDeleteWalletsResponse: Codable, Sendable {
@@ -21377,6 +23991,8 @@ public struct TEarnClaimRewardsBody: Codable, Sendable {
   public let organizationId: String?
   /// CAIP-2 chain to claim rewards on (e.g. 'eip155:8453'). Rewards accrue per chain; see ListEarnRewards.
   public let caip2: String
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+  public let evmDataSuffix: String?
   /// A Turnkey-managed wallet address the rewards are attributed to. The claim transaction is signed by this wallet and the Merkl Distributor transfers every reward token to it.
   public let signWith: String
   /// Whether to sponsor this transaction via Gas Station.
@@ -21386,12 +24002,14 @@ public struct TEarnClaimRewardsBody: Codable, Sendable {
     timestampMs: String? = nil,
     organizationId: String? = nil,
     caip2: String,
+    evmDataSuffix: String? = nil,
     signWith: String,
     sponsor: Bool? = nil
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
     self.caip2 = caip2
+    self.evmDataSuffix = evmDataSuffix
     self.signWith = signWith
     self.sponsor = sponsor
   }
@@ -21481,6 +24099,14 @@ public struct TEarnDepositBody: Codable, Sendable {
   public let assets: String
   /// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
   public let caip2: String
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+  public let evmDataSuffix: String?
+  /// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM deposit. Omit to auto-fetch.
+  public let evmNonce: String?
+  /// Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid only for an EVM deposit. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+  public let gasStationNonce: String?
+  /// Exact Solana recent blockhash. Valid only for a Solana deposit, including sponsored ones. Omit to auto-fetch.
+  public let recentBlockhash: String?
   /// A Wallet account address or Private Key address to deposit from and sign with. Must be an on-chain address; Private Key identifiers are not supported.
   public let signWith: String
   /// Whether to sponsor this transaction via Gas Station.
@@ -21493,6 +24119,10 @@ public struct TEarnDepositBody: Codable, Sendable {
     organizationId: String? = nil,
     assets: String,
     caip2: String,
+    evmDataSuffix: String? = nil,
+    evmNonce: String? = nil,
+    gasStationNonce: String? = nil,
+    recentBlockhash: String? = nil,
     signWith: String,
     sponsor: Bool? = nil,
     wrapperAddress: String
@@ -21501,6 +24131,10 @@ public struct TEarnDepositBody: Codable, Sendable {
     self.organizationId = organizationId
     self.assets = assets
     self.caip2 = caip2
+    self.evmDataSuffix = evmDataSuffix
+    self.evmNonce = evmNonce
+    self.gasStationNonce = gasStationNonce
+    self.recentBlockhash = recentBlockhash
     self.signWith = signWith
     self.sponsor = sponsor
     self.wrapperAddress = wrapperAddress
@@ -21581,6 +24215,14 @@ public struct TEarnWithdrawBody: Codable, Sendable {
   public let amountValue: String
   /// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
   public let caip2: String
+  /// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+  public let evmDataSuffix: String?
+  /// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM withdrawal. Omit to auto-fetch.
+  public let evmNonce: String?
+  /// Exact gas station delegate contract nonce used in the Execution EIP-712 message. Valid only for a sponsored EVM withdrawal. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+  public let gasStationNonce: String?
+  /// Exact Solana recent blockhash. Valid only for a Solana withdrawal, including sponsored ones. Omit to auto-fetch.
+  public let recentBlockhash: String?
   /// A Wallet account address or Private Key address to withdraw to and sign with. Must be an on-chain address; Private Key identifiers are not supported.
   public let signWith: String
   /// Whether to sponsor this transaction via Gas Station.
@@ -21593,6 +24235,10 @@ public struct TEarnWithdrawBody: Codable, Sendable {
     organizationId: String? = nil,
     amountValue: String,
     caip2: String,
+    evmDataSuffix: String? = nil,
+    evmNonce: String? = nil,
+    gasStationNonce: String? = nil,
+    recentBlockhash: String? = nil,
     signWith: String,
     sponsor: Bool? = nil,
     wrapperAddress: String
@@ -21601,6 +24247,10 @@ public struct TEarnWithdrawBody: Codable, Sendable {
     self.organizationId = organizationId
     self.amountValue = amountValue
     self.caip2 = caip2
+    self.evmDataSuffix = evmDataSuffix
+    self.evmNonce = evmNonce
+    self.gasStationNonce = gasStationNonce
+    self.recentBlockhash = recentBlockhash
     self.signWith = signWith
     self.sponsor = sponsor
     self.wrapperAddress = wrapperAddress
@@ -21838,6 +24488,16 @@ public struct TEthUndelegate7702Input: Codable, Sendable {
 
 public struct TExecuteSwapResponse: Codable, Sendable {
   public let activity: v1Activity
+  /// Estimated charges this swap adds to your invoice, one field per swap line item, from the executed quote. Present when fee_sponsorship or fixed_rate is true. Informational; the final amounts are settled after execution and reported by get_swap_status. Set by execute_swap V4.
+  public let estimatedCharges: v1SwapCharges?
+  /// Whether Turnkey paid the execution costs for this swap. Set by execute_swap V4.
+  public let feeSponsorship: Bool?
+  /// Whether this swap used a 1:1 fixed rate. Set by execute_swap V4.
+  public let fixedRate: Bool?
+  /// Minimum base-unit amount of the output asset after slippage. Set by execute_swap V4.
+  public let minOutputAmount: String?
+  /// Quoted base-unit amount of the output asset. Set by execute_swap V4.
+  public let outputAmount: String?
   /// Swap provider used to build the transaction.
   public let provider: String?
   /// Quote identifier used for execution, if any.
@@ -21851,55 +24511,51 @@ public struct TExecuteSwapResponse: Codable, Sendable {
 public struct TExecuteSwapBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// Raw public address that receives the output asset. Required for cross-protocol swaps. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
+  /// Execute a quote returned by create_swap_quote at its exact terms.
+  public let boundQuote: v1ExecuteSwapBoundQuote?
+  /// Raw public address that receives the output asset. Required for cross-protocol swaps and rejected otherwise. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
   public let destinationAddress: String?
   /// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM swap. Honored for already-delegated (Type-2) batch swaps and single-call swaps; ignored for not-yet-delegated EIP-7702 (Type-4) batches where the outer nonce is derived from the authorization. Prefer gas_station_nonce for batch replay protection and use the nonces endpoint to fetch it. Omit to auto-fetch.
   public let evmNonce: String?
   /// Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid for sponsored EVM swaps and non-sponsored EVM swaps that execute as a multi-call batch (for example ERC-20 approve + swap). This is the replay-protection nonce for gas-station batches; use the nonces endpoint to fetch it. Omit to auto-fetch.
   public let gasStationNonce: String?
-  /// Exact base-unit amount of the input asset committed by the quote.
+  /// Exact base-unit amount of the input asset.
   public let inputAmount: String
   /// CAIP-19 asset ID for the input asset.
   public let inputToken: String
-  /// Exact minimum base-unit output committed by the quote.
-  public let minOutputAmount: String
+  /// Execute at the provider's price when the activity is approved, within the signed slippage and optional price floor.
+  public let market: v1ExecuteSwapMarketTerms?
   /// CAIP-19 asset ID for the output asset.
   public let outputToken: String
-  /// Quote identifier returned by create_swap_quote. Execution is bound to this quote; the signer is derived from the quote and must not be resupplied.
-  public let quoteId: String
-  /// Exact quoted base-unit output amount committed by the quote.
-  public let quotedOutputAmount: String
   /// Exact Solana recent blockhash. Valid only for a Solana swap, including sponsored swaps. Omit to auto-fetch.
   public let recentBlockhash: String?
-  /// Whether the quoted transaction is sponsored.
+  /// Whether the swap transaction is gas sponsored.
   public let sponsor: Bool
 
   public init(
     timestampMs: String? = nil,
     organizationId: String? = nil,
+    boundQuote: v1ExecuteSwapBoundQuote? = nil,
     destinationAddress: String? = nil,
     evmNonce: String? = nil,
     gasStationNonce: String? = nil,
     inputAmount: String,
     inputToken: String,
-    minOutputAmount: String,
+    market: v1ExecuteSwapMarketTerms? = nil,
     outputToken: String,
-    quoteId: String,
-    quotedOutputAmount: String,
     recentBlockhash: String? = nil,
     sponsor: Bool
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
+    self.boundQuote = boundQuote
     self.destinationAddress = destinationAddress
     self.evmNonce = evmNonce
     self.gasStationNonce = gasStationNonce
     self.inputAmount = inputAmount
     self.inputToken = inputToken
-    self.minOutputAmount = minOutputAmount
+    self.market = market
     self.outputToken = outputToken
-    self.quoteId = quoteId
-    self.quotedOutputAmount = quotedOutputAmount
     self.recentBlockhash = recentBlockhash
     self.sponsor = sponsor
   }
@@ -22244,89 +24900,6 @@ public struct TImportWalletInput: Codable, Sendable {
   }
 }
 
-// MARK: - TInitFiatOnRampResponse
-
-public struct TInitFiatOnRampResponse: Codable, Sendable {
-  public let activity: v1Activity
-  /// Unique identifier used to retrieve transaction statuses for a given fiat on-ramp flow.
-  public let onRampTransactionId: String
-  /// Unique URL for a given fiat on-ramp flow.
-  public let onRampUrl: String
-  /// Optional signature of the MoonPay Widget URL. The signature is generated if the Init Fiat On Ramp intent includes the urlForSignature field. The signature can be used to initialize the MoonPay SDKs when URL signing is enabled for your project.
-  public let onRampUrlSignature: String?
-}
-
-// MARK: - TInitFiatOnRampBody
-
-public struct TInitFiatOnRampBody: Codable, Sendable {
-  public let timestampMs: String?
-  public let organizationId: String?
-  /// ISO 3166-1 two-digit country code for Coinbase representing the purchasing user’s country of residence, e.g., US, GB.
-  public let countryCode: String?
-  /// ISO 3166-2 two-digit country subdivision code for Coinbase representing the purchasing user’s subdivision of residence within their country, e.g. NY. Required if country_code=US.
-  public let countrySubdivisionCode: String?
-  /// Code for the cryptocurrency to be purchased, e.g., btc, eth. Maps to MoonPay's currencyCode or Coinbase's defaultAsset.
-  public let cryptoCurrencyCode: v1FiatOnRampCryptoCurrency
-  /// Specifies a preset fiat amount for the transaction, e.g., '100'. Must be greater than '20'. If not provided, the user will be prompted to enter an amount.
-  public let fiatCurrencyAmount: String?
-  /// Code for the fiat currency to be used in the transaction, e.g., USD, EUR.
-  public let fiatCurrencyCode: v1FiatOnRampCurrency?
-  /// Blockchain network to be used for the transaction, e.g., bitcoin, ethereum. Maps to MoonPay's network or Coinbase's defaultNetwork.
-  public let network: v1FiatOnRampBlockchainNetwork
-  /// Enum to specify which on-ramp provider to use
-  public let onrampProvider: v1FiatOnRampProvider
-  /// Pre-selected payment method, e.g., CREDIT_DEBIT_CARD, APPLE_PAY. Validated against the chosen provider.
-  public let paymentMethod: v1FiatOnRampPaymentMethod?
-  /// Optional flag to indicate whether to use the sandbox mode to simulate transactions for the on-ramp provider. Default is false.
-  public let sandboxMode: Bool?
-  /// Optional MoonPay Widget URL to sign when using MoonPay client SDKs with URL Signing enabled.
-  public let urlForSignature: String?
-  /// Destination wallet address for the buy transaction.
-  public let walletAddress: String
-
-  public init(
-    timestampMs: String? = nil,
-    organizationId: String? = nil,
-    countryCode: String? = nil,
-    countrySubdivisionCode: String? = nil,
-    cryptoCurrencyCode: v1FiatOnRampCryptoCurrency,
-    fiatCurrencyAmount: String? = nil,
-    fiatCurrencyCode: v1FiatOnRampCurrency? = nil,
-    network: v1FiatOnRampBlockchainNetwork,
-    onrampProvider: v1FiatOnRampProvider,
-    paymentMethod: v1FiatOnRampPaymentMethod? = nil,
-    sandboxMode: Bool? = nil,
-    urlForSignature: String? = nil,
-    walletAddress: String
-  ) {
-    self.timestampMs = timestampMs
-    self.organizationId = organizationId
-    self.countryCode = countryCode
-    self.countrySubdivisionCode = countrySubdivisionCode
-    self.cryptoCurrencyCode = cryptoCurrencyCode
-    self.fiatCurrencyAmount = fiatCurrencyAmount
-    self.fiatCurrencyCode = fiatCurrencyCode
-    self.network = network
-    self.onrampProvider = onrampProvider
-    self.paymentMethod = paymentMethod
-    self.sandboxMode = sandboxMode
-    self.urlForSignature = urlForSignature
-    self.walletAddress = walletAddress
-  }
-}
-
-// MARK: - TInitFiatOnRampInput
-
-public struct TInitFiatOnRampInput: Codable, Sendable {
-  public let body: TInitFiatOnRampBody
-
-  public init(
-    body: TInitFiatOnRampBody
-  ) {
-    self.body = body
-  }
-}
-
 // MARK: - TInitImportPrivateKeyResponse
 
 public struct TInitImportPrivateKeyResponse: Codable, Sendable {
@@ -22443,6 +25016,49 @@ public struct TInitImportWalletInput: Codable, Sendable {
 
   public init(
     body: TInitImportWalletBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TInitOauth2AuthenticateResponse
+
+public struct TInitOauth2AuthenticateResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// The TLS Fetcher-signed encryption target for OAuth 2.0 authentication inputs.
+  public let enclaveTargetMessage: String
+}
+
+// MARK: - TInitOauth2AuthenticateBody
+
+public struct TInitOauth2AuthenticateBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// The transport encryption suite for the OAuth 2.0 authentication target.
+  public let encryptionSuite: v1TransportEncryptionSuite
+  /// The OAuth 2.0 credential whose authentication inputs will be encrypted to the target.
+  public let oauth2CredentialId: String
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    encryptionSuite: v1TransportEncryptionSuite,
+    oauth2CredentialId: String
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.encryptionSuite = encryptionSuite
+    self.oauth2CredentialId = oauth2CredentialId
+  }
+}
+
+// MARK: - TInitOauth2AuthenticateInput
+
+public struct TInitOauth2AuthenticateInput: Codable, Sendable {
+  public let body: TInitOauth2AuthenticateBody
+
+  public init(
+    body: TInitOauth2AuthenticateBody
   ) {
     self.body = body
   }
@@ -22679,6 +25295,55 @@ public struct TInitUserEmailRecoveryInput: Codable, Sendable {
   }
 }
 
+// MARK: - TMintJwtResponse
+
+public struct TMintJwtResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Signed JWT in JWS compact serialization.
+  public let jwt: String
+  /// Public JWK of the key that signed the JWT. Verifiers should pin this key or fetch it from the issuer's JWKS, not trust it from this response.
+  public let signingKeyJwk: String
+}
+
+// MARK: - TMintJwtBody
+
+public struct TMintJwtBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Origin of the receiving service, as `https://<lowercase host>[:port]` with no default port, path, query, or fragment. At most 256 characters. Becomes the `aud` claim.
+  public let audience: String
+  /// Inputs for the `turnkey.io/http-authz/v1` profile.
+  public let httpAuthzV1: v1HttpAuthzV1Inputs?
+  /// Profile that defines which claims the JWT binds. Must match the set `profile_inputs` case.
+  public let profile: v1JwtProfile
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    audience: String,
+    httpAuthzV1: v1HttpAuthzV1Inputs? = nil,
+    profile: v1JwtProfile
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.audience = audience
+    self.httpAuthzV1 = httpAuthzV1
+    self.profile = profile
+  }
+}
+
+// MARK: - TMintJwtInput
+
+public struct TMintJwtInput: Codable, Sendable {
+  public let body: TMintJwtBody
+
+  public init(
+    body: TMintJwtBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TOauthResponse
 
 public struct TOauthResponse: Codable, Sendable {
@@ -22751,37 +25416,25 @@ public struct TOauth2AuthenticateResponse: Codable, Sendable {
 public struct TOauth2AuthenticateBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// The auth_code provided by the OAuth 2.0 provider to the end user to be exchanged for a Bearer token in the OAuth 2.0 flow
-  public let authCode: String
-  /// An optional P256 public key to which, if provided, the bearer token will be encrypted and returned via the `encrypted_bearer_token` claim of the OIDC Token
-  public let bearerTokenTargetPublicKey: String?
-  /// The code verifier used by OAuth 2.0 PKCE providers
-  public let codeVerifier: String
-  /// A nonce value set to sha256(publicKey), used to bind the OIDC token to a specific public key
-  public let nonce: String
-  /// The OAuth 2.0 credential id whose client_id and client_secret will be used in the OAuth 2.0 flow
+  /// Encryption suite specific ciphertext of a JSON object containing organization_id, oauth2_credential_id, client_id, provider, auth_code, code_verifier, redirect_uri, nonce, and optional bearer_token_target_public_key. For enclave encrypt v1 this is a JSON-encoded ClientSendMsg encrypted to target_public_key.
+  public let encryptedMessage: String
+  /// The OAuth 2.0 credential selected by the client and repeated inside the encrypted payload.
   public let oauth2CredentialId: String
-  /// The URI the user is redirected to after they have authenticated with the OAuth 2.0 provider
-  public let redirectUri: String
+  /// Targeted transport encryption public key, from the enclave target message returned by InitOauth2Authenticate.
+  public let targetPublicKey: String
 
   public init(
     timestampMs: String? = nil,
     organizationId: String? = nil,
-    authCode: String,
-    bearerTokenTargetPublicKey: String? = nil,
-    codeVerifier: String,
-    nonce: String,
+    encryptedMessage: String,
     oauth2CredentialId: String,
-    redirectUri: String
+    targetPublicKey: String
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
-    self.authCode = authCode
-    self.bearerTokenTargetPublicKey = bearerTokenTargetPublicKey
-    self.codeVerifier = codeVerifier
-    self.nonce = nonce
+    self.encryptedMessage = encryptedMessage
     self.oauth2CredentialId = oauth2CredentialId
-    self.redirectUri = redirectUri
+    self.targetPublicKey = targetPublicKey
   }
 }
 
@@ -23324,6 +25977,47 @@ public struct TSetIpAllowlistInput: Codable, Sendable {
   }
 }
 
+// MARK: - TSetIpAllowlistEnforcementResponse
+
+public struct TSetIpAllowlistEnforcementResponse: Codable, Sendable {
+  public let activity: v1Activity
+}
+
+// MARK: - TSetIpAllowlistEnforcementBody
+
+public struct TSetIpAllowlistEnforcementBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// Policy to update.
+  public let allowlistId: String
+  /// Whether the policy is enforced.
+  public let enforced: Bool
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    allowlistId: String,
+    enforced: Bool
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.allowlistId = allowlistId
+    self.enforced = enforced
+  }
+}
+
+// MARK: - TSetIpAllowlistEnforcementInput
+
+public struct TSetIpAllowlistEnforcementInput: Codable, Sendable {
+  public let body: TSetIpAllowlistEnforcementBody
+
+  public init(
+    body: TSetIpAllowlistEnforcementBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TSetOrganizationFeatureResponse
 
 public struct TSetOrganizationFeatureResponse: Codable, Sendable {
@@ -23340,13 +26034,13 @@ public struct TSetOrganizationFeatureBody: Codable, Sendable {
   /// Name of the feature to set
   public let name: v1FeatureName
   /// Optional value for the feature. Will override existing values if feature is already set.
-  public let value: String
+  public let value: String?
 
   public init(
     timestampMs: String? = nil,
     organizationId: String? = nil,
     name: v1FeatureName,
-    value: String
+    value: String? = nil
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
@@ -23423,7 +26117,7 @@ public struct TSignRawPayloadBody: Codable, Sendable {
   public let organizationId: String?
   /// Encoding of the `payload` string. Turnkey uses this information to convert `payload` into bytes with the correct decoder (e.g. hex, utf8).
   public let encoding: v1PayloadEncoding
-  /// The public key of the external signer to use for signing the payload.
+  /// The public key of the external signer to use for signing the payload. Only needed for external signer requests.
   public let externalSignerPubkey: String?
   /// Hash function to apply to payload bytes before signing. This field must be set to HASH_FUNCTION_NOT_APPLICABLE for EdDSA/ed25519 signature requests; configurable payload hashing is not supported by RFC 8032.
   public let hashFunction: v1HashFunction
@@ -23477,7 +26171,7 @@ public struct TSignRawPayloadsBody: Codable, Sendable {
   public let organizationId: String?
   /// Encoding of the `payload` string. Turnkey uses this information to convert `payload` into bytes with the correct decoder (e.g. hex, utf8).
   public let encoding: v1PayloadEncoding
-  /// The public key of the external signer to use for signing the payloads.
+  /// The public key of the external signer to use for signing the payloads. Only needed for external signer requests.
   public let externalSignerPubkey: String?
   /// Hash function to apply to payload bytes before signing. This field must be set to HASH_FUNCTION_NOT_APPLICABLE for EdDSA/ed25519 signature requests; configurable payload hashing is not supported by RFC 8032.
   public let hashFunction: v1HashFunction
@@ -23529,7 +26223,7 @@ public struct TSignTransactionResponse: Codable, Sendable {
 public struct TSignTransactionBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// The public key of the external signer to use for signing this transaction.
+  /// The public key of the external signer to use for signing this transaction. Only needed for external signer requests.
   public let externalSignerPubkey: String?
   /// A Wallet account address, Private Key address, or Private Key identifier.
   public let signWith: String
@@ -23852,60 +26546,97 @@ public struct TStampLoginInput: Codable, Sendable {
   }
 }
 
-// MARK: - TUpdateFiatOnRampCredentialResponse
+// MARK: - TUpdateFiatRampCredentialResponse
 
-public struct TUpdateFiatOnRampCredentialResponse: Codable, Sendable {
+public struct TUpdateFiatRampCredentialResponse: Codable, Sendable {
   public let activity: v1Activity
-  /// Unique identifier of the Fiat On-Ramp credential that was updated
-  public let fiatOnRampCredentialId: String
+  /// Unique identifier of the fiat ramp credential that was updated
+  public let credentialId: String
 }
 
-// MARK: - TUpdateFiatOnRampCredentialBody
+// MARK: - TUpdateFiatRampCredentialBody
 
-public struct TUpdateFiatOnRampCredentialBody: Codable, Sendable {
+public struct TUpdateFiatRampCredentialBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.
-  public let encryptedPrivateApiKey: String?
-  /// Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key
-  public let encryptedSecretApiKey: String
-  /// The ID of the fiat on-ramp credential to update
-  public let fiatOnrampCredentialId: String
-  /// The fiat on-ramp provider
-  public let onrampProvider: v1FiatOnRampProvider
-  /// Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier.
-  public let projectId: String?
-  /// Publishable API key for the on-ramp provider
-  public let publishableApiKey: String
+  /// Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID
+  public let apiKey: String
+  /// The ID of the fiat ramp credential to update
+  public let credentialId: String
+  /// Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key
+  public let encryptedSecret: String
+  /// The fiat ramp provider
+  public let provider: v1FiatRampProvider
 
   public init(
     timestampMs: String? = nil,
     organizationId: String? = nil,
-    encryptedPrivateApiKey: String? = nil,
-    encryptedSecretApiKey: String,
-    fiatOnrampCredentialId: String,
-    onrampProvider: v1FiatOnRampProvider,
-    projectId: String? = nil,
-    publishableApiKey: String
+    apiKey: String,
+    credentialId: String,
+    encryptedSecret: String,
+    provider: v1FiatRampProvider
   ) {
     self.timestampMs = timestampMs
     self.organizationId = organizationId
-    self.encryptedPrivateApiKey = encryptedPrivateApiKey
-    self.encryptedSecretApiKey = encryptedSecretApiKey
-    self.fiatOnrampCredentialId = fiatOnrampCredentialId
-    self.onrampProvider = onrampProvider
-    self.projectId = projectId
-    self.publishableApiKey = publishableApiKey
+    self.apiKey = apiKey
+    self.credentialId = credentialId
+    self.encryptedSecret = encryptedSecret
+    self.provider = provider
   }
 }
 
-// MARK: - TUpdateFiatOnRampCredentialInput
+// MARK: - TUpdateFiatRampCredentialInput
 
-public struct TUpdateFiatOnRampCredentialInput: Codable, Sendable {
-  public let body: TUpdateFiatOnRampCredentialBody
+public struct TUpdateFiatRampCredentialInput: Codable, Sendable {
+  public let body: TUpdateFiatRampCredentialBody
 
   public init(
-    body: TUpdateFiatOnRampCredentialBody
+    body: TUpdateFiatRampCredentialBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - TUpdateIpAllowlistRulesResponse
+
+public struct TUpdateIpAllowlistRulesResponse: Codable, Sendable {
+  public let activity: v1Activity
+}
+
+// MARK: - TUpdateIpAllowlistRulesBody
+
+public struct TUpdateIpAllowlistRulesBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// CIDRs to add. May be empty.
+  public let addRules: [v1IpAllowlistIntentRule]
+  /// Policy to update.
+  public let allowlistId: String
+  /// CIDRs to remove. May be empty.
+  public let removeRules: [String]
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    addRules: [v1IpAllowlistIntentRule],
+    allowlistId: String,
+    removeRules: [String]
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.addRules = addRules
+    self.allowlistId = allowlistId
+    self.removeRules = removeRules
+  }
+}
+
+// MARK: - TUpdateIpAllowlistRulesInput
+
+public struct TUpdateIpAllowlistRulesInput: Codable, Sendable {
+  public let body: TUpdateIpAllowlistRulesBody
+
+  public init(
+    body: TUpdateIpAllowlistRulesBody
   ) {
     self.body = body
   }
@@ -24621,7 +27352,7 @@ public struct TUpsertSwapFeeSponsorshipLimitConfigResponse: Codable, Sendable {
 public struct TUpsertSwapFeeSponsorshipLimitConfigBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission.
+  /// Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum.
   public let enabled: Bool
   /// Positive USD limit shared by the billing parent and its sub-organizations. At most 18 integer and 12 fractional digits.
   public let orgWindowLimitUsd: String
@@ -24672,7 +27403,7 @@ public struct TUpsertSwapFixedRateLimitConfigResponse: Codable, Sendable {
 public struct TUpsertSwapFixedRateLimitConfigBody: Codable, Sendable {
   public let timestampMs: String?
   public let organizationId: String?
-  /// Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission.
+  /// Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum.
   public let enabled: Bool
   /// Positive USD limit shared by the billing parent and its sub-organizations. At most 18 integer and 12 fractional digits.
   public let orgWindowLimitUsd: String
@@ -24757,6 +27488,53 @@ public struct TVerifyOtpInput: Codable, Sendable {
   }
 }
 
+// MARK: - TVerifyWalletAuthenticatorResponse
+
+public struct TVerifyWalletAuthenticatorResponse: Codable, Sendable {
+  public let activity: v1Activity
+  /// Enclave-signed JWT binding the wallet, the wallet public key, and the ephemeral P-256 session key.
+  public let verificationToken: String
+}
+
+// MARK: - TVerifyWalletAuthenticatorBody
+
+public struct TVerifyWalletAuthenticatorBody: Codable, Sendable {
+  public let timestampMs: String?
+  public let organizationId: String?
+  /// SIWE or SIWS message. Ump accepts only the Turnkey supported login template.
+  public let message: String
+  /// Wallet public key that signed the message. Ethereum: sec1 secp256k1 hex, compressed or uncompressed. Solana: 32-byte ed25519 hex.
+  public let publicKey: String
+  /// Wallet signature over the message. Ethereum: 65-byte hex personal_sign (r || s || v). Solana: 64-byte hex ed25519 signature.
+  public let signature: String
+
+  public init(
+    timestampMs: String? = nil,
+    organizationId: String? = nil,
+    message: String,
+    publicKey: String,
+    signature: String
+  ) {
+    self.timestampMs = timestampMs
+    self.organizationId = organizationId
+    self.message = message
+    self.publicKey = publicKey
+    self.signature = signature
+  }
+}
+
+// MARK: - TVerifyWalletAuthenticatorInput
+
+public struct TVerifyWalletAuthenticatorInput: Codable, Sendable {
+  public let body: TVerifyWalletAuthenticatorBody
+
+  public init(
+    body: TVerifyWalletAuthenticatorBody
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - TNOOPCodegenAnchorResponse
 
 public struct TNOOPCodegenAnchorResponse: Codable, Sendable {
@@ -24780,7 +27558,7 @@ public struct ProxyTGetAccountResponse: Codable, Sendable {
 // MARK: - ProxyTGetAccountBody
 
 public struct ProxyTGetAccountBody: Codable, Sendable {
-  /// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN' or 'PUBLIC_KEY'
+  /// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'
   public let filterType: String
   /// The value of the filter to apply for the specified type. For example, a specific email or name string.
   public let filterValue: String
@@ -24813,6 +27591,44 @@ public struct ProxyTGetAccountInput: Codable, Sendable {
 
   public init(
     body: ProxyTGetAccountBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - ProxyTInitOAuth2AuthenticateV2Response
+
+public struct ProxyTInitOAuth2AuthenticateV2Response: Codable, Sendable {
+  /// The enclave target message used to encrypt the OAuth authentication payload.
+  public let enclaveTargetMessage: String
+  /// The credential ID to include in the encrypted payload and subsequent authentication request.
+  public let oauth2CredentialId: String
+}
+
+// MARK: - ProxyTInitOAuth2AuthenticateV2Body
+
+public struct ProxyTInitOAuth2AuthenticateV2Body: Codable, Sendable {
+  /// The client ID registered with the OAuth 2.0 provider.
+  public let clientId: String
+  /// The transport encryption suite to use for the authentication inputs.
+  public let encryptionSuite: v1TransportEncryptionSuite
+
+  public init(
+    clientId: String,
+    encryptionSuite: v1TransportEncryptionSuite
+  ) {
+    self.clientId = clientId
+    self.encryptionSuite = encryptionSuite
+  }
+}
+
+// MARK: - ProxyTInitOAuth2AuthenticateV2Input
+
+public struct ProxyTInitOAuth2AuthenticateV2Input: Codable, Sendable {
+  public let body: ProxyTInitOAuth2AuthenticateV2Body
+
+  public init(
+    body: ProxyTInitOAuth2AuthenticateV2Body
   ) {
     self.body = body
   }
@@ -24865,6 +27681,46 @@ public struct ProxyTOAuth2AuthenticateInput: Codable, Sendable {
 
   public init(
     body: ProxyTOAuth2AuthenticateBody
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - ProxyTOAuth2AuthenticateV2Response
+
+public struct ProxyTOAuth2AuthenticateV2Response: Codable, Sendable {
+  /// A Turnkey OIDC token bound to the nonce in the encrypted authentication payload.
+  public let oidcToken: String
+}
+
+// MARK: - ProxyTOAuth2AuthenticateV2Body
+
+public struct ProxyTOAuth2AuthenticateV2Body: Codable, Sendable {
+  /// Encryption suite specific ciphertext of a JSON object containing organization_id, oauth2_credential_id, client_id, provider, auth_code, code_verifier, redirect_uri, nonce, and optional bearer_token_target_public_key. For enclave encrypt v1 this is a JSON-encoded ClientSendMsg encrypted to target_public_key. Use the expected organization, client ID, and provider from the client configuration.
+  public let encryptedMessage: String
+  /// The OAuth credential ID returned by InitOAuth2AuthenticateV2.
+  public let oauth2CredentialId: String
+  /// Targeted transport encryption public key, from the enclave target message returned by InitOAuth2AuthenticateV2.
+  public let targetPublicKey: String
+
+  public init(
+    encryptedMessage: String,
+    oauth2CredentialId: String,
+    targetPublicKey: String
+  ) {
+    self.encryptedMessage = encryptedMessage
+    self.oauth2CredentialId = oauth2CredentialId
+    self.targetPublicKey = targetPublicKey
+  }
+}
+
+// MARK: - ProxyTOAuth2AuthenticateV2Input
+
+public struct ProxyTOAuth2AuthenticateV2Input: Codable, Sendable {
+  public let body: ProxyTOAuth2AuthenticateV2Body
+
+  public init(
+    body: ProxyTOAuth2AuthenticateV2Body
   ) {
     self.body = body
   }
@@ -25168,6 +28024,42 @@ public struct ProxyTVerifyOtpV2Input: Codable, Sendable {
   }
 }
 
+// MARK: - ProxyTVerifyOtpV3Response
+
+public struct ProxyTVerifyOtpV3Response: Codable, Sendable {
+  /// Enclave-signed verification token for the verified email or phone number.
+  public let verificationToken: String
+}
+
+// MARK: - ProxyTVerifyOtpV3Body
+
+public struct ProxyTVerifyOtpV3Body: Codable, Sendable {
+  /// Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a verification token. Encrypted using the target encryption key provided in the INIT_OTP activity result.
+  public let encryptedOtpBundle: String
+  /// ID representing the result of an init OTP activity.
+  public let otpId: String
+
+  public init(
+    encryptedOtpBundle: String,
+    otpId: String
+  ) {
+    self.encryptedOtpBundle = encryptedOtpBundle
+    self.otpId = otpId
+  }
+}
+
+// MARK: - ProxyTVerifyOtpV3Input
+
+public struct ProxyTVerifyOtpV3Input: Codable, Sendable {
+  public let body: ProxyTVerifyOtpV3Body
+
+  public init(
+    body: ProxyTVerifyOtpV3Body
+  ) {
+    self.body = body
+  }
+}
+
 // MARK: - ProxyTSignupResponse
 
 public struct ProxyTSignupResponse: Codable, Sendable {
@@ -25305,6 +28197,121 @@ public struct ProxyTSignupV2Input: Codable, Sendable {
 
   public init(
     body: ProxyTSignupV2Body
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - ProxyTSignupV3Response
+
+public struct ProxyTSignupV3Response: Codable, Sendable {
+  /// A list of App Proofs generated by enclaves during activity execution, providing verifiable attestations of performed operations.
+  public let appProofs: [v1AppProof]?
+  public let organizationId: String
+  /// Root user ID created for this sub-organization
+  public let userId: String
+  /// Wallet created for the sub-organization, if provided in the request
+  public let wallet: v1WalletResult?
+}
+
+// MARK: - ProxyTSignupV3Body
+
+public struct ProxyTSignupV3Body: Codable, Sendable {
+  /// A list of API Key parameters. This field, if not needed, should be an empty array in your request body.
+  public let apiKeys: [v1ApiKeyParamsV2]
+  /// A list of Authenticator parameters. This field, if not needed, should be an empty array in your request body.
+  public let authenticators: [v1AuthenticatorParamsV2]
+  /// Optional signature proving authorization for this signup. The signature is over the verification token ID and the root user parameters for the root user associated with the verification token. Only required if a public key was provided during the verification step.
+  public let clientSignature: v1ClientSignature?
+  /// A list of Oauth providers. This field, if not needed, should be an empty array in your request body.
+  public let oauthProviders: [v1OauthProviderParamsV2]
+  public let organizationName: String?
+  public let userEmail: String?
+  public let userName: String?
+  public let userPhoneNumber: String?
+  public let userTag: String?
+  public let verificationToken: String?
+  /// The wallet to create for the sub-organization
+  public let wallet: v1WalletParams?
+  /// A list of wallet authenticators. This field, if not needed, should be an empty array in your request body.
+  public let walletAuthenticators: [v1WalletAuthenticatorParams]
+
+  public init(
+    apiKeys: [v1ApiKeyParamsV2],
+    authenticators: [v1AuthenticatorParamsV2],
+    clientSignature: v1ClientSignature? = nil,
+    oauthProviders: [v1OauthProviderParamsV2],
+    organizationName: String? = nil,
+    userEmail: String? = nil,
+    userName: String? = nil,
+    userPhoneNumber: String? = nil,
+    userTag: String? = nil,
+    verificationToken: String? = nil,
+    wallet: v1WalletParams? = nil,
+    walletAuthenticators: [v1WalletAuthenticatorParams]
+  ) {
+    self.apiKeys = apiKeys
+    self.authenticators = authenticators
+    self.clientSignature = clientSignature
+    self.oauthProviders = oauthProviders
+    self.organizationName = organizationName
+    self.userEmail = userEmail
+    self.userName = userName
+    self.userPhoneNumber = userPhoneNumber
+    self.userTag = userTag
+    self.verificationToken = verificationToken
+    self.wallet = wallet
+    self.walletAuthenticators = walletAuthenticators
+  }
+}
+
+// MARK: - ProxyTSignupV3Input
+
+public struct ProxyTSignupV3Input: Codable, Sendable {
+  public let body: ProxyTSignupV3Body
+
+  public init(
+    body: ProxyTSignupV3Body
+  ) {
+    self.body = body
+  }
+}
+
+// MARK: - ProxyTVerifyWalletAuthenticatorResponse
+
+public struct ProxyTVerifyWalletAuthenticatorResponse: Codable, Sendable {
+  /// Enclave-signed JWT binding the wallet, the wallet public key, and the ephemeral P-256 session key.
+  public let verificationToken: String
+}
+
+// MARK: - ProxyTVerifyWalletAuthenticatorBody
+
+public struct ProxyTVerifyWalletAuthenticatorBody: Codable, Sendable {
+  /// SIWE or SIWS message. Ump accepts only the Turnkey supported login template.
+  public let message: String
+  /// Wallet public key that signed the message. Ethereum: sec1 secp256k1 hex, compressed or uncompressed. Solana: 32-byte ed25519 hex.
+  public let publicKey: String
+  /// Wallet signature over the message. Ethereum: 65-byte hex personal_sign (r || s || v). Solana: 64-byte hex ed25519 signature.
+  public let signature: String
+
+  public init(
+    message: String,
+    publicKey: String,
+    signature: String
+  ) {
+    self.message = message
+    self.publicKey = publicKey
+    self.signature = signature
+  }
+}
+
+// MARK: - ProxyTVerifyWalletAuthenticatorInput
+
+public struct ProxyTVerifyWalletAuthenticatorInput: Codable, Sendable {
+  public let body: ProxyTVerifyWalletAuthenticatorBody
+
+  public init(
+    body: ProxyTVerifyWalletAuthenticatorBody
   ) {
     self.body = body
   }
