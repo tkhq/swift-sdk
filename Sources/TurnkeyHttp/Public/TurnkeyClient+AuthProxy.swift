@@ -6,19 +6,35 @@ import TurnkeyTypes
 extension TurnkeyClient {
 
   /// Get Account
-  /// Return organization id associated with a given phone number, email, public key, credential ID or OIDC token.
+  /// Return organization id associated with a given phone number, email, public key, credential ID, OIDC token, or wallet authenticator.
   public func proxyGetAccount(_ input: ProxyTGetAccountBody) async throws
     -> ProxyTGetAccountResponse
   {
     return try await authProxyRequest("/v1/account", body: input)
   }
 
+  /// Init OAuth 2.0 Authenticate V2
+  /// Initialize an encryption target for OAuth 2.0 authentication.
+  public func proxyInitOAuth2AuthenticateV2(_ input: ProxyTInitOAuth2AuthenticateV2Body)
+    async throws -> ProxyTInitOAuth2AuthenticateV2Response
+  {
+    return try await authProxyRequest("/v1/init_oauth2_authenticate_v2", body: input)
+  }
+
   /// OAuth 2.0 Authenticate
-  /// Authenticate with an OAuth 2.0 provider and receive an OIDC token issued by Turnkey in response.
+  /// Deprecated: use InitOAuth2AuthenticateV2 and OAuth2AuthenticateV2.
   public func proxyOAuth2Authenticate(_ input: ProxyTOAuth2AuthenticateBody) async throws
     -> ProxyTOAuth2AuthenticateResponse
   {
     return try await authProxyRequest("/v1/oauth2_authenticate", body: input)
+  }
+
+  /// OAuth 2.0 Authenticate V2
+  /// Authenticate with an OAuth 2.0 provider using encrypted client inputs and receive a Turnkey OIDC token.
+  public func proxyOAuth2AuthenticateV2(_ input: ProxyTOAuth2AuthenticateV2Body) async throws
+    -> ProxyTOAuth2AuthenticateV2Response
+  {
+    return try await authProxyRequest("/v1/oauth2_authenticate_v2", body: input)
   }
 
   /// OAuth Login
@@ -69,6 +85,14 @@ extension TurnkeyClient {
     return try await authProxyRequest("/v1/otp_verify_v2", body: input)
   }
 
+  /// Verify OTP v3
+  /// Verify the OTP code previously sent to the user's contact and return a generic verification token.
+  public func proxyVerifyOtpV3(_ input: ProxyTVerifyOtpV3Body) async throws
+    -> ProxyTVerifyOtpV3Response
+  {
+    return try await authProxyRequest("/v1/otp_verify_v3", body: input)
+  }
+
   /// Signup
   /// Onboard a new user.
   public func proxySignup(_ input: ProxyTSignupBody) async throws -> ProxyTSignupResponse {
@@ -79,6 +103,20 @@ extension TurnkeyClient {
   /// Onboard a new user.
   public func proxySignupV2(_ input: ProxyTSignupV2Body) async throws -> ProxyTSignupV2Response {
     return try await authProxyRequest("/v1/signup_v2", body: input)
+  }
+
+  /// Signup
+  /// Onboard a new user.
+  public func proxySignupV3(_ input: ProxyTSignupV3Body) async throws -> ProxyTSignupV3Response {
+    return try await authProxyRequest("/v1/signup_v3", body: input)
+  }
+
+  /// Verify wallet authenticator
+  /// Verify a SIWE or SIWS login and return an enclave-signed wallet verification token.
+  public func proxyVerifyWalletAuthenticator(_ input: ProxyTVerifyWalletAuthenticatorBody)
+    async throws -> ProxyTVerifyWalletAuthenticatorResponse
+  {
+    return try await authProxyRequest("/v1/verify_wallet_authenticator", body: input)
   }
 
   /// Get WalletKit Client Params

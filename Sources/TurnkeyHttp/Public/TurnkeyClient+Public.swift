@@ -106,11 +106,17 @@ extension TurnkeyClient {
     return try await request("/public/v1/query/get_gas_usage", body: input)
   }
 
-  /// Get IP Allowlist
-  /// Get IP allowlist and rules for an organization.
-  public func getIpAllowlist(_ input: TGetIpAllowlistBody = .init()) async throws
-    -> TGetIpAllowlistResponse
+  /// Get indicative swap quote
+  /// Preview the provider's current price for a swap without creating an activity. The quote is not binding and has no quote ID: a market swap executed later fetches its own quote, so its price can differ.
+  public func getIndicativeSwapQuote(_ input: TGetIndicativeSwapQuoteBody) async throws
+    -> TGetIndicativeSwapQuoteResponse
   {
+    return try await request("/public/v1/query/get_indicative_swap_quote", body: input)
+  }
+
+  /// Get IP Allowlist
+  /// Get one IP allowlist policy. public_key is required for an API key policy and absent for an organization policy.
+  public func getIpAllowlist(_ input: TGetIpAllowlistBody) async throws -> TGetIpAllowlistResponse {
     return try await request("/public/v1/query/get_ip_allowlist", body: input)
   }
 
@@ -275,6 +281,14 @@ extension TurnkeyClient {
       "/public/v1/query/get_tvc_deployment_provisioning_details", body: input)
   }
 
+  /// Get TVC manifest generation info
+  /// Get default values for creating a QOS manifest. Relevant for client manifest generation.
+  public func getTvcManifestGenerationInfo(_ input: TGetTvcManifestGenerationInfoBody) async throws
+    -> TGetTvcManifestGenerationInfoResponse
+  {
+    return try await request("/public/v1/query/get_tvc_manifest_generation_info", body: input)
+  }
+
   /// Get TVC QOS versions
   /// List QOS versions supported for new TVC deployments and the latest recommended QOS version.
   public func getTvcQosVersions(_ input: TGetTvcQosVersionsBody = .init()) async throws
@@ -309,6 +323,14 @@ extension TurnkeyClient {
     -> TGetWalletAddressBalancesResponse
   {
     return try await request("/public/v1/query/get_wallet_address_balances", body: input)
+  }
+
+  /// Get wallet authenticators
+  /// Get wallet authenticators for a user.
+  public func getWalletAuthenticators(_ input: TGetWalletAuthenticatorsBody) async throws
+    -> TGetWalletAuthenticatorsResponse
+  {
+    return try await request("/public/v1/query/get_wallet_authenticators", body: input)
   }
 
   /// List activities
@@ -371,12 +393,36 @@ extension TurnkeyClient {
     return try await request("/public/v1/query/list_eth_transaction_history", body: input)
   }
 
+  /// List Fiat Off Ramp quotes
+  /// Quote enabled fiat off-ramp providers for a sell. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+  public func getFiatOffRampQuotes(_ input: TGetFiatOffRampQuotesBody) async throws
+    -> TGetFiatOffRampQuotesResponse
+  {
+    return try await request("/public/v1/query/list_fiat_off_ramp_quotes", body: input)
+  }
+
   /// List Fiat On Ramp credentials
   /// List all fiat on ramp provider credentials within an organization.
   public func listFiatOnRampCredentials(_ input: TListFiatOnRampCredentialsBody = .init())
     async throws -> TListFiatOnRampCredentialsResponse
   {
     return try await request("/public/v1/query/list_fiat_on_ramp_credentials", body: input)
+  }
+
+  /// List Fiat On Ramp quotes
+  /// Quote enabled fiat on-ramp providers for a buy. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+  public func getFiatOnRampQuotes(_ input: TGetFiatOnRampQuotesBody) async throws
+    -> TGetFiatOnRampQuotesResponse
+  {
+    return try await request("/public/v1/query/list_fiat_on_ramp_quotes", body: input)
+  }
+
+  /// List IP Allowlists
+  /// List IP allowlist policies. An omitted type returns both.
+  public func listIpAllowlists(_ input: TListIpAllowlistsBody = .init()) async throws
+    -> TListIpAllowlistsResponse
+  {
+    return try await request("/public/v1/query/list_ip_allowlists", body: input)
   }
 
   /// List OAuth 2.0 credentials
@@ -411,7 +457,7 @@ extension TurnkeyClient {
   }
 
   /// List secrets
-  /// List secret metadata for an organization.
+  /// List secret metadata for an organization. The returned metadata, including static properties, is for display only. For efficiency, the enclave does not authenticate it in this view, so do not use it for security-sensitive decisions.
   public func listSecrets(_ input: TListSecretsBody = .init()) async throws -> TListSecretsResponse
   {
     return try await request("/public/v1/query/list_secrets", body: input)
@@ -582,15 +628,48 @@ extension TurnkeyClient {
       resultKey: "createAuthenticatorsResult")
   }
 
-  /// Create a Fiat On Ramp credential
-  /// Create a fiat on ramp provider credential.
-  public func createFiatOnRampCredential(_ input: TCreateFiatOnRampCredentialBody) async throws
-    -> TCreateFiatOnRampCredentialResponse
+  /// Create external signer
+  /// Register an external signer with the organization.
+  public func createExternalSigner(_ input: TCreateExternalSignerBody) async throws
+    -> TCreateExternalSignerResponse
   {
     return try await activity(
-      "/public/v1/submit/create_fiat_on_ramp_credential", body: input,
-      activityType: "ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_CREDENTIAL",
-      resultKey: "createFiatOnRampCredentialResult")
+      "/public/v1/submit/create_external_signer", body: input,
+      activityType: "ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1",
+      resultKey: "createExternalSignerResultV1")
+  }
+
+  /// Create Fiat Off Ramp Session
+  /// Open a fiat off-ramp session for a saved quote.
+  public func createFiatOffRampSession(_ input: TCreateFiatOffRampSessionBody) async throws
+    -> TCreateFiatOffRampSessionResponse
+  {
+    return try await activity(
+      "/public/v1/submit/create_fiat_off_ramp_session", body: input,
+      activityType: "ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION",
+      resultKey: "createFiatOffRampSessionResult")
+  }
+
+  /// Create Fiat On Ramp Session
+  /// Open a fiat on-ramp session for a saved quote.
+  public func createFiatOnRampSession(_ input: TCreateFiatOnRampSessionBody) async throws
+    -> TCreateFiatOnRampSessionResponse
+  {
+    return try await activity(
+      "/public/v1/submit/create_fiat_on_ramp_session", body: input,
+      activityType: "ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION",
+      resultKey: "createFiatOnRampSessionResult")
+  }
+
+  /// Create a Fiat Ramp credential
+  /// Create a fiat ramp provider credential.
+  public func createFiatRampCredential(_ input: TCreateFiatRampCredentialBody) async throws
+    -> TCreateFiatRampCredentialResponse
+  {
+    return try await activity(
+      "/public/v1/submit/create_fiat_ramp_credential", body: input,
+      activityType: "ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL",
+      resultKey: "createFiatRampCredentialResult")
   }
 
   /// Create invitations
@@ -601,6 +680,16 @@ extension TurnkeyClient {
     return try await activity(
       "/public/v1/submit/create_invitations", body: input,
       activityType: "ACTIVITY_TYPE_CREATE_INVITATIONS", resultKey: "createInvitationsResult")
+  }
+
+  /// Create IP Allowlists
+  /// Create IP allowlist policies. An API key policy replaces the organization policy for that key.
+  public func createIpAllowlists(_ input: TCreateIpAllowlistsBody) async throws
+    -> TCreateIpAllowlistsResponse
+  {
+    return try await activity(
+      "/public/v1/submit/create_ip_allowlists", body: input,
+      activityType: "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS", resultKey: "createIpAllowlistsResult")
   }
 
   /// Create MFA policy
@@ -715,7 +804,7 @@ extension TurnkeyClient {
   }
 
   /// Create sub-organization
-  /// Create a new sub-organization. Each root user must have at least one valid credential: an API key, an authenticator, an OAuth provider, or an email or phone number with a login method enabled on the sub-organization (email, email OTP, or SMS).
+  /// Create a new sub-organization. Each root user must have at least one valid credential: an API key, an authenticator, an OAuth provider, a wallet authenticator, or an email or phone number with a login method enabled on the sub-organization (email, email OTP, or SMS).
   public func createSubOrganization(_ input: TCreateSubOrganizationBody) async throws
     -> TCreateSubOrganizationResponse
   {
@@ -726,7 +815,7 @@ extension TurnkeyClient {
   }
 
   /// Create Swap quote
-  /// Create a swap quote. Asset chains are derived from CAIP-19 asset IDs; cross-chain quotes are supported. Requests must use ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3.
+  /// Create a swap quote. Asset chains are derived from CAIP-19 asset IDs; cross-chain quotes are supported. Requests must use ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3, which returns its quotes in createSwapQuoteResultV2.
   public func createSwapQuote(_ input: TCreateSwapQuoteBody) async throws
     -> TCreateSwapQuoteResponse
   {
@@ -818,6 +907,17 @@ extension TurnkeyClient {
       activityType: "ACTIVITY_TYPE_CREATE_WALLET_ACCOUNTS", resultKey: "createWalletAccountsResult")
   }
 
+  /// Create wallet authenticators
+  /// Add wallet authenticators to an existing user. Omit verification_token to attach unverified.
+  public func createWalletAuthenticators(_ input: TCreateWalletAuthenticatorsBody) async throws
+    -> TCreateWalletAuthenticatorsResponse
+  {
+    return try await activity(
+      "/public/v1/submit/create_wallet_authenticators", body: input,
+      activityType: "ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS",
+      resultKey: "createWalletAuthenticatorsResult")
+  }
+
   /// Create webhook endpoint
   /// Create a webhook endpoint for an organization.
   public func createWebhookEndpoint(_ input: TCreateWebhookEndpointBody) async throws
@@ -847,6 +947,17 @@ extension TurnkeyClient {
       activityType: "ACTIVITY_TYPE_DELETE_AUTHENTICATORS", resultKey: "deleteAuthenticatorsResult")
   }
 
+  /// Delete external signer
+  /// Remove an external signer from the organization by its public key.
+  public func deleteExternalSigner(_ input: TDeleteExternalSignerBody) async throws
+    -> TDeleteExternalSignerResponse
+  {
+    return try await activity(
+      "/public/v1/submit/delete_external_signer", body: input,
+      activityType: "ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1",
+      resultKey: "deleteExternalSignerResultV1")
+  }
+
   /// Delete a Fiat On Ramp credential
   /// Delete a fiat on ramp provider credential.
   public func deleteFiatOnRampCredential(_ input: TDeleteFiatOnRampCredentialBody) async throws
@@ -866,6 +977,16 @@ extension TurnkeyClient {
     return try await activity(
       "/public/v1/submit/delete_invitation", body: input,
       activityType: "ACTIVITY_TYPE_DELETE_INVITATION", resultKey: "deleteInvitationResult")
+  }
+
+  /// Delete IP Allowlists
+  /// Delete IP allowlist policies and their CIDRs.
+  public func deleteIpAllowlists(_ input: TDeleteIpAllowlistsBody) async throws
+    -> TDeleteIpAllowlistsResponse
+  {
+    return try await activity(
+      "/public/v1/submit/delete_ip_allowlists", body: input,
+      activityType: "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS", resultKey: "deleteIpAllowlistsResult")
   }
 
   /// Delete MFA policy
@@ -1013,6 +1134,17 @@ extension TurnkeyClient {
       activityType: "ACTIVITY_TYPE_DELETE_WALLET_ACCOUNTS", resultKey: "deleteWalletAccountsResult")
   }
 
+  /// Delete wallet authenticators
+  /// Remove wallet authenticators from a user.
+  public func deleteWalletAuthenticators(_ input: TDeleteWalletAuthenticatorsBody) async throws
+    -> TDeleteWalletAuthenticatorsResponse
+  {
+    return try await activity(
+      "/public/v1/submit/delete_wallet_authenticators", body: input,
+      activityType: "ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS",
+      resultKey: "deleteWalletAuthenticatorsResult")
+  }
+
   /// Delete wallets
   /// Delete wallets for an organization.
   public func deleteWallets(_ input: TDeleteWalletsBody) async throws -> TDeleteWalletsResponse {
@@ -1107,10 +1239,10 @@ extension TurnkeyClient {
   }
 
   /// Execute Swap
-  /// Execute the exact provider quote identified by quote_id through the activity pipeline and Turnkey broadcasting. Requests must use ACTIVITY_TYPE_EXECUTE_SWAP_V3.
+  /// Execute a swap through the activity pipeline and Turnkey broadcasting. With bound_quote, execution is bound to the quote create_swap_quote returned. With market, the swap executes at the provider's price when the activity is approved, within slippage_bps and min_output_amount; use get_indicative_swap_quote to preview that price. Requests must use ACTIVITY_TYPE_EXECUTE_SWAP_V4.
   public func executeSwap(_ input: TExecuteSwapBody) async throws -> TExecuteSwapResponse {
     return try await activity(
-      "/public/v1/submit/execute_swap", body: input, activityType: "ACTIVITY_TYPE_EXECUTE_SWAP_V3",
+      "/public/v1/submit/execute_swap", body: input, activityType: "ACTIVITY_TYPE_EXECUTE_SWAP_V4",
       resultKey: "executeSwapResult")
   }
 
@@ -1176,14 +1308,6 @@ extension TurnkeyClient {
       resultKey: "importWalletResult")
   }
 
-  /// Init Fiat On Ramp
-  /// Initiate a fiat on ramp flow.
-  public func initFiatOnRamp(_ input: TInitFiatOnRampBody) async throws -> TInitFiatOnRampResponse {
-    return try await activity(
-      "/public/v1/submit/init_fiat_on_ramp", body: input,
-      activityType: "ACTIVITY_TYPE_INIT_FIAT_ON_RAMP", resultKey: "initFiatOnRampResult")
-  }
-
   /// Init import private key
   /// Initialize a new private key import.
   public func initImportPrivateKey(_ input: TInitImportPrivateKeyBody) async throws
@@ -1215,6 +1339,17 @@ extension TurnkeyClient {
       activityType: "ACTIVITY_TYPE_INIT_IMPORT_WALLET", resultKey: "initImportWalletResult")
   }
 
+  /// Initialize OAuth 2.0 authentication
+  /// Create an encryption target for confidential OAuth 2.0 authentication inputs.
+  public func initOauth2Authenticate(_ input: TInitOauth2AuthenticateBody) async throws
+    -> TInitOauth2AuthenticateResponse
+  {
+    return try await activity(
+      "/public/v1/submit/init_oauth2_authenticate", body: input,
+      activityType: "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE",
+      resultKey: "initOauth2AuthenticateResult")
+  }
+
   /// Init generic OTP
   /// Initiate a generic OTP activity.
   public func initOtp(_ input: TInitOtpBody) async throws -> TInitOtpResponse {
@@ -1242,6 +1377,14 @@ extension TurnkeyClient {
       resultKey: "initUserEmailRecoveryResult")
   }
 
+  /// Mint JWT
+  /// Mint a Turnkey-signed JWT with a given profile. JWT semantics switch on profile.
+  public func mintJwt(_ input: TMintJwtBody) async throws -> TMintJwtResponse {
+    return try await activity(
+      "/public/v1/submit/mint_jwt", body: input, activityType: "ACTIVITY_TYPE_MINT_JWT",
+      resultKey: "mintJwtResult")
+  }
+
   /// OAuth
   /// Authenticate a user with an OIDC token (Oauth).
   public func oauth(_ input: TOauthBody) async throws -> TOauthResponse {
@@ -1257,7 +1400,7 @@ extension TurnkeyClient {
   {
     return try await activity(
       "/public/v1/submit/oauth2_authenticate", body: input,
-      activityType: "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE", resultKey: "oauth2AuthenticateResult")
+      activityType: "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2", resultKey: "oauth2AuthenticateResult")
   }
 
   /// Login with OAuth
@@ -1359,6 +1502,17 @@ extension TurnkeyClient {
     return try await activity(
       "/public/v1/submit/set_ip_allowlist", body: input,
       activityType: "ACTIVITY_TYPE_SET_IP_ALLOWLIST", resultKey: "setIpAllowlistResult")
+  }
+
+  /// Set IP Allowlist Enforcement
+  /// Set whether an IP allowlist policy is enforced.
+  public func setIpAllowlistEnforcement(_ input: TSetIpAllowlistEnforcementBody) async throws
+    -> TSetIpAllowlistEnforcementResponse
+  {
+    return try await activity(
+      "/public/v1/submit/set_ip_allowlist_enforcement", body: input,
+      activityType: "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT",
+      resultKey: "setIpAllowlistEnforcementResult")
   }
 
   /// Set organization feature
@@ -1468,15 +1622,26 @@ extension TurnkeyClient {
       resultKey: "stampLoginResult")
   }
 
-  /// Update a Fiat On Ramp credential
-  /// Update a fiat on ramp provider credential.
-  public func updateFiatOnRampCredential(_ input: TUpdateFiatOnRampCredentialBody) async throws
-    -> TUpdateFiatOnRampCredentialResponse
+  /// Update a Fiat Ramp credential
+  /// Update a fiat ramp provider credential.
+  public func updateFiatRampCredential(_ input: TUpdateFiatRampCredentialBody) async throws
+    -> TUpdateFiatRampCredentialResponse
   {
     return try await activity(
-      "/public/v1/submit/update_fiat_on_ramp_credential", body: input,
-      activityType: "ACTIVITY_TYPE_UPDATE_FIAT_ON_RAMP_CREDENTIAL",
-      resultKey: "updateFiatOnRampCredentialResult")
+      "/public/v1/submit/update_fiat_ramp_credential", body: input,
+      activityType: "ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL",
+      resultKey: "updateFiatRampCredentialResult")
+  }
+
+  /// Update IP Allowlist Rules
+  /// Add and remove CIDRs on an IP allowlist policy.
+  public func updateIpAllowlistRules(_ input: TUpdateIpAllowlistRulesBody) async throws
+    -> TUpdateIpAllowlistRulesResponse
+  {
+    return try await activity(
+      "/public/v1/submit/update_ip_allowlist_rules", body: input,
+      activityType: "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES",
+      resultKey: "updateIpAllowlistRulesResult")
   }
 
   /// Update MFA policy
@@ -1641,6 +1806,17 @@ extension TurnkeyClient {
     return try await activity(
       "/public/v1/submit/verify_otp", body: input, activityType: "ACTIVITY_TYPE_VERIFY_OTP_V2",
       resultKey: "verifyOtpResult")
+  }
+
+  /// Verify wallet authenticator
+  /// Verify a SIWE or SIWS login and return an enclave-signed wallet verification token.
+  public func verifyWalletAuthenticator(_ input: TVerifyWalletAuthenticatorBody) async throws
+    -> TVerifyWalletAuthenticatorResponse
+  {
+    return try await activity(
+      "/public/v1/submit/verify_wallet_authenticator", body: input,
+      activityType: "ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR",
+      resultKey: "verifyWalletAuthenticatorResult")
   }
 
 }
