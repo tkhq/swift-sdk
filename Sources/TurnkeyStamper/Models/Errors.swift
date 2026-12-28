@@ -57,6 +57,7 @@ public enum StampError: Error {
   case secureEnclaveUnavailable
   case keyNotFound(publicKeyHex: String)
   case signNotSupportedForPasskey
+  case signNotSupportedForAlgorithm(ApiKeyAlgorithm)
   case attestedStamperRequiresPublicKey
 
   public var localizedDescription: String {
@@ -81,6 +82,8 @@ public enum StampError: Error {
       return "No private key found for public key: \(publicKeyHex)"
     case .signNotSupportedForPasskey:
       return "Generic sign is not supported for passkeys. Use stamp()."
+    case .signNotSupportedForAlgorithm(let algorithm):
+      return "Generic sign only supports P-256 API keys, not \(algorithm). Use stamp()."
     case .attestedStamperRequiresPublicKey:
       return "Attested stamping requires a stamper backed by a P-256 API key."
     }

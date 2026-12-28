@@ -34,7 +34,7 @@ public class Stamper: StampProvider {
 
   // Selected stamping backend
   private enum StampingMode {
-    case apiKey(pub: String, priv: String)
+    case apiKey(pub: String, priv: String, algorithm: ApiKeyAlgorithm)
     case passkey(manager: PasskeyStamper)
     case secureEnclave(publicKey: String)
     case secureStorage(publicKey: String)
@@ -48,7 +48,7 @@ public class Stamper: StampProvider {
   public var publicKeyHex: String? {
     if let mode = self.mode {
       switch mode {
-      case .apiKey(let pub, _):
+      case .apiKey(let pub, _, _):
         return pub
       case .passkey:
         return nil
@@ -77,13 +77,14 @@ public class Stamper: StampProvider {
   ///
   /// - Parameters:
   ///   - apiPublicKey: The public key in hex format.
-  ///   - apiPrivateKey: The corresponding private key in hex format.
-  public init(apiPublicKey: String, apiPrivateKey: String) {
+  ///   - apiPrivateKey: The corresponding private key in hex format. For ML-DSA-44, the 32-byte seed.
+  ///   - algorithm: The API key algorithm. Defaults to `.p256`.
+  public init(apiPublicKey: String, apiPrivateKey: String, algorithm: ApiKeyAlgorithm = .p256) {
     self.apiPublicKey = apiPublicKey
     self.apiPrivateKey = apiPrivateKey
     self.presentationAnchor = nil
     self.passkeyManager = nil
-    self.mode = .apiKey(pub: apiPublicKey, priv: apiPrivateKey)
+    self.mode = .apiKey(pub: apiPublicKey, priv: apiPrivateKey, algorithm: algorithm)
   }
 
   /// Initializes the stamper with a passkey setup for WebAuthn-based signing.
@@ -158,7 +159,9 @@ public class Stamper: StampProvider {
   ///
   /// - Parameter config: API key stamper configuration.
   public convenience init(config: ApiKeyStamperConfig) {
-    self.init(apiPublicKey: config.apiPublicKey, apiPrivateKey: config.apiPrivateKey)
+    self.init(
+      apiPublicKey: config.apiPublicKey, apiPrivateKey: config.apiPrivateKey,
+      algorithm: config.algorithm)
     self.configuration = .apiKey(config)
   }
 
@@ -242,10 +245,10 @@ public class Stamper: StampProvider {
     // Route based on configured mode first
     if let mode = self.mode {
       switch mode {
-      case .apiKey(let pub, let priv):
+      case .apiKey(let pub, let priv, let algorithm):
         let stamp = try ApiKeyStamper.stamp(
-          payload: payloadHash, publicKeyHex: pub, privateKeyHex: priv)
-        return ("X-Stamp", stamp)
+          payload: payloadData, publicKeyHex: pub, privateKeyHex: priv, algorithm: algorithm)
+        return (ApiKeyStamp.headerName, stamp)
       case .passkey(let manager):
         let stamp = try await PasskeyStampBuilder.stamp(
           payload: payloadHash, passkeyManager: manager)
@@ -273,8 +276,8 @@ public class Stamper: StampProvider {
     // Backward compatibility: derive from legacy properties if possible
     if let pub = apiPublicKey, let priv = apiPrivateKey {
       let stamp = try ApiKeyStamper.stamp(
-        payload: payloadHash, publicKeyHex: pub, privateKeyHex: priv)
-      return ("X-Stamp", stamp)
+        payload: payloadData, publicKeyHex: pub, privateKeyHex: priv)
+      return (ApiKeyStamp.headerName, stamp)
     }
     if let manager = passkeyManager {
       let stamp = try await PasskeyStampBuilder.stamp(
@@ -301,7 +304,10 @@ public class Stamper: StampProvider {
     // Route based on configured mode first
     if let mode = self.mode {
       switch mode {
-      case .apiKey(_, let priv):
+      case .apiKey(_, let priv, let algorithm):
+        guard algorithm == .p256 else {
+          throw StampError.signNotSupportedForAlgorithm(algorithm)
+        }
         return try ApiKeyStamper.sign(payload: payloadHash, privateKeyHex: priv, format: format)
       case .passkey:
         throw StampError.signNotSupportedForPasskey
