@@ -52,7 +52,9 @@ let package = Package(
             ]
         ),
         .target(name: "TurnkeyPasskeys", dependencies: ["TurnkeyEncoding", "TurnkeyCrypto", "TurnkeyTypes"]),
-        .target(name: "TurnkeyStamper", dependencies: ["TurnkeyPasskeys", "TurnkeyCrypto", "TurnkeyKeyManager"]),
+        .target(
+            name: "TurnkeyStamper",
+            dependencies: ["TurnkeyPasskeys", "TurnkeyCrypto", "TurnkeyKeyManager", "CTurnkeyMLDSA"]),
         .target(
             name: "TurnkeySwift",
             dependencies: [
