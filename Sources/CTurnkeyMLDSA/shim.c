@@ -1,8 +1,13 @@
 /*
  * Turnkey shim over the vendored mldsa-native library (see VENDORED.md).
  * Each function forwards to the library's public API with an empty context.
- * No cryptography is implemented here.
+ * The expanded secret key stays in this file: it is derived from the seed into a
+ * stack buffer and zeroed before returning. No cryptography is implemented here.
  */
+/* Request memset_s from <string.h> (C11 Annex K; provided by Apple's libc). */
+#define __STDC_WANT_LIB_EXT1__ 1
+#include <string.h>
+
 #include "mldsa/mldsa_native.h"
 #include "CTurnkeyMLDSA.h"
 
@@ -19,14 +24,35 @@ static const uint8_t kEmptyCtx[1] = {0};
  * namespace helper after declaring the API, so the names are spelled out here.)
  */
 
-int tk_mldsa44_keypair_from_seed(uint8_t *pk, uint8_t *sk, const uint8_t *seed)
+/* memset_s may not be optimized away, unlike memset on a buffer about to go out of scope. */
+static void tk_zeroize(void *ptr, size_t len)
 {
-  return turnkey_mldsa44_keypair_internal(pk, sk, seed);
+  (void)memset_s(ptr, len, 0, len);
 }
 
-int tk_mldsa44_sign(uint8_t *sig, const uint8_t *sk, const uint8_t *m, size_t mlen)
+int tk_mldsa44_public_key_from_seed(uint8_t *pk, const uint8_t *seed)
 {
-  return turnkey_mldsa44_signature(sig, m, mlen, kEmptyCtx, 0, sk);
+  uint8_t sk[TK_MLDSA44_SECRETKEYBYTES];
+  int rc = turnkey_mldsa44_keypair_internal(pk, sk, seed);
+  tk_zeroize(sk, sizeof(sk));
+  return rc;
+}
+
+int tk_mldsa44_sign_with_seed(uint8_t *sig, uint8_t *pk, const uint8_t *seed, const uint8_t *m,
+                              size_t mlen)
+{
+  uint8_t sk[TK_MLDSA44_SECRETKEYBYTES];
+  int rc = turnkey_mldsa44_keypair_internal(pk, sk, seed);
+  if (rc == 0)
+  {
+    rc = turnkey_mldsa44_signature(sig, m, mlen, kEmptyCtx, 0, sk);
+  }
+  else
+  {
+    tk_zeroize(sig, TK_MLDSA44_SIGBYTES);
+  }
+  tk_zeroize(sk, sizeof(sk));
+  return rc;
 }
 
 int tk_mldsa44_verify(const uint8_t *sig, const uint8_t *pk, const uint8_t *m, size_t mlen)

@@ -4,12 +4,13 @@ import Foundation
 /// ML-DSA-44 (FIPS 204) backed by the vendored mldsa-native C library.
 ///
 /// Keys are derived from a 32-byte seed, so the same seed always gives the same key pair.
+/// The expanded secret key never reaches Swift: the C layer derives it from the seed for
+/// each call and zeroes it before returning.
 /// Signatures are hedged: each one mixes fresh randomness, so two signatures of the same
 /// message differ. Compare public keys in tests, never signature bytes.
 enum MLDSA44 {
   static let seedSize = Int(TK_MLDSA44_SEEDBYTES)
   static let publicKeySize = Int(TK_MLDSA44_PUBLICKEYBYTES)
-  static let secretKeySize = Int(TK_MLDSA44_SECRETKEYBYTES)
   static let signatureSize = Int(TK_MLDSA44_SIGBYTES)
 
   enum Error: Swift.Error, Equatable {
@@ -19,55 +20,56 @@ enum MLDSA44 {
     case failed(code: Int32)
   }
 
-  /// Derives an ML-DSA-44 key pair from a 32-byte seed.
+  /// Derives the ML-DSA-44 public key from a 32-byte seed.
   ///
   /// - Parameter seed: The 32-byte seed. This is the API private key.
-  /// - Returns: The 1312-byte public key and the 2560-byte expanded secret key.
+  /// - Returns: The 1312-byte public key.
   /// - Throws: `MLDSA44.Error` if the seed has the wrong length or key generation fails.
-  static func keyPair(seed: Data) throws -> (publicKey: Data, secretKey: Data) {
+  static func publicKey(seed: Data) throws -> Data {
     try requireLength(seed, seedSize)
 
     var publicKey = Data(count: publicKeySize)
-    var secretKey = Data(count: secretKeySize)
     let rc = publicKey.withUnsafeMutableBytes { pk in
-      secretKey.withUnsafeMutableBytes { sk in
-        seed.withUnsafeBytes { s in
-          tk_mldsa44_keypair_from_seed(
-            pk.bindMemory(to: UInt8.self).baseAddress,
-            sk.bindMemory(to: UInt8.self).baseAddress,
-            s.bindMemory(to: UInt8.self).baseAddress)
-        }
+      seed.withUnsafeBytes { s in
+        tk_mldsa44_public_key_from_seed(
+          pk.bindMemory(to: UInt8.self).baseAddress,
+          s.bindMemory(to: UInt8.self).baseAddress)
       }
     }
     guard rc == 0 else { throw Error.failed(code: rc) }
-    return (publicKey, secretKey)
+    return publicKey
   }
 
-  /// Signs a message with an empty context.
+  /// Signs a message with an empty context, using the key derived from `seed`.
   ///
   /// - Parameters:
   ///   - message: The bytes to sign. For API key stamps, this is the raw request body.
-  ///   - secretKey: The 2560-byte secret key from `keyPair(seed:)`.
-  /// - Returns: The 2420-byte signature.
-  /// - Throws: `MLDSA44.Error` if the key has the wrong length or signing fails.
-  static func sign(_ message: Data, secretKey: Data) throws -> Data {
-    try requireLength(secretKey, secretKeySize)
+  ///   - seed: The 32-byte seed. This is the API private key.
+  /// - Returns: The 1312-byte public key derived from `seed`, so callers can check it,
+  ///   and the 2420-byte signature.
+  /// - Throws: `MLDSA44.Error` if the seed has the wrong length or signing fails.
+  static func sign(_ message: Data, seed: Data) throws -> (publicKey: Data, signature: Data) {
+    try requireLength(seed, seedSize)
 
+    var publicKey = Data(count: publicKeySize)
     var signature = Data(count: signatureSize)
     let rc = signature.withUnsafeMutableBytes { sig in
-      secretKey.withUnsafeBytes { sk in
-        message.withUnsafeBytes { m in
-          tk_mldsa44_sign(
-            sig.bindMemory(to: UInt8.self).baseAddress,
-            sk.bindMemory(to: UInt8.self).baseAddress,
-            m.bindMemory(to: UInt8.self).baseAddress,
-            message.count)
+      publicKey.withUnsafeMutableBytes { pk in
+        seed.withUnsafeBytes { s in
+          message.withUnsafeBytes { m in
+            tk_mldsa44_sign_with_seed(
+              sig.bindMemory(to: UInt8.self).baseAddress,
+              pk.bindMemory(to: UInt8.self).baseAddress,
+              s.bindMemory(to: UInt8.self).baseAddress,
+              m.bindMemory(to: UInt8.self).baseAddress,
+              message.count)
+          }
         }
       }
     }
-    // On failure the library zeroes the signature buffer; never return it.
+    // On failure the C layer zeroes the signature buffer; never return it.
     guard rc == 0 else { throw Error.failed(code: rc) }
-    return signature
+    return (publicKey, signature)
   }
 
   /// Verifies a signature with an empty context.

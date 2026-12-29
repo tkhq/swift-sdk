@@ -82,9 +82,9 @@ struct ApiKeyStamperMlDsaTests {
 
   @Test
   func mismatchedPublicKeyThrows() async throws {
-    let other = try MLDSA44.keyPair(seed: Data(repeating: 7, count: 32))
+    let other = try MLDSA44.publicKey(seed: Data(repeating: 7, count: 32))
     let stamper = Stamper(
-      apiPublicKey: other.publicKey.toHexString(), apiPrivateKey: Self.seedHex,
+      apiPublicKey: other.toHexString(), apiPrivateKey: Self.seedHex,
       algorithm: .mlDsa44)
     await #expect(throws: ApiKeyStampError.self) {
       _ = try await stamper.stamp(payload: Self.body)

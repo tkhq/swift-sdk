@@ -12,100 +12,105 @@ struct MLDSA44Tests {
 
   static let message = Data(#"{"organizationId":"local"}"#.utf8)
 
-  static func fixedKeys() throws -> (publicKey: Data, secretKey: Data) {
-    try MLDSA44.keyPair(seed: Data(hexString: seedHex)!)
+  static let seed = Data(hexString: seedHex)!
+
+  static func fixedPublicKey() throws -> Data {
+    try MLDSA44.publicKey(seed: seed)
+  }
+
+  static func sign(_ message: Data = message) throws -> Data {
+    try MLDSA44.sign(message, seed: seed).signature
   }
 
   @Test
   func fixedSeedMatchesKotlinVector() throws {
-    let keys = try Self.fixedKeys()
-    #expect(keys.publicKey.toHexString() == Self.publicKeyHex)
+    #expect(try Self.fixedPublicKey().toHexString() == Self.publicKeyHex)
   }
 
   @Test
-  func keyPairIsDeterministic() throws {
-    let a = try Self.fixedKeys()
-    let b = try Self.fixedKeys()
-    #expect(a.publicKey == b.publicKey)
-    #expect(a.secretKey == b.secretKey)
+  func publicKeyIsDeterministic() throws {
+    #expect(try Self.fixedPublicKey() == Self.fixedPublicKey())
   }
 
   @Test
   func differentSeedsGiveDifferentKeys() throws {
-    let a = try MLDSA44.keyPair(seed: Data(repeating: 1, count: 32))
-    let b = try MLDSA44.keyPair(seed: Data(repeating: 2, count: 32))
-    #expect(a.publicKey != b.publicKey)
+    let a = try MLDSA44.publicKey(seed: Data(repeating: 1, count: 32))
+    let b = try MLDSA44.publicKey(seed: Data(repeating: 2, count: 32))
+    #expect(a != b)
+  }
+
+  @Test
+  func signReturnsTheSeedsPublicKey() throws {
+    let result = try MLDSA44.sign(Self.message, seed: Self.seed)
+    #expect(result.publicKey.toHexString() == Self.publicKeyHex)
   }
 
   @Test
   func sizesMatchFips204() throws {
-    let keys = try Self.fixedKeys()
-    let signature = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
-    #expect(keys.publicKey.count == 1312)
-    #expect(keys.secretKey.count == 2560)
-    #expect(signature.count == 2420)
+    let result = try MLDSA44.sign(Self.message, seed: Self.seed)
+    #expect(result.publicKey.count == 1312)
+    #expect(result.signature.count == 2420)
   }
 
   @Test
   func signThenVerify() throws {
-    let keys = try Self.fixedKeys()
-    let signature = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
-    #expect(MLDSA44.verify(signature, message: Self.message, publicKey: keys.publicKey))
+    let publicKey = try Self.fixedPublicKey()
+    let signature = try Self.sign()
+    #expect(MLDSA44.verify(signature, message: Self.message, publicKey: publicKey))
   }
 
   @Test
   func signaturesAreHedged() throws {
-    let keys = try Self.fixedKeys()
-    let a = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
-    let b = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
+    let publicKey = try Self.fixedPublicKey()
+    let a = try Self.sign()
+    let b = try Self.sign()
     #expect(a != b)
-    #expect(MLDSA44.verify(a, message: Self.message, publicKey: keys.publicKey))
-    #expect(MLDSA44.verify(b, message: Self.message, publicKey: keys.publicKey))
+    #expect(MLDSA44.verify(a, message: Self.message, publicKey: publicKey))
+    #expect(MLDSA44.verify(b, message: Self.message, publicKey: publicKey))
   }
 
   @Test
   func verifyRejectsChangedMessage() throws {
-    let keys = try Self.fixedKeys()
-    let signature = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
+    let publicKey = try Self.fixedPublicKey()
+    let signature = try Self.sign()
     let changed = Data(#"{"organizationId":"other"}"#.utf8)
-    #expect(!MLDSA44.verify(signature, message: changed, publicKey: keys.publicKey))
+    #expect(!MLDSA44.verify(signature, message: changed, publicKey: publicKey))
   }
 
   @Test
   func verifyRejectsFlippedSignatureByte() throws {
-    let keys = try Self.fixedKeys()
-    var signature = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
+    let publicKey = try Self.fixedPublicKey()
+    var signature = try Self.sign()
     signature[0] ^= 0x01
-    #expect(!MLDSA44.verify(signature, message: Self.message, publicKey: keys.publicKey))
+    #expect(!MLDSA44.verify(signature, message: Self.message, publicKey: publicKey))
   }
 
   @Test
   func verifyRejectsOtherKey() throws {
-    let keys = try Self.fixedKeys()
-    let other = try MLDSA44.keyPair(seed: Data(repeating: 7, count: 32))
-    let signature = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
-    #expect(!MLDSA44.verify(signature, message: Self.message, publicKey: other.publicKey))
+    let other = try MLDSA44.publicKey(seed: Data(repeating: 7, count: 32))
+    let signature = try Self.sign()
+    #expect(!MLDSA44.verify(signature, message: Self.message, publicKey: other))
   }
 
   @Test
   func verifyRejectsWrongLengths() throws {
-    let keys = try Self.fixedKeys()
-    let signature = try MLDSA44.sign(Self.message, secretKey: keys.secretKey)
-    #expect(!MLDSA44.verify(signature.dropLast(), message: Self.message, publicKey: keys.publicKey))
-    #expect(!MLDSA44.verify(signature, message: Self.message, publicKey: keys.publicKey.dropLast()))
+    let publicKey = try Self.fixedPublicKey()
+    let signature = try Self.sign()
+    #expect(!MLDSA44.verify(signature.dropLast(), message: Self.message, publicKey: publicKey))
+    #expect(!MLDSA44.verify(signature, message: Self.message, publicKey: publicKey.dropLast()))
   }
 
   @Test
-  func keyPairRejectsWrongSeedLength() {
+  func publicKeyRejectsWrongSeedLength() {
     #expect(throws: MLDSA44.Error.invalidLength(expected: 32, actual: 31)) {
-      try MLDSA44.keyPair(seed: Data(count: 31))
+      try MLDSA44.publicKey(seed: Data(count: 31))
     }
   }
 
   @Test
-  func signRejectsWrongSecretKeyLength() {
-    #expect(throws: MLDSA44.Error.invalidLength(expected: 2560, actual: 32)) {
-      try MLDSA44.sign(Self.message, secretKey: Data(count: 32))
+  func signRejectsWrongSeedLength() {
+    #expect(throws: MLDSA44.Error.invalidLength(expected: 32, actual: 33)) {
+      try MLDSA44.sign(Self.message, seed: Data(count: 33))
     }
   }
 }

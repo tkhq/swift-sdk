@@ -25,16 +25,15 @@ enum MlDsa {
     guard privateKeyHex.count == MLDSA44.seedSize * 2, seed.count == MLDSA44.seedSize else {
       throw ApiKeyStampError.invalidPrivateKey
     }
-    guard let keys = try? MLDSA44.keyPair(seed: seed) else {
-      throw ApiKeyStampError.invalidPrivateKey
+    // One C call derives the key, signs, and zeroes the expanded secret key.
+    // The signature is discarded below if the derived public key doesn't match.
+    guard let result = try? MLDSA44.sign(payload, seed: seed) else {
+      throw ApiKeyStampError.signatureFailed
     }
-    let derivedPublicKey = keys.publicKey.toHexString()
+    let derivedPublicKey = result.publicKey.toHexString()
     if derivedPublicKey != publicKeyHex.lowercased() {
       throw ApiKeyStampError.mismatchedPublicKey(expected: publicKeyHex, actual: derivedPublicKey)
     }
-    guard let signature = try? MLDSA44.sign(payload, secretKey: keys.secretKey) else {
-      throw ApiKeyStampError.signatureFailed
-    }
-    return MlDsaSignature(publicKey: keys.publicKey, bytes: signature)
+    return MlDsaSignature(publicKey: result.publicKey, bytes: result.signature)
   }
 }

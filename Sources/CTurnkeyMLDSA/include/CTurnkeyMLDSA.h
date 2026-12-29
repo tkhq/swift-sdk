@@ -14,11 +14,22 @@
 #define TK_MLDSA44_SIGBYTES 2420
 #define TK_MLDSA44_SEEDBYTES 32
 
-/* Deterministic key generation from a 32-byte seed (FIPS 204 ML-DSA.KeyGen_internal). */
-int tk_mldsa44_keypair_from_seed(uint8_t *pk, uint8_t *sk, const uint8_t *seed);
+/*
+ * The expanded secret key never leaves this library: each function derives it
+ * from the 32-byte seed (FIPS 204 ML-DSA.KeyGen_internal) into a local buffer
+ * and zeroes that buffer before returning.
+ */
 
-/* Hedged signing with an empty context. On failure, sig is zeroed. */
-int tk_mldsa44_sign(uint8_t *sig, const uint8_t *sk, const uint8_t *m, size_t mlen);
+/* Derives the public key from a 32-byte seed. */
+int tk_mldsa44_public_key_from_seed(uint8_t *pk, const uint8_t *seed);
+
+/*
+ * Hedged signing with an empty context, using the key derived from seed.
+ * Also writes the derived public key to pk so the caller can check it.
+ * On failure, sig is zeroed.
+ */
+int tk_mldsa44_sign_with_seed(uint8_t *sig, uint8_t *pk, const uint8_t *seed, const uint8_t *m,
+                              size_t mlen);
 
 /* Returns 0 only if sig is a valid signature over m under pk (empty context). */
 int tk_mldsa44_verify(const uint8_t *sig, const uint8_t *pk, const uint8_t *m, size_t mlen);
