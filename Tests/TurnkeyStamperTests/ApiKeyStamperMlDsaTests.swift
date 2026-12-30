@@ -130,4 +130,39 @@ struct ApiKeyStamperMlDsaTests {
     #expect(stamp["scheme"] == "SIGNATURE_SCHEME_TK_API_P256")
     #expect(stamp["publicKey"] == pair.publicKeyCompressed)
   }
+
+  @Test
+  func generatedKeyPairMatchesItsSeed() throws {
+    let pair = try TurnkeyCrypto.generateMlDsa44KeyPair()
+    let seed = try #require(Data(hexString: pair.privateKey))
+    let publicKey = try #require(Data(hexString: pair.publicKey))
+
+    #expect(seed.count == MLDSA44.seedSize)
+    #expect(publicKey.count == MLDSA44.publicKeySize)
+    #expect(try MLDSA44.publicKey(seed: seed) == publicKey)
+  }
+
+  @Test
+  func generatedKeyPairsDiffer() throws {
+    let a = try TurnkeyCrypto.generateMlDsa44KeyPair()
+    let b = try TurnkeyCrypto.generateMlDsa44KeyPair()
+    #expect(a.privateKey != b.privateKey)
+    #expect(a.publicKey != b.publicKey)
+  }
+
+  @Test
+  func generatedKeyPairStamps() async throws {
+    let pair = try TurnkeyCrypto.generateMlDsa44KeyPair()
+    let stamper = Stamper(
+      apiPublicKey: pair.publicKey, apiPrivateKey: pair.privateKey, algorithm: .mlDsa44)
+    let (_, value) = try await stamper.stamp(payload: Self.body)
+    let stamp = try Self.decodeStamp(value)
+    let signature = try Self.signatureBytes(stamp)
+
+    #expect(stamp["scheme"] == "SIGNATURE_SCHEME_TK_API_ML_DSA_44")
+    #expect(
+      MLDSA44.verify(
+        signature, message: Data(Self.body.utf8),
+        publicKey: try #require(Data(hexString: pair.publicKey))))
+  }
 }

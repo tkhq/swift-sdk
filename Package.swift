@@ -42,6 +42,7 @@ let package = Package(
             name: "TurnkeyCrypto",
             dependencies: [
                 "TurnkeyEncoding",
+                "CTurnkeyMLDSA",
                 .product(name: "Base58Check", package: "Base58Check")
             ]
         ),
@@ -54,7 +55,7 @@ let package = Package(
         .target(name: "TurnkeyPasskeys", dependencies: ["TurnkeyEncoding", "TurnkeyCrypto", "TurnkeyTypes"]),
         .target(
             name: "TurnkeyStamper",
-            dependencies: ["TurnkeyPasskeys", "TurnkeyCrypto", "TurnkeyKeyManager", "CTurnkeyMLDSA"]),
+            dependencies: ["TurnkeyPasskeys", "TurnkeyCrypto", "TurnkeyKeyManager"]),
         .target(
             name: "TurnkeySwift",
             dependencies: [
@@ -77,11 +78,21 @@ let package = Package(
             path: "Examples/scoped-recovery",
             exclude: ["README.md"]
         ),
-        .testTarget(name: "TurnkeyHttpTests", dependencies: ["TurnkeyHttp", "TurnkeyTypes", "TurnkeyStamper", "ScopedRecoveryExample"]),
+        // Test-only: signs with a caller-supplied rnd for known-answer tests. Not in products.
+        .target(
+            name: "CTurnkeyMLDSATestSupport",
+            dependencies: ["CTurnkeyMLDSA"],
+            path: "Tests/CTurnkeyMLDSATestSupport",
+            cSettings: [
+                .define("MLD_CONFIG_FILE", to: "\"turnkey_mldsa_config.h\""),
+                .headerSearchPath("../../Sources/CTurnkeyMLDSA"),
+            ]
+        ),
+        .testTarget(name: "TurnkeyHttpTests", dependencies: ["TurnkeyHttp", "TurnkeyTypes", "TurnkeyStamper", "TurnkeyCrypto", "TurnkeyEncoding", "ScopedRecoveryExample"]),
         .testTarget(name: "TurnkeySwiftTests", dependencies: ["TurnkeySwift"]),
         .testTarget(
             name: "TurnkeyStamperTests",
-            dependencies: ["TurnkeyStamper", "TurnkeyCrypto"],
+            dependencies: ["TurnkeyStamper", "TurnkeyCrypto", "CTurnkeyMLDSATestSupport"],
             resources: [.copy("Fixtures")]
         ),
 

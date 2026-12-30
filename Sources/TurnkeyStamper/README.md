@@ -6,7 +6,7 @@ It is designed to work seamlessly with Turnkey's backend APIs that expect either
 
 ## Features
 
-- **API Key Signing**: Sign with raw P-256 keypairs
+- **API Key Signing**: Sign with raw P-256 or ML-DSA-44 key pairs
 - **On-Device Key Signing**: Sign with keys stored in Secure Enclave or Keychain
   - Automatic backend selection (prefers Secure Enclave when available)
   - Manual backend selection for specific requirements
@@ -29,6 +29,24 @@ let stamper = Stamper(apiPublicKey: "<public-key-hex>", apiPrivateKey: "<private
 let (headerName, headerValue) = try await stamper.stamp(payload: jsonPayload)
 // headerName: "X-Stamp"
 ```
+
+#### ML-DSA-44 API keys
+
+API keys default to P-256. For a post-quantum ML-DSA-44 key, pass `algorithm: .mlDsa44`. The private key is the 32-byte seed in hex and the public key is the 1312-byte key in hex:
+
+```swift
+import TurnkeyCrypto
+import TurnkeyStamper
+
+let pair = try TurnkeyCrypto.generateMlDsa44KeyPair()
+// Register pair.publicKey with Turnkey as an API_KEY_CURVE_ML_DSA_44 key.
+
+let stamper = Stamper(
+  apiPublicKey: pair.publicKey, apiPrivateKey: pair.privateKey, algorithm: .mlDsa44)
+let (headerName, headerValue) = try await stamper.stamp(payload: jsonPayload)
+```
+
+`TurnkeyClient(apiPrivateKey:apiPublicKey:organizationId:algorithm:)` takes the same `algorithm` argument.
 
 ### 2. On-Device Key Signing
 

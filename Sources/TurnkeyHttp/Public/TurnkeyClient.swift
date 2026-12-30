@@ -68,14 +68,17 @@ public struct TurnkeyClient {
   ///   - organizationId: The Turnkey organization ID to use as the default for all requests.
   ///   - baseUrl: Optional base URL (defaults to Turnkey production).
   ///   - activityPoller: Optional activity polling configuration.
+  ///   - algorithm: The API key's algorithm (defaults to P-256).
   public init(
     apiPrivateKey: String,
     apiPublicKey: String,
     organizationId: String,
     baseUrl: String = TurnkeyClient.baseURLString,
-    activityPoller: ActivityPollerConfig = ActivityPollerConfig()
+    activityPoller: ActivityPollerConfig = ActivityPollerConfig(),
+    algorithm: ApiKeyAlgorithm = .p256
   ) {
-    let stamper = Stamper(apiPublicKey: apiPublicKey, apiPrivateKey: apiPrivateKey)
+    let stamper = Stamper(
+      apiPublicKey: apiPublicKey, apiPrivateKey: apiPrivateKey, algorithm: algorithm)
     self.init(
       organizationId: organizationId,
       baseUrl: baseUrl,
@@ -158,15 +161,18 @@ public struct TurnkeyClient {
   ///   - organizationId: The Turnkey organization ID to use as the default for all requests.
   ///   - baseUrl: Optional base URL (defaults to Turnkey production).
   ///   - authProxyUrl: Optional Auth Proxy URL (defaults to Turnkey production).
+  ///   - algorithm: The API key's algorithm (defaults to P-256).
   public init(
     apiPrivateKey: String,
     apiPublicKey: String,
     authProxyConfigId: String,
     organizationId: String,
     baseUrl: String = TurnkeyClient.baseURLString,
-    authProxyUrl: String = TurnkeyClient.authProxyBaseURLString
+    authProxyUrl: String = TurnkeyClient.authProxyBaseURLString,
+    algorithm: ApiKeyAlgorithm = .p256
   ) {
-    let stamper = Stamper(apiPublicKey: apiPublicKey, apiPrivateKey: apiPrivateKey)
+    let stamper = Stamper(
+      apiPublicKey: apiPublicKey, apiPrivateKey: apiPrivateKey, algorithm: algorithm)
     self.init(
       organizationId: organizationId,
       baseUrl: baseUrl,
