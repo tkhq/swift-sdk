@@ -26,7 +26,7 @@ enum ApiKeyStamper {
       signature = try Ecdsa.sign(
         payload: payload, publicKeyHex: publicKeyHex, privateKeyHex: privateKeyHex)
     case .mlDsa44:
-      signature = try MlDsa.sign(
+      signature = try Mldsa.sign(
         payload: payload, publicKeyHex: publicKeyHex, privateKeyHex: privateKeyHex)
     }
     return try ApiKeyStamp.value(signature)

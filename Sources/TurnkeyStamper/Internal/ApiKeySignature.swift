@@ -32,7 +32,7 @@ struct P256Signature: ApiKeySignature {
 /// A raw ML-DSA-44 signature over the request body.
 ///
 /// The stamp carries the hex SHA-256 of the raw public key and the base64url signature.
-struct MlDsaSignature: ApiKeySignature {
+struct MldsaSignature: ApiKeySignature {
   let publicKey: Data
   let bytes: Data
 

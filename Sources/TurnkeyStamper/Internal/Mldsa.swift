@@ -1,7 +1,7 @@
 import Foundation
 import TurnkeyEncoding
 
-enum MlDsa {
+enum Mldsa {
 
   /// Signs the raw request body with an ML-DSA-44 seed and returns a stampable signature.
   ///
@@ -17,7 +17,7 @@ enum MlDsa {
     payload: Data,
     publicKeyHex: String,
     privateKeyHex: String
-  ) throws -> MlDsaSignature {
+  ) throws -> MldsaSignature {
     guard let seed = Data(hexString: privateKeyHex) else {
       throw ApiKeyStampError.invalidHexCharacter
     }
@@ -34,6 +34,6 @@ enum MlDsa {
     if derivedPublicKey != publicKeyHex.lowercased() {
       throw ApiKeyStampError.mismatchedPublicKey(expected: publicKeyHex, actual: derivedPublicKey)
     }
-    return MlDsaSignature(publicKey: result.publicKey, bytes: result.signature)
+    return MldsaSignature(publicKey: result.publicKey, bytes: result.signature)
   }
 }

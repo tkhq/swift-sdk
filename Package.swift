@@ -81,7 +81,8 @@ let package = Package(
         .testTarget(name: "TurnkeySwiftTests", dependencies: ["TurnkeySwift"]),
         .testTarget(
             name: "TurnkeyStamperTests",
-            dependencies: ["TurnkeyStamper", "TurnkeyCrypto"]
+            dependencies: ["TurnkeyStamper", "TurnkeyCrypto"],
+            resources: [.copy("Fixtures")]
         ),
 
     ]
