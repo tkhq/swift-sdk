@@ -19,6 +19,16 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-http-types", exact: "1.4.0"),
     ],
     targets: [
+        .target(
+            name: "CTurnkeyMLDSA",
+            exclude: ["VENDORED.md", "mldsa/LICENSE", "mldsa/mldsa_native_config.h"],
+            sources: ["mldsa/mldsa_native.c", "shim.c"],
+            cSettings: [
+                .define("MLD_CONFIG_FILE", to: "\"turnkey_mldsa_config.h\""),
+                .headerSearchPath("."),
+            ],
+            linkerSettings: [.linkedFramework("Security")]
+        ),
         .target(name: "TurnkeyEncoding", dependencies: []),
         .target(name: "TurnkeyTypes", dependencies: []),
         .target(
@@ -42,7 +52,9 @@ let package = Package(
             ]
         ),
         .target(name: "TurnkeyPasskeys", dependencies: ["TurnkeyEncoding", "TurnkeyCrypto", "TurnkeyTypes"]),
-        .target(name: "TurnkeyStamper", dependencies: ["TurnkeyPasskeys", "TurnkeyCrypto", "TurnkeyKeyManager"]),
+        .target(
+            name: "TurnkeyStamper",
+            dependencies: ["TurnkeyPasskeys", "TurnkeyCrypto", "TurnkeyKeyManager", "CTurnkeyMLDSA"]),
         .target(
             name: "TurnkeySwift",
             dependencies: [
@@ -69,7 +81,8 @@ let package = Package(
         .testTarget(name: "TurnkeySwiftTests", dependencies: ["TurnkeySwift"]),
         .testTarget(
             name: "TurnkeyStamperTests",
-            dependencies: ["TurnkeyStamper", "TurnkeyCrypto"]
+            dependencies: ["TurnkeyStamper", "TurnkeyCrypto"],
+            resources: [.copy("Fixtures")]
         ),
 
     ]

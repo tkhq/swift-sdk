@@ -1,73 +1,45 @@
 import CryptoKit
 import Foundation
-import TurnkeyEncoding
 
 enum ApiKeyStamper {
 
-  /// Signs a SHA-256 digest using a P-256 private key and returns the signature as hex.
+  /// Signs the request body with an API key and returns the base64url-encoded `X-Stamp` value.
+  ///
+  /// P-256 signs the SHA-256 digest of the body. ML-DSA-44 signs the raw body.
   ///
   /// - Parameters:
-  ///   - payload: The SHA-256 digest of the request payload to sign.
-  ///   - privateKeyHex: The private key in hex format used for signing.
-  ///   - format: Signature output format. Defaults to `.der`.
-  /// - Returns: ECDSA signature as a hex string in the requested format.
-  /// - Throws: `ApiKeyStampError` if the key data is invalid or signing fails.
+  ///   - payload: The raw request body.
+  ///   - publicKeyHex: The expected public key in hex. Must match the private key.
+  ///   - privateKeyHex: The private key in hex. For ML-DSA-44, this is the 32-byte seed.
+  ///   - algorithm: The API key algorithm. Defaults to `.p256`.
+  /// - Returns: A base64url-encoded JSON string containing the public key, signature scheme, and signature.
+  /// - Throws: `ApiKeyStampError` if the key data is invalid, keys don't match, or signing fails.
+  static func stamp(
+    payload: Data,
+    publicKeyHex: String,
+    privateKeyHex: String,
+    algorithm: ApiKeyAlgorithm = .p256
+  ) throws -> String {
+    let signature: ApiKeySignature
+    switch algorithm {
+    case .p256:
+      signature = try Ecdsa.sign(
+        payload: payload, publicKeyHex: publicKeyHex, privateKeyHex: privateKeyHex)
+    case .mlDsa44:
+      signature = try Mldsa.sign(
+        payload: payload, publicKeyHex: publicKeyHex, privateKeyHex: privateKeyHex)
+    }
+    return try ApiKeyStamp.value(signature)
+  }
+
+  /// Signs a SHA-256 digest using a P-256 private key and returns the signature as hex.
+  ///
+  /// Only P-256 is supported; ML-DSA-44 keys can only `stamp`.
   static func sign(
     payload: SHA256Digest,
     privateKeyHex: String,
     format: Stamper.SignatureFormat = .der
   ) throws -> String {
-    guard let privateKeyData = Data(hexString: privateKeyHex) else {
-      throw ApiKeyStampError.invalidHexCharacter
-    }
-    guard let privateKey = try? P256.Signing.PrivateKey(rawRepresentation: privateKeyData) else {
-      throw ApiKeyStampError.invalidPrivateKey
-    }
-    guard let signature = try? privateKey.signature(for: payload) else {
-      throw ApiKeyStampError.signatureFailed
-    }
-    switch format {
-    case .der:
-      return signature.derRepresentation.toHexString()
-    case .raw:
-      return signature.rawRepresentation.toHexString()
-    }
-  }
-
-  /// Signs a SHA-256 digest using a P-256 private key and returns a base64url-encoded JSON stamp.
-  ///
-  /// - Parameters:
-  ///   - payload: The SHA-256 digest of the request payload to sign.
-  ///   - publicKeyHex: The expected public key in hex format for verification.
-  ///   - privateKeyHex: The private key in hex format used for signing.
-  /// - Returns: A base64url-encoded JSON string containing the public key, signature scheme, and signature.
-  /// - Throws: `ApiKeyStampError` if the key data is invalid, keys don't match, or signing fails.
-
-  static func stamp(
-    payload: SHA256Digest,
-    publicKeyHex: String,
-    privateKeyHex: String
-  ) throws -> String {
-    guard let privateKeyData = Data(hexString: privateKeyHex) else {
-      throw ApiKeyStampError.invalidHexCharacter
-    }
-    guard let privateKey = try? P256.Signing.PrivateKey(rawRepresentation: privateKeyData) else {
-      throw ApiKeyStampError.invalidPrivateKey
-    }
-    // we verify that the derived public key matches the expected one
-    let derivedPublicKey = privateKey.publicKey.compressedRepresentation.toHexString()
-    if derivedPublicKey != publicKeyHex {
-      throw ApiKeyStampError.mismatchedPublicKey(expected: publicKeyHex, actual: derivedPublicKey)
-    }
-
-    let signatureHex = try sign(payload: payload, privateKeyHex: privateKeyHex)
-    let stamp: [String: Any] = [
-      "publicKey": publicKeyHex,
-      "scheme": "SIGNATURE_SCHEME_TK_API_P256",
-      "signature": signatureHex,
-    ]
-
-    let jsonData = try JSONSerialization.data(withJSONObject: stamp, options: [])
-    return jsonData.base64URLEncodedString()
+    try Ecdsa.sign(payload: payload, privateKeyHex: privateKeyHex, format: format)
   }
 }

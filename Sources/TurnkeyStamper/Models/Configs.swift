@@ -5,10 +5,12 @@ import Foundation
 public struct ApiKeyStamperConfig: Sendable {
   public let apiPublicKey: String
   public let apiPrivateKey: String
+  public let algorithm: ApiKeyAlgorithm
 
-  public init(apiPublicKey: String, apiPrivateKey: String) {
+  public init(apiPublicKey: String, apiPrivateKey: String, algorithm: ApiKeyAlgorithm = .p256) {
     self.apiPublicKey = apiPublicKey
     self.apiPrivateKey = apiPrivateKey
+    self.algorithm = algorithm
   }
 }
 
