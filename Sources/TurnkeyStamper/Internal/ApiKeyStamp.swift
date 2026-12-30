@@ -1,4 +1,5 @@
 import Foundation
+import TurnkeyCrypto
 import TurnkeyEncoding
 
 /// Builds the `X-Stamp` header value for a request signed with an API key.

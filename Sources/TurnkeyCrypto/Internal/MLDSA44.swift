@@ -8,12 +8,12 @@ import Foundation
 /// each call and zeroes it before returning.
 /// Signatures are hedged: each one mixes fresh randomness, so two signatures of the same
 /// message differ. Compare public keys in tests, never signature bytes.
-enum MLDSA44 {
-  static let seedSize = Int(TK_MLDSA44_SEEDBYTES)
-  static let publicKeySize = Int(TK_MLDSA44_PUBLICKEYBYTES)
-  static let signatureSize = Int(TK_MLDSA44_SIGBYTES)
+package enum MLDSA44 {
+  package static let seedSize = Int(TK_MLDSA44_SEEDBYTES)
+  package static let publicKeySize = Int(TK_MLDSA44_PUBLICKEYBYTES)
+  package static let signatureSize = Int(TK_MLDSA44_SIGBYTES)
 
-  enum Error: Swift.Error, Equatable {
+  package enum Error: Swift.Error, Equatable {
     /// An input had the wrong number of bytes.
     case invalidLength(expected: Int, actual: Int)
     /// The C library returned a nonzero result code.
@@ -25,7 +25,7 @@ enum MLDSA44 {
   /// - Parameter seed: The 32-byte seed. This is the API private key.
   /// - Returns: The 1312-byte public key.
   /// - Throws: `MLDSA44.Error` if the seed has the wrong length or key generation fails.
-  static func publicKey(seed: Data) throws -> Data {
+  package static func publicKey(seed: Data) throws -> Data {
     try requireLength(seed, seedSize)
 
     var publicKey = Data(count: publicKeySize)
@@ -48,7 +48,8 @@ enum MLDSA44 {
   /// - Returns: The 1312-byte public key derived from `seed`, so callers can check it,
   ///   and the 2420-byte signature.
   /// - Throws: `MLDSA44.Error` if the seed has the wrong length or signing fails.
-  static func sign(_ message: Data, seed: Data) throws -> (publicKey: Data, signature: Data) {
+  package static func sign(_ message: Data, seed: Data) throws -> (publicKey: Data, signature: Data)
+  {
     try requireLength(seed, seedSize)
 
     var publicKey = Data(count: publicKeySize)
@@ -76,7 +77,7 @@ enum MLDSA44 {
   ///
   /// - Returns: `true` only if `signature` is a valid signature over `message` under `publicKey`.
   ///   Wrong-length inputs return `false`.
-  static func verify(_ signature: Data, message: Data, publicKey: Data) -> Bool {
+  package static func verify(_ signature: Data, message: Data, publicKey: Data) -> Bool {
     guard signature.count == signatureSize, publicKey.count == publicKeySize else {
       return false
     }

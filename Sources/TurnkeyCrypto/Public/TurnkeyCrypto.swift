@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import Security
 import TurnkeyEncoding
 
 public struct TurnkeyCrypto {
@@ -26,6 +27,34 @@ public struct TurnkeyCrypto {
       publicKeyCompressed: pubHexCompressed,
       privateKey: privHex
     )
+  }
+
+  /// Generates a new ML-DSA-44 API key pair and returns it in hex format.
+  ///
+  /// Pass `privateKey` to the stamper as the API private key with `algorithm: .mlDsa44`, and
+  /// register `publicKey` with Turnkey as an `API_KEY_CURVE_ML_DSA_44` key.
+  ///
+  /// - Returns: A tuple containing:
+  ///   - `publicKey`: The 1312-byte public key in hex format.
+  ///   - `privateKey`: The 32-byte seed in hex format.
+  /// - Throws: `CryptoError.invalidPrivateKey` if the system random generator or key derivation fails.
+  public static func generateMlDsa44KeyPair() throws -> (publicKey: String, privateKey: String) {
+    var seed = Data(count: MLDSA44.seedSize)
+    defer { seed.resetBytes(in: 0..<seed.count) }
+
+    let status = seed.withUnsafeMutableBytes { buf in
+      SecRandomCopyBytes(kSecRandomDefault, buf.count, buf.baseAddress!)
+    }
+    guard status == errSecSuccess else {
+      throw CryptoError.invalidPrivateKey(NSError(domain: NSOSStatusErrorDomain, code: Int(status)))
+    }
+
+    do {
+      let publicKey = try MLDSA44.publicKey(seed: seed)
+      return (publicKey: publicKey.toHexString(), privateKey: seed.toHexString())
+    } catch {
+      throw CryptoError.invalidPrivateKey(error)
+    }
   }
 
   /// Derives the compressed public key (hex) from a Secure Enclave `SecKey` private key.
